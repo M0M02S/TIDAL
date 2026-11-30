@@ -4,288 +4,1231 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#04060b">
 <title>Big Bang Evolution – Cosmic Deluxe</title>
 <style>
+/* ═══════════════════════════════════════════════════════
+   1. CSS VARIABLEN & RESET
+   ═══════════════════════════════════════════════════════ */
 :root{
-  --bg-deep:#04060b; --panel:rgba(13,18,30,.86); --cell:rgba(24,33,52,.88);
-  --gold:#fbbf24; --emerald:#34d399; --cyan:#38bdf8; --pink:#ec4899;
-  --text:#f8fafc; --dim:#94a3b8; --border:rgba(255,255,255,.11);
+  --bg-deep:#04060b;
+  --panel:rgba(13,18,30,.86);
+  --panel-strong:rgba(18,25,42,.94);
+  --cell:rgba(24,33,52,.88);
+  --cell-hover:rgba(42,58,92,.95);
+  --border:rgba(255,255,255,.11);
+  --border-faint:rgba(255,255,255,.06);
+  --gold:#fbbf24;
+  --gold-bright:#fde68a;
+  --emerald:#34d399;
+  --cyan:#38bdf8;
+  --purple:#a855f7;
+  --pink:#ec4899;
+  --red:#ef4444;
+  --text:#f8fafc;
+  --dim:#94a3b8;
+  --safe-top:env(safe-area-inset-top, 0px);
+  --safe-bottom:env(safe-area-inset-bottom, 0px);
 }
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;touch-action:manipulation}
-html,body{width:100%;height:100%;overflow:hidden;background:var(--bg-deep);color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif}
-#cosmos{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.nebula{position:fixed;inset:0;z-index:1;pointer-events:none;background:
-  radial-gradient(circle at 18% 12%,rgba(56,189,248,.14),transparent 45%),
-  radial-gradient(circle at 82% 22%,rgba(168,85,247,.16),transparent 48%),
-  radial-gradient(circle at 50% 90%,rgba(236,72,153,.14),transparent 50%)}
-.app{position:relative;z-index:2;width:100%;max-width:470px;height:100dvh;margin:0 auto;
-  padding:max(8px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));
-  display:flex;flex-direction:column;gap:7px}
-.header{background:var(--panel);backdrop-filter:blur(14px);border:1px solid var(--border);
-  border-radius:18px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;
-  box-shadow:0 10px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08)}
-.logo-title{font-size:1rem;font-weight:900;letter-spacing:.7px;
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  -webkit-tap-highlight-color:transparent;
+  -webkit-touch-callout:none;
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:manipulation;
+}
+
+html,body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  overscroll-behavior:none;
+  background-color:var(--bg-deep);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ═══════════════════════════════════════════════════════
+   2. HINTERGRUND (Sternenfeld + Nebel)
+   ═══════════════════════════════════════════════════════ */
+#cosmos{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  pointer-events:none;
+}
+
+.nebula{
+  position:fixed;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 18% 12%,rgba(56,189,248,.14) 0%,transparent 45%),
+    radial-gradient(circle at 82% 22%,rgba(168,85,247,.16) 0%,transparent 48%),
+    radial-gradient(circle at 50% 90%,rgba(236,72,153,.14) 0%,transparent 50%);
+}
+
+/* ═══════════════════════════════════════════════════════
+   3. LAYOUT – MOBILE + TABLET
+   ═══════════════════════════════════════════════════════ */
+.app{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:470px;
+  height:100dvh;
+  margin:0 auto;
+  padding:max(8px,var(--safe-top)) 12px max(10px,var(--safe-bottom));
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+
+/* Tablet Portrait (>= 560px breit) */
+@media (min-width:560px) and (min-height:700px){
+  .app{
+    max-width:540px;
+    padding:14px 16px;
+    gap:9px;
+  }
+}
+
+/* Tablet Portrait größer / kleine Tablets */
+@media (min-width:800px) and (min-height:800px){
+  .app{
+    max-width:640px;
+    padding:18px 20px;
+    gap:11px;
+  }
+  .arena{
+    max-height:52dvh;
+  }
+}
+
+/* Tablet Landscape – breiter aber niedrig */
+@media (min-height:500px) and (max-height:720px) and (orientation:landscape){
+  .app{
+    max-width:520px;
+    padding:8px 14px;
+    gap:6px;
+  }
+  .arena{
+    max-height:52dvh;
+  }
+  .hud-value{
+    font-size:.98rem;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   4. HEADER
+   ═══════════════════════════════════════════════════════ */
+.header{
+  background:var(--panel);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:9px 12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow:0 10px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+.logo-block{display:flex;flex-direction:column;min-width:0}
+
+.logo-title{
+  font-size:1rem;
+  font-weight:900;
+  letter-spacing:.7px;
   background:linear-gradient(90deg,#60a5fa,#c084fc,#f472b6,#fbbf24);
-  background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  animation:shimmer 5s linear infinite}
-@keyframes shimmer{to{background-position:200% center}}
-.logo-sub{font-size:.68rem;color:var(--dim);font-weight:600;margin-top:1px}
-.nav{display:flex;gap:6px}
-.icon-btn{background:rgba(30,41,59,.92);border:1px solid var(--border);color:var(--text);
-  border-radius:12px;padding:7px 10px;font-size:.8rem;font-weight:800;cursor:pointer;
-  transition:transform .08s,background .15s}
+  background-size:200% auto;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:titleShimmer 5s linear infinite;
+  white-space:nowrap;
+}
+
+@keyframes titleShimmer{to{background-position:200% center}}
+
+.logo-sub{
+  font-size:.68rem;
+  color:var(--dim);
+  font-weight:600;
+  margin-top:1px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.nav-btns{display:flex;gap:6px;flex-shrink:0}
+
+.icon-btn{
+  background:rgba(30,41,59,.92);
+  border:1px solid var(--border);
+  color:var(--text);
+  border-radius:12px;
+  padding:7px 10px;
+  font-size:.8rem;
+  font-weight:800;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  transition:transform .08s ease,background .15s ease;
+  min-width:36px;
+  min-height:34px;
+}
+
 .icon-btn:active{transform:scale(.9)}
-.dex-btn{background:linear-gradient(135deg,#2563eb,#7c3aed);border-color:rgba(196,181,253,.35);
-  box-shadow:0 4px 15px rgba(99,102,241,.45)}
-.hud{display:grid;grid-template-columns:1.2fr 1fr .85fr;gap:7px}
-.hud-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;
-  padding:7px 8px;display:flex;flex-direction:column;align-items:center;
-  box-shadow:0 6px 20px rgba(0,0,0,.35)}
-.hud-label{font-size:.6rem;text-transform:uppercase;letter-spacing:.8px;color:var(--dim);font-weight:700}
-.hud-value{font-size:1.05rem;font-weight:900;margin-top:1px;font-variant-numeric:tabular-nums}
+
+.dex-btn{
+  background:linear-gradient(135deg,#2563eb,#7c3aed);
+  border:1px solid rgba(196,181,253,.35);
+  box-shadow:0 4px 15px rgba(99,102,241,.45);
+}
+
+/* ═══════════════════════════════════════════════════════
+   5. HUD (Münzen / Einkommen / Combo)
+   ═══════════════════════════════════════════════════════ */
+.hud{
+  display:grid;
+  grid-template-columns:1.2fr 1fr .85fr;
+  gap:7px;
+}
+
+.hud-card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:7px 8px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 6px 20px rgba(0,0,0,.35);
+  overflow:hidden;
+}
+
+.hud-label{
+  font-size:.6rem;
+  text-transform:uppercase;
+  letter-spacing:.8px;
+  color:var(--dim);
+  font-weight:700;
+}
+
+.hud-value{
+  font-size:1.05rem;
+  font-weight:900;
+  margin-top:1px;
+  font-variant-numeric:tabular-nums;
+  transition:transform .15s ease;
+}
+
+.hud-value.bump{
+  animation:valueBump .3s ease;
+}
+
+@keyframes valueBump{
+  0%{transform:scale(1)}
+  40%{transform:scale(1.22);color:#fff}
+  100%{transform:scale(1)}
+}
+
 .gold{color:var(--gold);text-shadow:0 0 12px rgba(251,191,36,.4)}
 .green{color:var(--emerald);text-shadow:0 0 12px rgba(52,211,153,.35)}
-.combo{color:#f472b6;text-shadow:0 0 12px rgba(244,114,182,.45)}
-.progress-panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;
-  padding:6px 12px;display:flex;flex-direction:column;gap:4px}
-.progress-header{display:flex;justify-content:space-between;font-size:.68rem;font-weight:700;color:var(--dim)}
-.progress-bg{width:100%;height:7px;background:rgba(9,13,22,.95);border-radius:999px;
-  overflow:hidden;border:1px solid rgba(255,255,255,.05)}
-.progress-fill{height:100%;width:0%;
+.combo-val{color:#f472b6;text-shadow:0 0 12px rgba(244,114,182,.45)}
+
+/* Combo-Timer-Bar unter dem Combo-Wert */
+.combo-bar{
+  height:2px;
+  width:80%;
+  background:rgba(244,114,182,.15);
+  border-radius:999px;
+  margin-top:3px;
+  overflow:hidden;
+}
+
+.combo-fill{
+  height:100%;
+  width:100%;
+  background:linear-gradient(90deg,#f472b6,#ec4899);
+  border-radius:999px;
+  transition:width .1s linear;
+}
+
+/* ═══════════════════════════════════════════════════════
+   6. SPAWN-PROGRESS-BAR
+   ═══════════════════════════════════════════════════════ */
+.progress-panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:6px 12px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+.progress-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:.69rem;
+  font-weight:700;
+  color:var(--dim);
+}
+
+.progress-bg{
+  width:100%;
+  height:7px;
+  background:rgba(9,13,22,.95);
+  border-radius:999px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.05);
+}
+
+.progress-fill{
+  height:100%;
+  width:0%;
   background:linear-gradient(90deg,#38bdf8,#818cf8,#e879f9,#fbbf24);
-  background-size:200% 100%;border-radius:999px;animation:flow 2s linear infinite;
-  transition:width .1s linear}
-@keyframes flow{to{background-position:200% 0}}
-.arena{position:relative;width:100%;aspect-ratio:1/1;max-height:46dvh;margin:0 auto;
+  background-size:200% 100%;
+  border-radius:999px;
+  animation:barFlow 2s linear infinite;
+  transition:width .12s linear;
+}
+
+@keyframes barFlow{to{background-position:200% 0}}
+
+/* ═══════════════════════════════════════════════════════
+   7. ARENA (4x4 Grid)
+   ═══════════════════════════════════════════════════════ */
+.arena{
+  position:relative;
+  width:100%;
+  aspect-ratio:1/1;
+  max-height:46dvh;
+  margin:0 auto;
   background:linear-gradient(165deg,rgba(22,30,48,.92),rgba(11,16,28,.96));
-  border:1.5px solid rgba(148,163,184,.22);border-radius:26px;padding:10px;
-  box-shadow:0 24px 60px rgba(0,0,0,.75),inset 0 1px 1px rgba(255,255,255,.14)}
-.arena.shake{animation:shake .34s cubic-bezier(.36,.07,.19,.97)}
-@keyframes shake{
-  0%,100%{transform:translate(0,0)} 20%{transform:translate(-3px,2px)}
-  40%{transform:translate(3px,-2px)} 60%{transform:translate(-2px,-2px)}
-  80%{transform:translate(2px,2px)}}
-.grid{width:100%;height:100%;display:grid;grid-template-columns:repeat(4,1fr);
-  grid-template-rows:repeat(4,1fr);gap:9px;touch-action:none}
-.tile{position:relative;background:var(--cell);border-radius:17px;
-  border:1px solid rgba(255,255,255,.06);box-shadow:inset 0 2px 6px rgba(0,0,0,.45);
-  display:flex;align-items:center;justify-content:center;
-  transition:background .14s,border-color .14s,box-shadow .14s,transform .14s}
-.tile.target-swap{background:rgba(42,58,92,.95);border-color:rgba(56,189,248,.65);
-  box-shadow:inset 0 0 14px rgba(56,189,248,.25)}
-.tile.target-merge{background:rgba(16,185,129,.24);border-color:var(--emerald);
-  box-shadow:0 0 22px rgba(52,211,153,.55),inset 0 0 16px rgba(52,211,153,.4);transform:scale(1.05)}
-/* KISTE */
-.crate{position:relative;width:80%;height:80%;border-radius:16px;
+  border:1.5px solid rgba(148,163,184,.22);
+  border-radius:26px;
+  padding:10px;
+  box-shadow:0 24px 60px rgba(0,0,0,.75),inset 0 1px 1px rgba(255,255,255,.14);
+}
+
+.arena.shake{
+  animation:arenaShake .34s cubic-bezier(.36,.07,.19,.97);
+}
+
+@keyframes arenaShake{
+  0%,100%{transform:translate(0,0) rotate(0)}
+  20%{transform:translate(-3px,2px) rotate(-.5deg)}
+  40%{transform:translate(3px,-2px) rotate(.5deg)}
+  60%{transform:translate(-2px,-2px) rotate(-.3deg)}
+  80%{transform:translate(2px,2px) rotate(.3deg)}
+}
+
+.grid{
+  width:100%;
+  height:100%;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-template-rows:repeat(4,1fr);
+  gap:9px;
+  touch-action:none;
+}
+
+.tile{
+  position:relative;
+  background:var(--cell);
+  border-radius:17px;
+  border:1px solid var(--border-faint);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.45);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:background .14s ease,border-color .14s ease,box-shadow .14s ease,transform .14s ease;
+}
+
+.tile::before{
+  content:"";
+  position:absolute;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:rgba(255,255,255,.04);
+  pointer-events:none;
+}
+
+.tile.target-swap{
+  background:var(--cell-hover);
+  border-color:rgba(56,189,248,.65);
+  box-shadow:inset 0 0 14px rgba(56,189,248,.25);
+}
+
+.tile.target-merge{
+  background:rgba(16,185,129,.24);
+  border-color:var(--emerald);
+  box-shadow:0 0 22px rgba(52,211,153,.55),inset 0 0 16px rgba(52,211,153,.4);
+  transform:scale(1.05);
+}
+
+/* ═══════════════════════════════════════════════════════
+   8. KISTE (3 Varianten: normal / gold / cosmic)
+   ═══════════════════════════════════════════════════════ */
+.crate{
+  position:relative;
+  width:80%;
+  height:80%;
+  border-radius:16px;
   background:
-    repeating-linear-gradient(90deg,rgba(120,53,15,.35) 0 4px,transparent 4px 14px),
+    repeating-linear-gradient(90deg,rgba(120,53,15,.35) 0px,rgba(120,53,15,.35) 4px,transparent 4px,transparent 14px),
     linear-gradient(145deg,#f59e0b 0%,#d97706 55%,#92400e 100%);
   border:2.5px solid #fde68a;
-  box-shadow:0 8px 18px rgba(0,0,0,.6),0 0 14px rgba(245,158,11,.35),
-    inset 0 2px 5px rgba(255,255,255,.55),inset 0 -3px 6px rgba(69,26,3,.6);
-  display:flex;align-items:center;justify-content:center;cursor:pointer;
-  animation:bob 2.3s ease-in-out infinite}
-.crate-core{width:34px;height:34px;border-radius:10px;
-  background:radial-gradient(circle,#fef08a,#f59e0b 70%,#b45309);
-  border:1.5px solid #fffbeb;display:flex;align-items:center;justify-content:center;
-  font-size:1.25rem;box-shadow:0 0 12px rgba(253,224,71,.7);
-  animation:pulse 1.4s ease-in-out infinite alternate}
-.crate-badge{position:absolute;bottom:-6px;background:#0f172a;color:#fde68a;
-  font-size:.54rem;font-weight:900;padding:1px 6px;border-radius:999px;
-  border:1px solid #f59e0b;letter-spacing:.6px;box-shadow:0 2px 6px rgba(0,0,0,.8)}
-@keyframes bob{
+  box-shadow:
+    0 8px 18px rgba(0,0,0,.6),
+    0 0 14px rgba(245,158,11,.35),
+    inset 0 2px 5px rgba(255,255,255,.55),
+    inset 0 -3px 6px rgba(69,26,3,.6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  animation:crateHover 2.3s ease-in-out infinite;
+}
+
+.crate.variant-gold{
+  background:
+    repeating-linear-gradient(90deg,rgba(180,83,9,.4) 0px,rgba(180,83,9,.4) 4px,transparent 4px,transparent 14px),
+    linear-gradient(145deg,#fbbf24 0%,#f59e0b 55%,#b45309 100%);
+  border-color:#fffbeb;
+  box-shadow:
+    0 8px 18px rgba(0,0,0,.6),
+    0 0 22px rgba(251,191,36,.65),
+    inset 0 2px 5px rgba(255,255,255,.7),
+    inset 0 -3px 6px rgba(69,26,3,.6);
+}
+
+.crate.variant-cosmic{
+  background:
+    repeating-linear-gradient(90deg,rgba(126,34,206,.35) 0px,rgba(126,34,206,.35) 4px,transparent 4px,transparent 14px),
+    linear-gradient(145deg,#a855f7 0%,#ec4899 50%,#7c3aed 100%);
+  border-color:#fbcfe8;
+  box-shadow:
+    0 8px 18px rgba(0,0,0,.6),
+    0 0 24px rgba(236,72,153,.7),
+    inset 0 2px 5px rgba(255,255,255,.5),
+    inset 0 -3px 6px rgba(88,28,135,.7);
+  animation:crateHover 1.6s ease-in-out infinite, cosmicPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes cosmicPulse{
+  from{filter:hue-rotate(0deg) brightness(1)}
+  to{filter:hue-rotate(25deg) brightness(1.15)}
+}
+
+.crate-core{
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  background:radial-gradient(circle,#fef08a 0%,#f59e0b 70%,#b45309 100%);
+  border:1.5px solid #fffbeb;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.25rem;
+  box-shadow:0 0 12px rgba(253,224,71,.7);
+  animation:corePulse 1.4s ease-in-out infinite alternate;
+}
+
+.variant-cosmic .crate-core{
+  background:radial-gradient(circle,#fbcfe8 0%,#ec4899 60%,#7c3aed 100%);
+  box-shadow:0 0 16px rgba(236,72,153,.9);
+}
+
+.crate-badge{
+  position:absolute;
+  bottom:-6px;
+  background:#0f172a;
+  color:#fde68a;
+  font-size:.54rem;
+  font-weight:900;
+  padding:1px 6px;
+  border-radius:999px;
+  border:1px solid #f59e0b;
+  letter-spacing:.6px;
+  box-shadow:0 2px 6px rgba(0,0,0,.8);
+}
+
+.variant-cosmic .crate-badge{
+  color:#fbcfe8;
+  border-color:#ec4899;
+}
+
+@keyframes crateHover{
   0%,100%{transform:translateY(0) rotate(0) scale(1)}
   30%{transform:translateY(-3px) rotate(-2.5deg) scale(1.02)}
-  70%{transform:translateY(-2px) rotate(2.5deg) scale(1.02)}}
-@keyframes pulse{
+  70%{transform:translateY(-2px) rotate(2.5deg) scale(1.02)}
+}
+
+@keyframes corePulse{
   from{transform:scale(.94);filter:brightness(1)}
-  to{transform:scale(1.06);filter:brightness(1.25)}}
-/* EINHEIT */
-.unit{position:relative;width:86%;height:86%;border-radius:50%;display:flex;
-  align-items:center;justify-content:center;cursor:grab;touch-action:none;
-  transition:transform .14s,opacity .14s}
-.unit.dragging{opacity:.22;transform:scale(.84)}
-.unit-orbit{position:absolute;inset:-4px;border-radius:50%;
-  border:1.5px dashed var(--c);opacity:.55;animation:spin 8s linear infinite;pointer-events:none}
-@keyframes spin{to{transform:rotate(360deg)}}
-.unit-ring{position:relative;width:100%;height:100%;border-radius:50%;padding:3px;
-  background:linear-gradient(135deg,var(--c),#ffffffaa,var(--c));
-  box-shadow:0 8px 20px rgba(0,0,0,.65),0 0 15px var(--g)}
-.unit-avatar{width:100%;height:100%;border-radius:50%;overflow:hidden;
-  display:flex;align-items:center;justify-content:center;
-  background:radial-gradient(circle at 30% 25%,hsl(var(--h),85%,70%),hsl(var(--h),75%,40%) 60%,hsl(var(--h),65%,18%));
-  box-shadow:inset 0 -4px 8px rgba(0,0,0,.45),inset 0 2px 4px rgba(255,255,255,.3)}
-.unit-num{font-size:1.45rem;font-weight:900;color:#fff;text-shadow:0 2px 5px rgba(0,0,0,.85);line-height:1}
-.unit.is-finale .unit-ring{padding:3.5px;
+  to{transform:scale(1.06);filter:brightness(1.25)}
+}
+
+/* ═══════════════════════════════════════════════════════
+   9. EINHEIT (Kreatur-Avatar)
+   ═══════════════════════════════════════════════════════ */
+.unit{
+  position:relative;
+  width:86%;
+  height:86%;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:grab;
+  touch-action:none;
+  transition:transform .14s ease,opacity .14s ease;
+}
+
+.unit.dragging{
+  opacity:.22;
+  transform:scale(.84);
+}
+
+.unit-orbit{
+  position:absolute;
+  inset:-4px;
+  border-radius:50%;
+  border:1.5px dashed var(--u-color);
+  opacity:.55;
+  animation:orbitSpin 8s linear infinite;
+  pointer-events:none;
+}
+
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+
+.unit-ring{
+  position:relative;
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  padding:3px;
+  background:linear-gradient(135deg,var(--u-color),#ffffffaa,var(--u-color));
+  box-shadow:0 8px 20px rgba(0,0,0,.65),0 0 15px var(--u-glow);
+}
+
+.unit-avatar{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle at 30% 25%,
+    hsl(var(--u-hue),85%,72%),
+    hsl(var(--u-hue),75%,45%) 60%,
+    hsl(var(--u-hue),65%,18%));
+  box-shadow:inset 0 -4px 8px rgba(0,0,0,.45),inset 0 2px 4px rgba(255,255,255,.3);
+}
+
+.unit-num{
+  font-size:1.45rem;
+  font-weight:900;
+  color:#fff;
+  text-shadow:0 2px 5px rgba(0,0,0,.85);
+  line-height:1;
+  letter-spacing:-.02em;
+}
+
+/* Finale (Level 50) – Regenbogen-Aura */
+.unit.is-finale .unit-ring{
+  padding:3.5px;
   background:conic-gradient(from 0deg,#f43f5e,#fbbf24,#34d399,#38bdf8,#a855f7,#f43f5e);
-  animation:finaleGlow 1.5s ease-in-out infinite alternate}
-.unit.is-finale .unit-orbit{inset:-6px;border:2px dotted #fde047;opacity:.9;animation-duration:4s}
+  animation:finaleGlow 1.5s ease-in-out infinite alternate;
+}
+
+.unit.is-finale .unit-orbit{
+  inset:-6px;
+  border:2px dotted #fde047;
+  opacity:.9;
+  animation:orbitSpin 4s linear infinite;
+}
+
 @keyframes finaleGlow{
   from{box-shadow:0 0 16px rgba(236,72,153,.7),0 0 24px rgba(251,191,36,.4)}
-  to{box-shadow:0 0 30px rgba(236,72,153,1),0 0 48px rgba(251,191,36,.85)}}
-.crown{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font-size:1.05rem;
-  filter:drop-shadow(0 2px 5px rgba(0,0,0,.9));animation:crownDance 1.3s ease-in-out infinite alternate;
-  z-index:6;pointer-events:none}
+  to{box-shadow:0 0 30px rgba(236,72,153,1),0 0 48px rgba(251,191,36,.85)}
+}
+
+.crown{
+  position:absolute;
+  top:-13px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:1.05rem;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.9));
+  animation:crownDance 1.3s ease-in-out infinite alternate;
+  z-index:6;
+  pointer-events:none;
+}
+
 @keyframes crownDance{
   from{transform:translateX(-50%) translateY(0) rotate(-5deg)}
-  to{transform:translateX(-50%) translateY(-3px) rotate(5deg)}}
-.unit-lvl{position:absolute;bottom:-4px;right:-3px;background:#070b14;color:#fff;
-  border:1.5px solid var(--c);font-size:.62rem;font-weight:900;padding:1px 6px;
-  border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.85);pointer-events:none;z-index:5}
-#ghost{position:fixed;pointer-events:none;z-index:9999;display:none;
-  transform:translate(-50%,-50%) scale(1.18);filter:drop-shadow(0 16px 26px rgba(0,0,0,.8))}
-/* Animationen */
+  to{transform:translateX(-50%) translateY(-3px) rotate(5deg)}
+}
+
+.unit-lvl{
+  position:absolute;
+  bottom:-4px;
+  right:-3px;
+  background:#070b14;
+  color:#fff;
+  border:1.5px solid var(--u-color);
+  font-size:.62rem;
+  font-weight:900;
+  padding:1px 6px;
+  border-radius:999px;
+  box-shadow:0 2px 6px rgba(0,0,0,.85);
+  pointer-events:none;
+  z-index:5;
+}
+
+/* ═══════════════════════════════════════════════════════
+   10. DRAG-GHOST  ← HIER WAR DER HAUPTFEHLER
+   ═══════════════════════════════════════════════════════ */
+#ghost{
+  position:fixed;
+  width:76px;
+  height:76px;
+  pointer-events:none;
+  z-index:9999;
+  display:none;
+  transform:translate(-50%,-50%) scale(1.18);
+  filter:drop-shadow(0 16px 26px rgba(0,0,0,.8));
+  transition:transform .1s ease;
+}
+
+/* Ghost-Units immer 100% der Ghost-Box – sonst unsichtbar! */
+#ghost .unit{
+  width:100% !important;
+  height:100% !important;
+  cursor:grabbing;
+}
+
+#ghost .unit-lvl,
+#ghost .crown{
+  display:none;
+}
+
+/* ═══════════════════════════════════════════════════════
+   11. ANIMATIONEN
+   ═══════════════════════════════════════════════════════ */
 .anim-spawn{animation:spawnBounce .36s cubic-bezier(.34,1.56,.64,1)}
+
 @keyframes spawnBounce{
   0%{transform:scale(.15) rotate(-18deg);opacity:0}
   70%{transform:scale(1.12) rotate(5deg);opacity:1}
-  100%{transform:scale(1);opacity:1}}
-.anim-merge{animation:mergeFlash .58s cubic-bezier(.22,1,.36,1)}
-@keyframes mergeFlash{
+  100%{transform:scale(1) rotate(0);opacity:1}
+}
+
+.anim-merge{animation:evolutionFlash .58s cubic-bezier(.22,1,.36,1)}
+
+@keyframes evolutionFlash{
   0%{transform:scale(.35);filter:brightness(3) contrast(1.4)}
   38%{transform:scale(1.36) rotate(7deg);filter:brightness(1.8)}
   72%{transform:scale(.92) rotate(-4deg);filter:brightness(1.2)}
-  100%{transform:scale(1);filter:brightness(1)}}
-.spark{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;
-  pointer-events:none;z-index:35;
-  animation:sparkFly .65s cubic-bezier(.16,1,.3,1) forwards}
-@keyframes sparkFly{
-  0%{opacity:1;transform:translate(-50%,-50%) scale(1.25)}
-  100%{opacity:0;transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) scale(.1)}}
-.ring{position:absolute;left:50%;top:50%;width:42px;height:42px;border-radius:50%;
-  border:3px solid #fff;pointer-events:none;transform:translate(-50%,-50%) scale(.25);
-  animation:ringBlast .55s ease-out forwards;z-index:30}
+  100%{transform:scale(1) rotate(0);filter:brightness(1)}
+}
+
+/* ═══════════════════════════════════════════════════════
+   12. PARTIKEL & EFFEKTE
+   ═══════════════════════════════════════════════════════ */
+.fx-ring{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:3px solid #fff;
+  pointer-events:none;
+  transform:translate(-50%,-50%) scale(.25);
+  animation:ringBlast .58s ease-out forwards;
+  z-index:30;
+}
+
 @keyframes ringBlast{
   0%{opacity:1;transform:translate(-50%,-50%) scale(.25)}
-  100%{opacity:0;transform:translate(-50%,-50%) scale(3.1)}}
-.banner{position:absolute;left:50%;top:8%;transform:translateX(-50%);
-  font-size:.78rem;font-weight:900;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.95),0 0 12px #c084fc;
-  pointer-events:none;white-space:nowrap;z-index:45;animation:bannerRise .95s ease-out forwards}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(3.1)}
+}
+
+.fx-spark{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  pointer-events:none;
+  z-index:35;
+  animation:sparkBurst .68s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+@keyframes sparkBurst{
+  0%{opacity:1;transform:translate(-50%,-50%) scale(1.25)}
+  100%{opacity:0;transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) scale(.1)}
+}
+
+.fx-banner{
+  position:absolute;
+  left:50%;
+  top:8%;
+  transform:translateX(-50%);
+  font-size:.78rem;
+  font-weight:900;
+  letter-spacing:.5px;
+  color:#fff;
+  text-shadow:0 2px 8px rgba(0,0,0,.95),0 0 12px #c084fc;
+  pointer-events:none;
+  white-space:nowrap;
+  z-index:45;
+  animation:bannerRise .95s ease-out forwards;
+}
+
 @keyframes bannerRise{
   0%{opacity:0;transform:translate(-50%,6px) scale(.7)}
   25%{opacity:1;transform:translate(-50%,-6px) scale(1.12)}
-  100%{opacity:0;transform:translate(-50%,-36px) scale(1)}}
-.coin-float{position:absolute;left:50%;top:6%;transform:translateX(-50%);
-  font-size:.78rem;font-weight:900;color:var(--gold);text-shadow:0 2px 6px rgba(0,0,0,.95);
-  pointer-events:none;z-index:40;animation:coinRise 1s ease-out forwards}
+  100%{opacity:0;transform:translate(-50%,-36px) scale(1)}
+}
+
+.fx-coin{
+  position:absolute;
+  left:50%;
+  top:6%;
+  transform:translateX(-50%);
+  font-size:.78rem;
+  font-weight:900;
+  color:var(--gold);
+  text-shadow:0 2px 6px rgba(0,0,0,.95);
+  pointer-events:none;
+  z-index:40;
+  animation:coinRise 1s ease-out forwards;
+}
+
 @keyframes coinRise{
   0%{opacity:1;transform:translate(-50%,0) scale(.88)}
-  100%{opacity:0;transform:translate(-50%,-32px) scale(1.08)}}
-/* SHOP */
-.shop{background:var(--panel);border:1px solid var(--border);border-radius:18px;
-  padding:9px 11px;display:flex;flex-direction:column;gap:7px;
-  box-shadow:0 10px 28px rgba(0,0,0,.5)}
-.shop-head{display:flex;justify-content:space-between;font-size:.69rem;font-weight:800;
-  text-transform:uppercase;letter-spacing:.7px;color:var(--dim)}
-.shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.shop-btn{position:relative;background:linear-gradient(160deg,rgba(30,41,59,.96),rgba(15,23,42,.98));
-  border:1.5px solid rgba(96,165,250,.25);border-radius:15px;padding:9px 10px;
-  display:flex;flex-direction:column;gap:2px;cursor:pointer;
-  transition:transform .05s,border-color .12s,opacity .12s}
-.shop-btn:active{transform:scale(.94);border-color:var(--gold)}
-.shop-btn.disabled{opacity:.42;border-color:rgba(255,255,255,.06);pointer-events:none}
-.shop-btn-top{width:100%;display:flex;justify-content:space-between;align-items:center}
+  100%{opacity:0;transform:translate(-50%,-32px) scale(1.08)}
+}
+
+/* ═══════════════════════════════════════════════════════
+   13. SHOP
+   ═══════════════════════════════════════════════════════ */
+.shop{
+  background:var(--panel);
+  backdrop-filter:blur(12px);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:9px 11px;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  box-shadow:0 10px 28px rgba(0,0,0,.5);
+}
+
+.shop-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:.69rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.7px;
+  color:var(--dim);
+}
+
+.shop-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+
+.shop-btn{
+  position:relative;
+  background:linear-gradient(160deg,rgba(30,41,59,.96),rgba(15,23,42,.98));
+  border:1.5px solid rgba(96,165,250,.25);
+  border-radius:15px;
+  padding:9px 10px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  text-align:left;
+  gap:2px;
+  cursor:pointer;
+  overflow:hidden;
+  transition:transform .05s ease,border-color .12s ease,opacity .12s ease;
+  min-height:64px;
+}
+
+.shop-btn:active,
+.shop-btn.pressed{
+  transform:scale(.94);
+  border-color:var(--gold);
+  background:linear-gradient(160deg,rgba(45,62,92,.98),rgba(22,32,56,.98));
+}
+
+.shop-btn.is-disabled{
+  opacity:.42;
+  border-color:rgba(255,255,255,.06);
+  pointer-events:none;
+}
+
+.shop-btn-top{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:4px;
+}
+
 .shop-btn-title{font-size:.83rem;font-weight:900}
-.shop-btn-tag{font-size:.6rem;font-weight:900;padding:1px 5px;border-radius:6px;
-  background:rgba(56,189,248,.18);color:var(--cyan)}
+
+.shop-btn-tag{
+  font-size:.6rem;
+  font-weight:900;
+  padding:1px 5px;
+  border-radius:6px;
+  background:rgba(56,189,248,.18);
+  color:var(--cyan);
+  white-space:nowrap;
+}
+
 .shop-btn-sub{font-size:.67rem;color:var(--dim);font-weight:600}
-.shop-btn-price{margin-top:3px;font-size:.84rem;font-weight:900;color:var(--gold);
-  text-shadow:0 0 10px rgba(251,191,36,.3)}
-/* MODAL */
-.modal{position:fixed;inset:0;background:rgba(3,5,10,.88);backdrop-filter:blur(8px);
-  display:none;align-items:center;justify-content:center;padding:16px;z-index:1000}
+
+.shop-btn-price{
+  margin-top:3px;
+  font-size:.84rem;
+  font-weight:900;
+  color:var(--gold);
+  text-shadow:0 0 10px rgba(251,191,36,.3);
+}
+
+/* ═══════════════════════════════════════════════════════
+   14. MODALS
+   ═══════════════════════════════════════════════════════ */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(3,5,10,.88);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  z-index:1000;
+}
+
 .modal.open{display:flex}
-.modal-card{width:100%;max-width:440px;max-height:84dvh;background:rgba(18,25,42,.94);
-  border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:16px;
-  display:flex;flex-direction:column;gap:12px;overflow-y:auto;
-  box-shadow:0 24px 60px rgba(0,0,0,.85)}
-.modal-top{display:flex;justify-content:space-between;align-items:center;
-  border-bottom:1px solid var(--border);padding-bottom:10px}
-.modal-top h2{font-size:1.05rem;font-weight:900}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
-  background:rgba(9,13,22,.65);border:1px solid rgba(255,255,255,.06);
-  border-radius:14px;padding:8px;text-align:center}
-.stats span{display:block;font-size:.62rem;color:var(--dim);text-transform:uppercase}
-.stats strong{font-size:.92rem}
-.dex-items{display:flex;flex-direction:column;gap:9px}
-.dex-card{display:flex;align-items:center;gap:12px;background:rgba(25,34,52,.88);
-  border:1px solid var(--border);border-radius:15px;padding:9px 12px}
+
+.modal-card{
+  width:100%;
+  max-width:440px;
+  max-height:84dvh;
+  background:var(--panel-strong);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:22px;
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  overflow-y:auto;
+  box-shadow:0 24px 60px rgba(0,0,0,.85);
+}
+
+.modal-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+  padding-bottom:10px;
+  gap:8px;
+}
+
+.modal-top h2{
+  font-size:1.05rem;
+  font-weight:900;
+}
+
+/* Dex-Tabs */
+.dex-tabs{
+  display:flex;
+  gap:6px;
+  border-bottom:1px solid var(--border);
+  padding-bottom:8px;
+}
+
+.dex-tab{
+  flex:1;
+  padding:8px;
+  background:rgba(30,41,59,.7);
+  border:1px solid var(--border);
+  border-radius:10px;
+  color:var(--dim);
+  font-weight:800;
+  font-size:.78rem;
+  cursor:pointer;
+  transition:all .15s ease;
+}
+
+.dex-tab.active{
+  background:linear-gradient(135deg,#2563eb,#7c3aed);
+  color:#fff;
+  border-color:rgba(196,181,253,.35);
+}
+
+.dex-tab:active{transform:scale(.96)}
+
+/* Stats Summary */
+.stats-summary{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  background:rgba(9,13,22,.65);
+  border:1px solid var(--border-faint);
+  border-radius:14px;
+  padding:8px;
+  text-align:center;
+}
+
+.stats-summary div span{
+  display:block;
+  font-size:.62rem;
+  color:var(--dim);
+  text-transform:uppercase;
+}
+
+.stats-summary div strong{
+  font-size:.92rem;
+  color:var(--text);
+}
+
+/* Dex-Items */
+.dex-items{
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+
+.dex-card{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:rgba(25,34,52,.88);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:9px 12px;
+}
+
 .dex-card.locked{opacity:.55}
-.dex-avatar{width:52px;height:52px;border-radius:50%;flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;font-size:1.3rem;
-  font-weight:900;color:#fff;text-shadow:0 2px 5px rgba(0,0,0,.8)}
-.dex-meta{flex:1}
-.dex-rarity{display:inline-block;font-size:.58rem;font-weight:900;text-transform:uppercase;
-  letter-spacing:.6px;padding:1px 6px;border-radius:6px;margin-bottom:3px;
-  background:rgba(255,255,255,.08)}
+
+.dex-avatar{
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.35rem;
+  font-weight:900;
+  color:#fff;
+  text-shadow:0 2px 5px rgba(0,0,0,.8);
+  border:2.5px solid #334155;
+  background:#090d16;
+}
+
+.dex-meta{flex:1;min-width:0}
+
+.dex-rarity{
+  display:inline-block;
+  font-size:.58rem;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.6px;
+  padding:1px 6px;
+  border-radius:6px;
+  margin-bottom:3px;
+  background:rgba(255,255,255,.08);
+}
+
 .dex-meta h3{font-size:.9rem;font-weight:800}
 .dex-meta p{font-size:.73rem;color:var(--dim);margin-top:2px;line-height:1.3}
-/* TOAST */
-.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-130px);
-  background:linear-gradient(135deg,#2563eb,#9333ea,#db2777);color:#fff;
-  padding:10px 18px;border-radius:999px;font-size:.82rem;font-weight:900;
-  box-shadow:0 12px 30px rgba(0,0,0,.65);z-index:2500;pointer-events:none;
-  white-space:nowrap;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+
+/* Achievements */
+.achievement-card{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:rgba(25,34,52,.88);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:10px 12px;
+}
+
+.achievement-card.unlocked{
+  border-color:rgba(52,211,153,.4);
+  background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(25,34,52,.88));
+}
+
+.achievement-icon{
+  width:44px;
+  height:44px;
+  border-radius:12px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.4rem;
+  background:rgba(9,13,22,.7);
+  border:1.5px solid var(--border);
+}
+
+.achievement-card.unlocked .achievement-icon{
+  border-color:var(--emerald);
+  box-shadow:0 0 12px rgba(52,211,153,.5);
+}
+
+.achievement-meta{flex:1;min-width:0}
+.achievement-meta h3{font-size:.85rem;font-weight:800}
+.achievement-meta p{font-size:.72rem;color:var(--dim);margin-top:2px;line-height:1.3}
+.achievement-status{
+  font-size:.6rem;
+  font-weight:900;
+  padding:2px 7px;
+  border-radius:6px;
+  background:rgba(52,211,153,.2);
+  color:var(--emerald);
+}
+
+.achievement-card:not(.unlocked) .achievement-status{
+  background:rgba(148,163,184,.15);
+  color:var(--dim);
+}
+
+/* Settings */
+.setting-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 4px;
+  border-bottom:1px solid var(--border-faint);
+}
+
+.setting-row:last-child{border-bottom:none}
+
+.setting-info{flex:1}
+.setting-info h3{font-size:.85rem;font-weight:800}
+.setting-info p{font-size:.7rem;color:var(--dim);margin-top:2px}
+
+.toggle-switch{
+  width:46px;
+  height:26px;
+  border-radius:999px;
+  background:rgba(30,41,59,.9);
+  border:1px solid var(--border);
+  position:relative;
+  cursor:pointer;
+  transition:background .2s ease;
+  flex-shrink:0;
+}
+
+.toggle-switch::after{
+  content:"";
+  position:absolute;
+  top:2px;
+  left:2px;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:#94a3b8;
+  transition:transform .2s ease,background .2s ease;
+}
+
+.toggle-switch.on{
+  background:linear-gradient(135deg,#2563eb,#7c3aed);
+  border-color:rgba(196,181,253,.35);
+}
+
+.toggle-switch.on::after{
+  background:#fff;
+  transform:translateX(20px);
+}
+
+/* ═══════════════════════════════════════════════════════
+   15. TOAST
+   ═══════════════════════════════════════════════════════ */
+.toast{
+  position:fixed;
+  top:14px;
+  left:50%;
+  transform:translateX(-50%) translateY(-130px);
+  background:linear-gradient(135deg,#2563eb,#9333ea,#db2777);
+  color:#fff;
+  padding:10px 18px;
+  border-radius:999px;
+  font-size:.82rem;
+  font-weight:900;
+  box-shadow:0 12px 30px rgba(0,0,0,.65);
+  z-index:2500;
+  pointer-events:none;
+  white-space:nowrap;
+  max-width:calc(100vw - 32px);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  transition:transform .35s cubic-bezier(.22,1,.36,1);
+}
+
 .toast.show{transform:translateX(-50%) translateY(0)}
+
+.toast.achievement{
+  background:linear-gradient(135deg,#10b981,#059669,#047857);
+}
+
+/* ═══════════════════════════════════════════════════════
+   16. REDUCED MOTION
+   ═══════════════════════════════════════════════════════ */
+body.reduced-motion .crate,
+body.reduced-motion .crate-core,
+body.reduced-motion .unit-orbit,
+body.reduced-motion .crown,
+body.reduced-motion .logo-title,
+body.reduced-motion .progress-fill{
+  animation:none !important;
+}
+
+body.reduced-motion .fx-ring,
+body.reduced-motion .fx-spark{
+  animation-duration:.2s !important;
+}
+
+/* ═══════════════════════════════════════════════════════
+   17. SCROLLBAR
+   ═══════════════════════════════════════════════════════ */
+.modal-card::-webkit-scrollbar{width:6px}
+.modal-card::-webkit-scrollbar-track{background:transparent}
+.modal-card::-webkit-scrollbar-thumb{background:rgba(148,163,184,.3);border-radius:3px}
 </style>
 </head>
 <body>
+
 <canvas id="cosmos"></canvas>
 <div class="nebula"></div>
 <div id="toast" class="toast">Neue Evolution entdeckt!</div>
 <div id="ghost"></div>
 
 <div class="app">
+
+  <!-- HEADER -->
   <header class="header">
-    <div>
+    <div class="logo-block">
       <div class="logo-title">BIG BANG EVOLUTION</div>
       <div class="logo-sub" id="subtitle">Höchste Stufe: Lv. 1 / 50</div>
     </div>
-    <div class="nav">
-      <button class="icon-btn" id="sound-btn">🔊</button>
-      <button class="icon-btn dex-btn" id="open-dex">📖 Index</button>
-      <button class="icon-btn" id="reset-btn">↺</button>
+    <div class="nav-btns">
+      <button class="icon-btn" id="sound-btn" title="Sound">🔊</button>
+      <button class="icon-btn dex-btn" id="open-dex">📖</button>
+      <button class="icon-btn" id="open-settings" title="Einstellungen">⚙️</button>
+      <button class="icon-btn" id="reset-btn" title="Reset">↺</button>
     </div>
   </header>
 
+  <!-- HUD -->
   <section class="hud">
-    <div class="hud-card"><span class="hud-label">Münzen</span><span class="hud-value gold" id="coins">0</span></div>
-    <div class="hud-card"><span class="hud-label">Münzen/Sek</span><span class="hud-value green" id="income">+0/s</span></div>
-    <div class="hud-card"><span class="hud-label">Combo</span><span class="hud-value combo" id="combo">1.0x</span></div>
+    <div class="hud-card">
+      <span class="hud-label">Münzen</span>
+      <span class="hud-value gold" id="coins">0</span>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Münzen/Sek</span>
+      <span class="hud-value green" id="income">+0/s</span>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Combo</span>
+      <span class="hud-value combo-val" id="combo">1.0x</span>
+      <div class="combo-bar"><div class="combo-fill" id="combo-fill"></div></div>
+    </div>
   </section>
 
+  <!-- SPAWN-PROGRESS -->
   <section class="progress-panel">
-    <div class="progress-header"><span>⚡ Nächste Energie-Kiste</span><span id="timer-text">4.0s</span></div>
-    <div class="progress-bg"><div class="progress-fill" id="progress"></div></div>
+    <div class="progress-header">
+      <span>⚡ Nächste Energie-Kiste</span>
+      <span id="timer-text">4.0s</span>
+    </div>
+    <div class="progress-bg">
+      <div class="progress-fill" id="progress"></div>
+    </div>
   </section>
 
-  <main class="arena" id="arena"><div class="grid" id="grid"></div></main>
+  <!-- ARENA -->
+  <main class="arena" id="arena">
+    <div class="grid" id="grid"></div>
+  </main>
 
+  <!-- SHOP -->
   <section class="shop">
-    <div class="shop-head"><span>🛒 Evolution Shop</span><span id="speed-lvl">Kisten-Speed: Lv. 1</span></div>
+    <div class="shop-head">
+      <span>🛒 Evolution Shop</span>
+      <span id="speed-lvl">Kisten-Speed: Lv. 1</span>
+    </div>
     <div class="shop-grid">
-      <div class="shop-btn" id="buy-btn">
-        <div class="shop-btn-top"><span class="shop-btn-title" id="buy-title">Stufe 1 kaufen</span>
-          <span class="shop-btn-tag" id="buy-tag">TAG</span></div>
+      <div class="shop-btn" id="buy-btn" role="button" tabindex="0">
+        <div class="shop-btn-top">
+          <span class="shop-btn-title" id="buy-title">Stufe 1 kaufen</span>
+          <span class="shop-btn-tag" id="buy-tag">Lv.1</span>
+        </div>
         <span class="shop-btn-sub" id="buy-sub">Sofort spawnen</span>
         <span class="shop-btn-price" id="buy-cost">🪙 25</span>
       </div>
-      <div class="shop-btn" id="speed-btn">
-        <div class="shop-btn-top"><span class="shop-btn-title">Kisten-Turbo</span>
-          <span class="shop-btn-tag" id="speed-tag">LV. 1</span></div>
+      <div class="shop-btn" id="speed-btn" role="button" tabindex="0">
+        <div class="shop-btn-top">
+          <span class="shop-btn-title">Kisten-Turbo</span>
+          <span class="shop-btn-tag" id="speed-tag">LV.1</span>
+        </div>
         <span class="shop-btn-sub" id="speed-desc">-0.30s Spawnzeit</span>
         <span class="shop-btn-price" id="speed-cost">🪙 50</span>
       </div>
     </div>
   </section>
+
 </div>
 
+<!-- ═══ DEX MODAL (Lexikon + Erfolge) ═══ -->
 <div class="modal" id="dex-modal">
   <div class="modal-card">
-    <div class="modal-top"><h2>📖 Evolutions-Lexikon</h2>
-      <button class="icon-btn" id="close-dex">✕</button></div>
-    <div class="stats">
+    <div class="modal-top">
+      <h2>📖 Evolutions-Lexikon</h2>
+      <button class="icon-btn" id="close-dex">✕</button>
+    </div>
+    <div class="dex-tabs">
+      <button class="dex-tab active" data-tab="evolutions">🧬 Evolutionen</button>
+      <button class="dex-tab" data-tab="achievements">🏆 Erfolge</button>
+    </div>
+    <div class="stats-summary">
       <div><span>Merges</span><strong id="stat-merges">0</strong></div>
       <div><span>Kisten</span><strong id="stat-crates">0</strong></div>
       <div><span>Fortschritt</span><strong id="stat-progress">1/50</strong></div>
@@ -294,536 +1237,1205 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg-deep);color
   </div>
 </div>
 
+<!-- ═══ STATS MODAL ═══ -->
+<div class="modal" id="stats-modal">
+  <div class="modal-card">
+    <div class="modal-top">
+      <h2>📊 Statistik</h2>
+      <button class="icon-btn" id="close-stats">✕</button>
+    </div>
+    <div class="stats-summary" style="grid-template-columns:1fr 1fr">
+      <div><span>Merges gesamt</span><strong id="s-merges">0</strong></div>
+      <div><span>Kisten geöffnet</span><strong id="s-crates">0</strong></div>
+      <div><span>Käufe</span><strong id="s-buys">0</strong></div>
+      <div><span>Speed-Upgrades</span><strong id="s-speed">0</strong></div>
+      <div><span>Max-Combo</span><strong id="s-maxcombo">1.0x</strong></div>
+      <div><span>Gesamt-Münzen</span><strong id="s-totalcoins">0</strong></div>
+      <div><span>Höchste Stufe</span><strong id="s-highest">1</strong></div>
+      <div><span>Spielzeit</span><strong id="s-playtime">0m</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SETTINGS MODAL ═══ -->
+<div class="modal" id="settings-modal">
+  <div class="modal-card">
+    <div class="modal-top">
+      <h2>⚙️ Einstellungen</h2>
+      <button class="icon-btn" id="close-settings">✕</button>
+    </div>
+    <div class="setting-row">
+      <div class="setting-info">
+        <h3>🔊 Sound</h3>
+        <p>Effekte beim Spielen abspielen</p>
+      </div>
+      <div class="toggle-switch on" id="toggle-sound"></div>
+    </div>
+    <div class="setting-row">
+      <div class="setting-info">
+        <h3>✨ Partikel</h3>
+        <p>Glanz-Effekte bei Aktionen</p>
+      </div>
+      <div class="toggle-switch on" id="toggle-particles"></div>
+    </div>
+    <div class="setting-row">
+      <div class="setting-info">
+        <h3>🎬 Reduzierte Animation</h3>
+        <p>Weniger Bewegung (Akku-schonend)</p>
+      </div>
+      <div class="toggle-switch" id="toggle-motion"></div>
+    </div>
+    <div class="setting-row" style="border-top:1px solid var(--border);padding-top:14px;margin-top:4px">
+      <div class="setting-info">
+        <h3>📊 Statistik</h3>
+        <p>Detaillierte Spielzahlen</p>
+      </div>
+      <button class="icon-btn dex-btn" id="open-stats" style="font-size:.8rem;padding:8px 14px">Ansehen</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ OFFLINE MODAL ═══ -->
 <div class="modal" id="offline-modal">
   <div class="modal-card" style="text-align:center">
-    <div class="modal-top" style="justify-content:center"><h2>⚡ Willkommen zurück!</h2></div>
-    <p style="font-size:.86rem;color:var(--dim);line-height:1.4">Deine Evolutionen haben weiter Münzen produziert:</p>
-    <div style="font-size:1.65rem;font-weight:900;color:var(--gold);margin:6px 0" id="offline-coins">+0 🪙</div>
-    <button class="icon-btn dex-btn" id="claim-offline" style="padding:12px;font-size:.95rem;width:100%">Münzen einsammeln!</button>
+    <div class="modal-top" style="justify-content:center">
+      <h2>⚡ Willkommen zurück!</h2>
+    </div>
+    <p style="font-size:.86rem;color:var(--dim);line-height:1.4">
+      Deine Evolutionen haben weiter Münzen produziert:
+    </p>
+    <div style="font-size:1.65rem;font-weight:900;color:var(--gold);margin:6px 0" id="offline-coins">
+      +0 🪙
+    </div>
+    <button class="icon-btn dex-btn" id="claim-offline" style="padding:12px;font-size:.95rem;width:100%">
+      Münzen einsammeln!
+    </button>
   </div>
 </div>
 
 <script>
-/* ============ 1. ANTI-ZOOM ============ */
-let lastTouch=0;
-document.addEventListener("touchstart",e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
-document.addEventListener("touchend",e=>{const n=Date.now();if(n-lastTouch<=350)e.preventDefault();lastTouch=n},{passive:false});
-document.addEventListener("gesturestart",e=>e.preventDefault());
-document.addEventListener("dblclick",e=>e.preventDefault());
+/* ═══════════════════════════════════════════════════════
+   1. ANTI-ZOOM / TOUCH-SCHUTZ
+   ═══════════════════════════════════════════════════════ */
+let lastTouchTime = 0;
 
-/* ============ 2. STERNENFELD ============ */
-const cvs=document.getElementById("cosmos"),cx=cvs.getContext("2d");
-let stars=[],shooters=[];
-function resizeStars(){
-  cvs.width=innerWidth;cvs.height=innerHeight;
-  stars=Array.from({length:70},()=>({
-    x:Math.random()*cvs.width,y:Math.random()*cvs.height,
-    r:Math.random()*1.6+.4,a:Math.random()*.8+.2,
-    s:Math.random()*.15+.03,t:Math.random()*.03+.01
+document.addEventListener("touchstart", e => {
+  if (e.touches.length > 1) e.preventDefault();
+}, { passive: false });
+
+document.addEventListener("touchend", e => {
+  const now = Date.now();
+  if (now - lastTouchTime <= 350) e.preventDefault();
+  lastTouchTime = now;
+}, { passive: false });
+
+document.addEventListener("gesturestart", e => e.preventDefault(), { passive: false });
+document.addEventListener("gesturechange", e => e.preventDefault(), { passive: false });
+document.addEventListener("gestureend", e => e.preventDefault(), { passive: false });
+document.addEventListener("dblclick", e => e.preventDefault(), { passive: false });
+
+/* ═══════════════════════════════════════════════════════
+   2. STERNENFELD
+   ═══════════════════════════════════════════════════════ */
+const canvas = document.getElementById("cosmos");
+const cx = canvas.getContext("2d");
+let stars = [];
+let shooters = [];
+
+function resizeStars() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  stars = Array.from({ length: 70 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 1.6 + 0.4,
+    a: Math.random() * 0.8 + 0.2,
+    s: Math.random() * 0.15 + 0.03,
+    t: Math.random() * 0.03 + 0.01
   }));
 }
-function drawStars(){
-  cx.clearRect(0,0,cvs.width,cvs.height);
-  for(const s of stars){
-    s.y-=s.s;if(s.y<0){s.y=cvs.height;s.x=Math.random()*cvs.width}
-    s.a+=s.t;if(s.a>1||s.a<.2)s.t*=-1;
-    cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.28);
-    cx.fillStyle=`rgba(226,232,240,${s.a})`;cx.fill();
+
+function drawStars() {
+  cx.clearRect(0, 0, canvas.width, canvas.height);
+  for (const s of stars) {
+    s.y -= s.s;
+    if (s.y < 0) {
+      s.y = canvas.height;
+      s.x = Math.random() * canvas.width;
+    }
+    s.a += s.t;
+    if (s.a > 1 || s.a < 0.2) s.t *= -1;
+    cx.beginPath();
+    cx.arc(s.x, s.y, s.r, 0, 6.2832);
+    cx.fillStyle = `rgba(226,232,240,${s.a})`;
+    cx.fill();
   }
-  if(Math.random()<.008&&shooters.length<2){
-    shooters.push({x:Math.random()*cvs.width*.8,y:Math.random()*cvs.height*.35,
-      len:Math.random()*60+40,s:Math.random()*7+6,a:1});
+  if (Math.random() < 0.008 && shooters.length < 2) {
+    shooters.push({
+      x: Math.random() * canvas.width * 0.8,
+      y: Math.random() * canvas.height * 0.35,
+      len: Math.random() * 60 + 40,
+      s: Math.random() * 7 + 6,
+      a: 1
+    });
   }
-  for(let i=shooters.length-1;i>=0;i--){
-    const s=shooters[i];s.x+=s.s;s.y+=s.s*.55;s.a-=.022;
-    if(s.a<=0){shooters.splice(i,1);continue}
-    const g=cx.createLinearGradient(s.x,s.y,s.x-s.len,s.y-s.len*.55);
-    g.addColorStop(0,`rgba(255,255,255,${s.a})`);g.addColorStop(1,"rgba(56,189,248,0)");
-    cx.strokeStyle=g;cx.lineWidth=2;cx.beginPath();
-    cx.moveTo(s.x,s.y);cx.lineTo(s.x-s.len,s.y-s.len*.55);cx.stroke();
+  for (let i = shooters.length - 1; i >= 0; i--) {
+    const s = shooters[i];
+    s.x += s.s;
+    s.y += s.s * 0.55;
+    s.a -= 0.022;
+    if (s.a <= 0) {
+      shooters.splice(i, 1);
+      continue;
+    }
+    const g = cx.createLinearGradient(s.x, s.y, s.x - s.len, s.y - s.len * 0.55);
+    g.addColorStop(0, `rgba(255,255,255,${s.a})`);
+    g.addColorStop(1, "rgba(56,189,248,0)");
+    cx.strokeStyle = g;
+    cx.lineWidth = 2;
+    cx.beginPath();
+    cx.moveTo(s.x, s.y);
+    cx.lineTo(s.x - s.len, s.y - s.len * 0.55);
+    cx.stroke();
   }
   requestAnimationFrame(drawStars);
 }
-addEventListener("resize",resizeStars);resizeStars();drawStars();
 
-/* ============ 3. 50 STUFEN ============ */
-const NAMES=["Der Anfang","Erste Schritte","Locken & Style","Hype-Modus","Energie-Boost",
-"Shadow Hoodie","Neon-Puls","Sternenkind","Plasma-Kern","Überladung",
-"Nova-Explosion","Quanten-Sprung","Zeit-Riss","Galaxie-Wanderer","Kosmischer Krieger",
-"Pulsar-Meister","Schwarzes Loch","Nebel-Wächter","Supernova","Quasar",
-"Hyperraum","Dimensions-Reisender","Sternen-Zerstörer","Kosmos-Titan","Universum-Schmied",
-"Multiversum","Void-Lord","Äonen-Wächter","Der Ewige","Unendlichkeit",
-"Kosmischer Gott","Schöpfer","Big Bang Boss","Singularität","Omega",
-"Alpha","Titan der Zeit","Schicksalsweber","Ewigkeits-Kaiser","Sternen-König",
-"Galaxien-Herrscher","Kosmos-Kaiser","Urknall-Meister","Dimensions-Gott","Allmächtiger",
-"Omnipotenter","Der Unendliche","Das Absolute","Nullpunkt","∞ Ewige Legende"];
-const RARITY=[{max:5,n:"Common",c:"#94a3b8"},{max:10,n:"Uncommon",c:"#22c55e"},
-{max:15,n:"Rare",c:"#3b82f6"},{max:20,n:"Epic",c:"#a855f7"},
-{max:25,n:"Legendary",c:"#f59e0b"},{max:30,n:"Mythic",c:"#ef4444"},
-{max:35,n:"Cosmic",c:"#ec4899"},{max:40,n:"Divine",c:"#fbbf24"},
-{max:45,n:"Transcendent",c:"#8b5cf6"},{max:50,n:"Supreme",c:"#fde047"}];
-const EMOJIS=["🌱","🌿","🍀","⭐","💫","✨","🔥","⚡","🌟","💎"];
+window.addEventListener("resize", resizeStars);
+resizeStars();
+drawStars();
 
-const LEVELS=NAMES.map((name,i)=>{
-  const lvl=i+1, tier=RARITY.find(r=>lvl<=r.max);
-  const hue=220-(i)*180/49; // 220 (blau) → 40 (gold)
+/* ═══════════════════════════════════════════════════════
+   3. 50 EVOLUTIONS-STUFEN
+   ═══════════════════════════════════════════════════════ */
+const NAMES = [
+  "Der Anfang","Erste Schritte","Locken & Style","Hype-Modus","Energie-Boost",
+  "Shadow Hoodie","Neon-Puls","Sternenkind","Plasma-Kern","Überladung",
+  "Nova-Explosion","Quanten-Sprung","Zeit-Riss","Galaxie-Wanderer","Kosmischer Krieger",
+  "Pulsar-Meister","Schwarzes Loch","Nebel-Wächter","Supernova","Quasar",
+  "Hyperraum","Dimensions-Reisender","Sternen-Zerstörer","Kosmos-Titan","Universum-Schmied",
+  "Multiversum","Void-Lord","Äonen-Wächter","Der Ewige","Unendlichkeit",
+  "Kosmischer Gott","Schöpfer","Big Bang Boss","Singularität","Omega",
+  "Alpha","Titan der Zeit","Schicksalsweber","Ewigkeits-Kaiser","Sternen-König",
+  "Galaxien-Herrscher","Kosmos-Kaiser","Urknall-Meister","Dimensions-Gott","Allmächtiger",
+  "Omnipotenter","Der Unendliche","Das Absolute","Nullpunkt","∞ Ewige Legende"
+];
+
+const RARITIES = [
+  { max: 5,  name: "Common",      color: "#94a3b8" },
+  { max: 10, name: "Uncommon",    color: "#22c55e" },
+  { max: 15, name: "Rare",        color: "#3b82f6" },
+  { max: 20, name: "Epic",        color: "#a855f7" },
+  { max: 25, name: "Legendary",   color: "#f59e0b" },
+  { max: 30, name: "Mythic",      color: "#ef4444" },
+  { max: 35, name: "Cosmic",      color: "#ec4899" },
+  { max: 40, name: "Divine",      color: "#fbbf24" },
+  { max: 45, name: "Transcendent",color: "#8b5cf6" },
+  { max: 50, name: "Supreme",     color: "#fde047" }
+];
+
+const LEVELS = NAMES.map((name, i) => {
+  const lvl = i + 1;
+  const tier = RARITIES.find(r => lvl <= r.max);
+  const hue = 220 - (i * 180) / 49;   // 220 (Blau) → 40 (Gold)
+  const income = Math.floor(Math.pow(1.7, lvl - 1));
   return {
-    level:lvl, name, rarity:tier.n, rarityColor:tier.c,
-    hue, color:`hsl(${hue},75%,58%)`,
-    glow:`hsla(${hue},80%,60%,.45)`,
-    income:Math.floor(Math.pow(1.7,lvl-1)),
-    emoji:EMOJIS[Math.ceil(lvl/5)-1]||"✦",
-    desc:`${tier.n} · +${Math.floor(Math.pow(1.7,lvl-1)).toLocaleString("de-DE")} 🪙/s`
+    level: lvl,
+    name,
+    rarity: tier.name,
+    rarityColor: tier.color,
+    hue,
+    color: `hsl(${hue},75%,58%)`,
+    glow: `hsla(${hue},80%,60%,.45)`,
+    income,
+    desc: `${tier.name} · +${income.toLocaleString("de-DE")} 🪙/s`
   };
 });
 
-const MAX_LVL=50, GRID=16, KEY="bbe_cosmic_50";
-const state={
-  coins:100, board:Array(GRID).fill(null), unlocked:1, speedLvl:1,
-  buyCount:0, spawnAccum:0, merges:0, crates:0, sound:true, lastSave:Date.now()
+const MAX_LVL = 50;
+const GRID_SIZE = 16;
+const STORAGE_KEY = "bbe_cosmic_50";
+
+/* ═══════════════════════════════════════════════════════
+   4. ERFOLGE
+   ═══════════════════════════════════════════════════════ */
+const ACHIEVEMENTS = [
+  { id: "first_merge",    icon: "🧬", name: "Erste Fusion",       desc: "Verschmelze zwei Einheiten",         check: s => s.merges >= 1 },
+  { id: "merge_10",       icon: "🔬", name: "Fusions-Forscher",   desc: "10 Merges durchführen",              check: s => s.merges >= 10 },
+  { id: "merge_100",      icon: "⚗️", name: "Labor-Meister",      desc: "100 Merges durchführen",             check: s => s.merges >= 100 },
+  { id: "merge_1000",     icon: "🧪", name: "Fusions-Legende",    desc: "1.000 Merges durchführen",           check: s => s.merges >= 1000 },
+  { id: "crate_1",        icon: "📦", name: "Erste Kiste",        desc: "Erste Energie-Kiste öffnen",         check: s => s.crates >= 1 },
+  { id: "crate_100",      icon: "🎁", name: "Kisten-Jäger",       desc: "100 Kisten öffnen",                  check: s => s.crates >= 100 },
+  { id: "crate_1000",     icon: "🏭", name: "Kisten-Fabrik",      desc: "1.000 Kisten öffnen",                check: s => s.crates >= 1000 },
+  { id: "lvl_5",          icon: "⭐", name: "Aufsteiger",         desc: "Stufe 5 erreichen",                  check: s => s.unlocked >= 5 },
+  { id: "lvl_10",         icon: "🌟", name: "Sternenkrieger",     desc: "Stufe 10 erreichen",                 check: s => s.unlocked >= 10 },
+  { id: "lvl_20",         icon: "💫", name: "Galaxie-Held",       desc: "Stufe 20 erreichen",                 check: s => s.unlocked >= 20 },
+  { id: "lvl_30",         icon: "🔥", name: "Kosmos-Titan",       desc: "Stufe 30 erreichen",                 check: s => s.unlocked >= 30 },
+  { id: "lvl_40",         icon: "👑", name: "Herrscher",          desc: "Stufe 40 erreichen",                 check: s => s.unlocked >= 40 },
+  { id: "lvl_50",         icon: "∞",  name: "Ewige Legende",      desc: "Stufe 50 erreichen",                 check: s => s.unlocked >= 50 },
+  { id: "coins_10k",      icon: "💰", name: "Sparschwein",        desc: "10.000 Münzen gesammelt",            check: s => s.totalCoins >= 10000 },
+  { id: "coins_100k",     icon: "💎", name: "Millionär",          desc: "100.000 Münzen gesammelt",           check: s => s.totalCoins >= 100000 },
+  { id: "combo_max",      icon: "🎯", name: "Combo-Meister",      desc: "Max-Combo (3.0x) erreichen",         check: s => s.maxCombo >= 3 },
+  { id: "buy_10",         icon: "🛍️", name: "Shopper",            desc: "10 Einheiten kaufen",                check: s => s.buyCount >= 10 },
+  { id: "board_full",     icon: "🎲", name: "Volles Feld",        desc: "Alle 16 Felder belegen",             check: s => s.board.every(c => c !== null) }
+];
+
+/* ═══════════════════════════════════════════════════════
+   5. STATE
+   ═══════════════════════════════════════════════════════ */
+const defaultState = {
+  coins: 100,
+  board: Array(GRID_SIZE).fill(null),
+  unlocked: 1,
+  speedLvl: 1,
+  buyCount: 0,
+  spawnAccum: 0,
+  merges: 0,
+  crates: 0,
+  totalCoins: 0,
+  maxCombo: 1,
+  buyCount2: 0,
+  speedUpgrades: 0,
+  sound: true,
+  particles: true,
+  reducedMotion: false,
+  unlockedAchievements: [],
+  startTime: Date.now(),
+  lastSave: Date.now()
 };
 
-let combo=1.0, comboTimer=null;
-function boostCombo(){
-  combo=Math.min(3.0,+(combo+.25).toFixed(2));
+let state = { ...defaultState };
+let combo = 1.0;
+let comboTimer = null;
+
+function boostCombo() {
+  combo = Math.min(3.0, +(combo + 0.25).toFixed(2));
+  if (combo > state.maxCombo) state.maxCombo = combo;
   clearTimeout(comboTimer);
-  comboTimer=setTimeout(()=>{combo=1;updateUI()},4500);
+  comboTimer = setTimeout(() => {
+    combo = 1.0;
+    updateUI();
+  }, 4500);
 }
 
-/* ============ 4. AUDIO ============ */
-const Audio={ctx:null,
-  init(){if(!this.ctx){const A=window.AudioContext||window.webkitAudioContext;if(A)this.ctx=new A()}
-    if(this.ctx&&this.ctx.state==="suspended")this.ctx.resume().catch(()=>{})},
-  tone(f,type,dur,vol=.1,slide=null){
-    if(!state.sound)return;this.init();if(!this.ctx)return;
-    const o=this.ctx.createOscillator(),g=this.ctx.createGain();
-    o.type=type;o.frequency.setValueAtTime(f,this.ctx.currentTime);
-    if(slide)o.frequency.exponentialRampToValueAtTime(slide,this.ctx.currentTime+dur);
-    g.gain.setValueAtTime(vol,this.ctx.currentTime);
-    g.gain.exponentialRampToValueAtTime(.001,this.ctx.currentTime+dur);
-    o.connect(g);g.connect(this.ctx.destination);o.start();o.stop(this.ctx.currentTime+dur);
+/* ═══════════════════════════════════════════════════════
+   6. AUDIO
+   ═══════════════════════════════════════════════════════ */
+const Audio = {
+  ctx: null,
+  init() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) this.ctx = new AC();
+    }
+    if (this.ctx && this.ctx.state === "suspended") {
+      this.ctx.resume().catch(() => {});
+    }
   },
-  crate(){this.tone(340,"triangle",.13,.13,660)},
-  merge(l){const b=290+l*70;this.tone(b,"sine",.24,.16,b*1.65);
-    setTimeout(()=>this.tone(b*1.5,"triangle",.2,.11,b*2),55)},
-  final(){[523,659,784,1046,1318].forEach((n,i)=>setTimeout(()=>this.tone(n,"triangle",.36,.15),i*85))},
-  buy(){this.tone(520,"sine",.09,.1,780)}
+  tone(freq, type, dur, vol = 0.1, slide = null) {
+    if (!state.sound) return;
+    this.init();
+    if (!this.ctx) return;
+    const o = this.ctx.createOscillator();
+    const g = this.ctx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, this.ctx.currentTime);
+    if (slide) o.frequency.exponentialRampToValueAtTime(slide, this.ctx.currentTime + dur);
+    g.gain.setValueAtTime(vol, this.ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + dur);
+    o.connect(g);
+    g.connect(this.ctx.destination);
+    o.start();
+    o.stop(this.ctx.currentTime + dur);
+  },
+  crate() { this.tone(340, "triangle", 0.13, 0.13, 660); },
+  merge(lvl) {
+    const base = 290 + lvl * 70;
+    this.tone(base, "sine", 0.24, 0.16, base * 1.65);
+    setTimeout(() => this.tone(base * 1.5, "triangle", 0.2, 0.11, base * 2), 55);
+  },
+  final() {
+    [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((n, i) =>
+      setTimeout(() => this.tone(n, "triangle", 0.36, 0.15), i * 85)
+    );
+  },
+  buy() { this.tone(520, "sine", 0.09, 0.1, 780); },
+  achievement() {
+    [660, 880, 1046].forEach((n, i) =>
+      setTimeout(() => this.tone(n, "triangle", 0.2, 0.12), i * 90)
+    );
+  }
 };
 
-/* ============ 5. DOM & HELPER ============ */
-const $=id=>document.getElementById(id);
-const arena=$("arena"), grid=$("grid"), ghost=$("ghost");
-const elCoins=$("coins"), elIncome=$("income"), elCombo=$("combo");
-const elProgress=$("progress"), elTimer=$("timer-text"), elSpeedLvl=$("speed-lvl");
-const elBuyBtn=$("buy-btn"), elBuyTitle=$("buy-title"), elBuyTag=$("buy-tag"),
-      elBuySub=$("buy-sub"), elBuyCost=$("buy-cost");
-const elSpeedBtn=$("speed-btn"), elSpeedTag=$("speed-tag"),
-      elSpeedDesc=$("speed-desc"), elSpeedCost=$("speed-cost");
-const elSubtitle=$("subtitle"), elToast=$("toast");
+/* ═══════════════════════════════════════════════════════
+   7. DOM-REFS
+   ═══════════════════════════════════════════════════════ */
+const $ = id => document.getElementById(id);
+const arena = $("arena");
+const gridEl = $("grid");
+const ghost = $("ghost");
+const elCoins = $("coins");
+const elIncome = $("income");
+const elCombo = $("combo");
+const elComboFill = $("combo-fill");
+const elProgress = $("progress");
+const elTimer = $("timer-text");
+const elSpeedLvl = $("speed-lvl");
+const elSubtitle = $("subtitle");
+const elToast = $("toast");
+const elBuyBtn = $("buy-btn");
+const elBuyTitle = $("buy-title");
+const elBuyTag = $("buy-tag");
+const elBuySub = $("buy-sub");
+const elBuyCost = $("buy-cost");
+const elSpeedBtn = $("speed-btn");
+const elSpeedTag = $("speed-tag");
+const elSpeedDesc = $("speed-desc");
+const elSpeedCost = $("speed-cost");
 
-const UNITS=["","K","M","B","T","Qa","Qi","Sx","Sp","Oc","No","Dc"];
-function fmt(n){
-  if(n<1000)return Math.floor(n).toString();
-  let v=n,u=-1;
-  while(v>=1000&&u<UNITS.length-1){v/=1000;u++}
-  return v.toFixed(2).replace(/\.00$/,"")+UNITS[u+1];
+/* ═══════════════════════════════════════════════════════
+   8. HELPER
+   ═══════════════════════════════════════════════════════ */
+const UNITS = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc"];
+
+function fmt(n) {
+  if (n < 1000) return Math.floor(n).toString();
+  let v = n, u = -1;
+  while (v >= 1000 && u < UNITS.length - 1) { v /= 1000; u++; }
+  return v.toFixed(2).replace(/\.00$/, "") + UNITS[u + 1];
 }
 
-/* ============ 6. FORMELN ============ */
-function spawnInterval(){return Math.max(750,4000-(state.speedLvl-1)*300)}
-function speedCost(){return Math.floor(50*Math.pow(1.55,state.speedLvl-1))}
-function buyableLvl(){return Math.max(1,state.unlocked-3)}
-function crateLvl(){return Math.max(1,Math.ceil(state.unlocked/5))}
-function buyCost(){
-  const lvl=buyableLvl(),base=LEVELS[lvl-1].income*50+5;
-  return Math.floor(base*Math.pow(1.05,state.buyCount));
+function bumpEl(el) {
+  el.classList.remove("bump");
+  void el.offsetWidth;
+  el.classList.add("bump");
 }
-function baseIncome(){return state.board.reduce((s,c)=>s+(c?.type==="creature"?(LEVELS[c.level-1]?.income||0):0),0)}
-function totalIncome(){return Math.floor(baseIncome()*combo)}
 
-/* ============ 7. SPEICHERN ============ */
-function save(){
-  state.lastSave=Date.now();
-  try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
+/* ═══════════════════════════════════════════════════════
+   9. FORMELN
+   ═══════════════════════════════════════════════════════ */
+function spawnInterval() {
+  return Math.max(750, 4000 - (state.speedLvl - 1) * 300);
 }
-function load(){
-  try{
-    const raw=localStorage.getItem(KEY);
-    if(raw){
-      const p=JSON.parse(raw);
-      state={...state,...p};
-      if(!Array.isArray(state.board)||state.board.length!==GRID)
-        state.board=Array(GRID).fill(null);
-      const inc=baseIncome();
-      const el=Math.min(14400,Math.floor((Date.now()-(state.lastSave||Date.now()))/1000));
-      if(inc>0&&el>=10){
-        const earned=Math.floor(inc*el*.5);
-        if(earned>0){
-          state.coins+=earned;
-          $("offline-coins").textContent=`+${fmt(earned)} 🪙`;
+
+function speedCost() {
+  return Math.floor(50 * Math.pow(1.55, state.speedLvl - 1));
+}
+
+/* Kisten-Level: ceil(höchste / 5). Beispiel: Max 6 → Kiste Lv.2 */
+function crateLvl() {
+  return Math.max(1, Math.ceil(state.unlocked / 5));
+}
+
+/* Käufliches Level im Shop: 3 unter höchstem, min. 1 */
+function buyableLvl() {
+  return Math.max(1, state.unlocked - 3);
+}
+
+function buyCost() {
+  const lvl = buyableLvl();
+  const base = LEVELS[lvl - 1].income * 50 + 5;
+  return Math.floor(base * Math.pow(1.05, state.buyCount));
+}
+
+function baseIncome() {
+  return state.board.reduce((sum, c) => {
+    if (c && c.type === "creature") return sum + (LEVELS[c.level - 1]?.income || 0);
+    return sum;
+  }, 0);
+}
+
+function totalIncome() {
+  return Math.floor(baseIncome() * combo);
+}
+
+function hasEmptyTile() {
+  return state.board.some(c => c === null);
+}
+
+function randomEmptyTile() {
+  const empties = [];
+  state.board.forEach((c, i) => { if (c === null) empties.push(i); });
+  if (!empties.length) return -1;
+  return empties[Math.floor(Math.random() * empties.length)];
+}
+
+/* ═══════════════════════════════════════════════════════
+   10. SAVE / LOAD
+   ═══════════════════════════════════════════════════════ */
+function save() {
+  state.lastSave = Date.now();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function load() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = { ...defaultState, ...parsed };
+      if (!Array.isArray(state.board) || state.board.length !== GRID_SIZE) {
+        state.board = Array(GRID_SIZE).fill(null);
+      }
+      if (!Array.isArray(state.unlockedAchievements)) state.unlockedAchievements = [];
+
+      // Offline-Einkommen
+      const inc = baseIncome();
+      const elapsed = Math.min(14400, Math.floor((Date.now() - (state.lastSave || Date.now())) / 1000));
+      if (inc > 0 && elapsed >= 10) {
+        const earned = Math.floor(inc * elapsed * 0.5);
+        if (earned > 0) {
+          state.coins += earned;
+          state.totalCoins += earned;
+          $("offline-coins").textContent = `+${fmt(earned)} 🪙`;
           $("offline-modal").classList.add("open");
         }
       }
-    }else{
-      [5,6,9].forEach(i=>state.board[i]={type:"crate"});
+    } else {
+      // Erststart: 3 Kisten
+      [5, 6, 9].forEach(i => state.board[i] = { type: "crate" });
     }
-  }catch(e){
-    state.board[5]={type:"crate"};state.board[6]={type:"crate"};
+  } catch (e) {
+    state.board[5] = { type: "crate" };
+    state.board[6] = { type: "crate" };
   }
 }
 
-/* ============ 8. PARTIKEL ============ */
-function burst(idx,color,big=false){
-  const tile=grid.children[idx];if(!tile)return;
-  const ring=document.createElement("div");
-  ring.className="ring";ring.style.borderColor=color;
-  tile.appendChild(ring);setTimeout(()=>ring.remove(),560);
-  const n=big?10:6;
-  for(let i=0;i<n;i++){
-    const sp=document.createElement("div");
-    sp.className="spark";
-    sp.style.background=i%2?color:"#fff";
-    sp.style.boxShadow=`0 0 8px ${color}`;
-    const a=(Math.PI*2*i)/n+(Math.random()*.4-.2);
-    const r=(big?46:28)+Math.random()*24;
-    sp.style.setProperty("--tx",`${Math.cos(a)*r}px`);
-    sp.style.setProperty("--ty",`${Math.sin(a)*r}px`);
-    tile.appendChild(sp);setTimeout(()=>sp.remove(),700);
+/* ═══════════════════════════════════════════════════════
+   11. PARTIKEL
+   ═══════════════════════════════════════════════════════ */
+function burst(idx, color, big = false) {
+  if (!state.particles) return;
+  const tile = gridEl.children[idx];
+  if (!tile) return;
+
+  const ring = document.createElement("div");
+  ring.className = "fx-ring";
+  ring.style.borderColor = color;
+  tile.appendChild(ring);
+  setTimeout(() => ring.remove(), 600);
+
+  const n = big ? 12 : 6;
+  for (let i = 0; i < n; i++) {
+    const sp = document.createElement("div");
+    sp.className = "fx-spark";
+    sp.style.background = i % 2 === 0 ? color : "#fff";
+    sp.style.boxShadow = `0 0 8px ${color}`;
+    const angle = (Math.PI * 2 * i) / n + (Math.random() * 0.4 - 0.2);
+    const radius = (big ? 46 : 28) + Math.random() * 24;
+    sp.style.setProperty("--tx", `${Math.cos(angle) * radius}px`);
+    sp.style.setProperty("--ty", `${Math.sin(angle) * radius}px`);
+    tile.appendChild(sp);
+    setTimeout(() => sp.remove(), 720);
   }
-  if(big){arena.classList.remove("shake");void arena.offsetWidth;arena.classList.add("shake")}
-}
-function banner(idx,text){
-  const t=grid.children[idx];if(!t)return;
-  const el=document.createElement("div");el.className="banner";el.textContent=text;
-  t.appendChild(el);setTimeout(()=>el.remove(),960);
-}
-function coinFloat(idx,amount){
-  const t=grid.children[idx];if(!t)return;
-  const el=document.createElement("div");el.className="coin-float";
-  el.textContent=`+${fmt(amount)}`;t.appendChild(el);
-  setTimeout(()=>el.remove(),1020);
-}
-let toastT=null;
-function toast(text){
-  elToast.textContent=text;elToast.classList.add("show");
-  clearTimeout(toastT);toastT=setTimeout(()=>elToast.classList.remove("show"),2400);
+
+  if (big) {
+    arena.classList.remove("shake");
+    void arena.offsetWidth;
+    arena.classList.add("shake");
+  }
 }
 
-/* ============ 9. UNIT RENDER ============ */
-function unitHTML(level,ghostMode=false){
-  const info=LEVELS[level-1];
-  const finale=level===MAX_LVL;
-  return `<div class="unit${finale?" is-finale":""}" style="--c:${info.color};--g:${info.glow};--h:${info.hue}${ghostMode?"":""}">
-    ${ghostMode?"":`<div class="unit-orbit"></div>`}
-    ${finale?'<div class="crown">👑</div>':""}
-    <div class="unit-ring"><div class="unit-avatar"><span class="unit-num">${level===MAX_LVL?"∞":level}</span></div></div>
-    <span class="unit-lvl">${finale?"MAX":`Lv.${level}`}</span>
-  </div>`;
+function banner(idx, text) {
+  const tile = gridEl.children[idx];
+  if (!tile) return;
+  const el = document.createElement("div");
+  el.className = "fx-banner";
+  el.textContent = text;
+  tile.appendChild(el);
+  setTimeout(() => el.remove(), 960);
 }
 
-/* ============ 10. TILE UPDATE (schnell!) ============ */
-function updateTile(idx){
-  const tile=grid.children[idx];if(!tile)return;
-  while(tile.firstChild)tile.removeChild(tile.firstChild);
-  const d=state.board[idx];if(!d)return;
-  if(d.type==="crate"){
-    const c=document.createElement("div");c.className="crate";
-    c.innerHTML='<div class="crate-core">⚡</div><span class="crate-badge">TAP</span>';
+function coinFloat(idx, amount) {
+  if (!state.particles) return;
+  const tile = gridEl.children[idx];
+  if (!tile) return;
+  const el = document.createElement("div");
+  el.className = "fx-coin";
+  el.textContent = `+${fmt(amount)}`;
+  tile.appendChild(el);
+  setTimeout(() => el.remove(), 1020);
+}
+
+let toastTimer = null;
+function showToast(text, type = "normal") {
+  elToast.textContent = text;
+  elToast.className = "toast show" + (type === "achievement" ? " achievement" : "");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => elToast.classList.remove("show"), 2400);
+}
+
+/* ═══════════════════════════════════════════════════════
+   12. UNIT-RENDERING
+   ═══════════════════════════════════════════════════════ */
+function unitHTML(level, ghostMode = false) {
+  const info = LEVELS[level - 1];
+  const finale = level === MAX_LVL;
+  return `
+    <div class="unit${finale ? " is-finale" : ""}"
+         style="--u-color:${info.color};--u-glow:${info.glow};--u-hue:${info.hue}">
+      ${ghostMode ? "" : '<div class="unit-orbit"></div>'}
+      ${finale ? '<div class="crown">👑</div>' : ""}
+      <div class="unit-ring">
+        <div class="unit-avatar">
+          <span class="unit-num">${finale ? "∞" : level}</span>
+        </div>
+      </div>
+      ${ghostMode ? "" : `<span class="unit-lvl">${finale ? "MAX" : "Lv." + level}</span>`}
+    </div>`;
+}
+
+function crateVariant() {
+  if (state.unlocked >= 30) return "variant-cosmic";
+  if (state.unlocked >= 15) return "variant-gold";
+  return "";
+}
+
+/* ═══════════════════════════════════════════════════════
+   13. TILE-UPDATE (nur ein Feld)
+   ═══════════════════════════════════════════════════════ */
+function updateTile(idx) {
+  const tile = gridEl.children[idx];
+  if (!tile) return;
+  while (tile.firstChild) tile.removeChild(tile.firstChild);
+  const d = state.board[idx];
+  if (!d) return;
+
+  if (d.type === "crate") {
+    const c = document.createElement("div");
+    c.className = "crate " + crateVariant();
+    c.innerHTML = `<div class="crate-core">⚡</div><span class="crate-badge">TAP</span>`;
     tile.appendChild(c);
-  }else if(d.type==="creature"){
-    tile.insertAdjacentHTML("beforeend",unitHTML(d.level));
+  } else if (d.type === "creature") {
+    tile.insertAdjacentHTML("beforeend", unitHTML(d.level));
   }
 }
-function buildBoard(){
-  grid.innerHTML="";
-  for(let i=0;i<GRID;i++){
-    const t=document.createElement("div");
-    t.className="tile";t.dataset.index=i;
-    grid.appendChild(t);
+
+function buildBoard() {
+  gridEl.innerHTML = "";
+  for (let i = 0; i < GRID_SIZE; i++) {
+    const t = document.createElement("div");
+    t.className = "tile";
+    t.dataset.index = i;
+    gridEl.appendChild(t);
     updateTile(i);
   }
 }
 
-/* ============ 11. UI UPDATE ============ */
-function updateUI(){
-  elSubtitle.textContent=`Höchste Stufe: Lv. ${state.unlocked} / ${MAX_LVL}`;
-  elCoins.textContent=fmt(state.coins);
-  elIncome.textContent=`+${fmt(totalIncome())}/s`;
-  elCombo.textContent=`${combo.toFixed(1)}x`;
-  const sec=(spawnInterval()/1000).toFixed(1);
-  elSpeedLvl.textContent=`Kisten-Speed: Lv. ${state.speedLvl} (${sec}s)`;
+/* ═══════════════════════════════════════════════════════
+   14. UI-UPDATE
+   ═══════════════════════════════════════════════════════ */
+let lastCoinDisplay = 0;
 
-  const bl=buyableLvl(),bc=buyCost(),canBuy=state.coins>=bc&&state.board.some(c=>c===null);
-  elBuyTitle.textContent=`Stufe ${bl} kaufen`;
-  elBuyTag.textContent=`LV.${bl}`;
-  elBuySub.textContent=state.board.some(c=>c===null)?`Sofort Lv.${bl} spawnen`:"Feld voll!";
-  elBuyCost.textContent=`🪙 ${fmt(bc)}`;
-  elBuyBtn.classList.toggle("disabled",!canBuy);
+function updateUI() {
+  elSubtitle.textContent = `Höchste Stufe: Lv. ${state.unlocked} / ${MAX_LVL}`;
 
-  const sc=speedCost(),maxed=spawnInterval()<=750,canSpeed=!maxed&&state.coins>=sc;
-  elSpeedTag.textContent=`LV. ${state.speedLvl}`;
-  elSpeedCost.textContent=maxed?"MAX":`🪙 ${fmt(sc)}`;
-  elSpeedDesc.textContent=maxed?"Maximales Tempo!":"-0.30s Spawnzeit";
-  elSpeedBtn.classList.toggle("disabled",!canSpeed);
-
-  $("sound-btn").textContent=state.sound?"🔊":"🔇";
-}
-
-/* ============ 12. KISTE ÖFFNEN ============ */
-function openCrate(idx){
-  const d=state.board[idx];if(!d||d.type!=="crate")return;
-  Audio.crate();state.crates++;
-  state.board[idx]={type:"creature",level:crateLvl()};
-  updateTile(idx);
-  const tile=grid.children[idx].querySelector(".unit");
-  if(tile)tile.classList.add("anim-spawn");
-  burst(idx,"#fbbf24",false);
-  updateUI();save();
-}
-
-/* ============ 13. DRAG & DROP ============ */
-let dragSrc=null,dragTgt=null,dragMoved=false,startX=0,startY=0;
-
-function startDrag(e,idx){
-  if(e.button!==undefined&&e.button!==0)return;
-  const d=state.board[idx];if(!d||d.type!=="creature")return;
-  Audio.init();
-  dragSrc=idx;dragTgt=null;dragMoved=false;
-  startX=e.clientX;startY=e.clientY;
-  window.addEventListener("pointermove",onMove);
-  window.addEventListener("pointerup",onEnd);
-  window.addEventListener("pointercancel",onEnd);
-}
-function onMove(e){
-  if(dragSrc===null)return;
-  const dist=Math.hypot(e.clientX-startX,e.clientY-startY);
-  if(!dragMoved&&dist>7){
-    dragMoved=true;
-    const src=state.board[dragSrc];
-    grid.children[dragSrc].querySelector(".unit")?.classList.add("dragging");
-    ghost.innerHTML=unitHTML(src.level,true);
-    ghost.style.display="block";
+  const coinTxt = fmt(state.coins);
+  if (coinTxt !== elCoins.textContent) {
+    elCoins.textContent = coinTxt;
+    if (state.coins > lastCoinDisplay) bumpEl(elCoins);
+    lastCoinDisplay = state.coins;
   }
-  if(!dragMoved)return;
-  ghost.style.left=e.clientX+"px";ghost.style.top=e.clientY+"px";
-  const el=document.elementFromPoint(e.clientX,e.clientY);
-  const tile=el?.closest(".tile");
-  const hov=tile?parseInt(tile.dataset.index):null;
-  if(hov!==dragTgt){
-    clearHighlights();dragTgt=hov;
-    if(dragTgt!==null&&dragTgt!==dragSrc){
-      const t=grid.children[dragTgt];
-      const s=state.board[dragSrc],d=state.board[dragTgt];
-      if(d&&d.type==="creature"&&d.level===s.level&&s.level<MAX_LVL)
-        t.classList.add("target-merge");
-      else t.classList.add("target-swap");
+
+  elIncome.textContent = `+${fmt(totalIncome())}/s`;
+  elCombo.textContent = `${combo.toFixed(1)}x`;
+  elComboFill.style.width = `${((combo - 1) / 2) * 100}%`;
+
+  const sec = (spawnInterval() / 1000).toFixed(1);
+  elSpeedLvl.textContent = `Kisten-Speed: Lv. ${state.speedLvl} (${sec}s)`;
+
+  // Buy-Button
+  const bl = buyableLvl();
+  const bc = buyCost();
+  const empty = hasEmptyTile();
+  const canBuy = state.coins >= bc && empty;
+  elBuyTitle.textContent = `Stufe ${bl} kaufen`;
+  elBuyTag.textContent = `Lv.${bl}`;
+  elBuySub.textContent = empty ? `Sofort Lv.${bl} spawnen` : "Feld voll!";
+  elBuyCost.textContent = `🪙 ${fmt(bc)}`;
+  elBuyBtn.classList.toggle("is-disabled", !canBuy);
+
+  // Speed-Button
+  const sc = speedCost();
+  const maxed = spawnInterval() <= 750;
+  const canSpeed = !maxed && state.coins >= sc;
+  elSpeedTag.textContent = `LV. ${state.speedLvl}`;
+  elSpeedCost.textContent = maxed ? "MAX" : `🪙 ${fmt(sc)}`;
+  elSpeedDesc.textContent = maxed ? "Maximales Tempo!" : "-0.30s Spawnzeit";
+  elSpeedBtn.classList.toggle("is-disabled", !canSpeed);
+
+  $("sound-btn").textContent = state.sound ? "🔊" : "🔇";
+}
+
+/* ═══════════════════════════════════════════════════════
+   15. KISTE ÖFFNEN
+   ═══════════════════════════════════════════════════════ */
+function openCrate(idx) {
+  const d = state.board[idx];
+  if (!d || d.type !== "crate") return;
+
+  Audio.crate();
+  state.crates++;
+  const lvl = crateLvl();
+  state.board[idx] = { type: "creature", level: lvl };
+  updateTile(idx);
+
+  const unitEl = gridEl.children[idx].querySelector(".unit");
+  if (unitEl) unitEl.classList.add("anim-spawn");
+
+  burst(idx, "#fbbf24", false);
+  banner(idx, `Lv.${lvl}`);
+  updateUI();
+  save();
+  checkAchievements();
+}
+
+/* ═══════════════════════════════════════════════════════
+   16. DRAG & DROP
+   ═══════════════════════════════════════════════════════ */
+let dragSrc = null;
+let dragTgt = null;
+let dragMoved = false;
+let dragStartX = 0;
+let dragStartY = 0;
+
+function startDrag(e, idx) {
+  // Nur linke Maustaste bei Maus – Touch immer erlauben
+  if (e.pointerType === "mouse" && e.button !== 0) return;
+  const d = state.board[idx];
+  if (!d || d.type !== "creature") return;
+
+  Audio.init();
+  dragSrc = idx;
+  dragTgt = null;
+  dragMoved = false;
+  dragStartX = e.clientX;
+  dragStartY = e.clientY;
+
+  window.addEventListener("pointermove", onDragMove, { passive: false });
+  window.addEventListener("pointerup", onDragEnd);
+  window.addEventListener("pointercancel", onDragEnd);
+}
+
+function onDragMove(e) {
+  if (dragSrc === null) return;
+  const dist = Math.hypot(e.clientX - dragStartX, e.clientY - dragStartY);
+
+  if (!dragMoved && dist > 7) {
+    dragMoved = true;
+    const src = state.board[dragSrc];
+    const unitEl = gridEl.children[dragSrc]?.querySelector(".unit");
+    if (unitEl) unitEl.classList.add("dragging");
+
+    ghost.innerHTML = unitHTML(src.level, true);
+    ghost.style.display = "block";
+  }
+
+  if (!dragMoved) return;
+  ghost.style.left = e.clientX + "px";
+  ghost.style.top = e.clientY + "px";
+
+  const elAtPoint = document.elementFromPoint(e.clientX, e.clientY);
+  const tileEl = elAtPoint ? elAtPoint.closest(".tile") : null;
+  const hovered = tileEl ? parseInt(tileEl.dataset.index, 10) : null;
+
+  if (hovered !== dragTgt) {
+    clearHighlights();
+    dragTgt = hovered;
+    if (dragTgt !== null && dragTgt !== dragSrc) {
+      const targetTile = gridEl.children[dragTgt];
+      const src = state.board[dragSrc];
+      const dst = state.board[dragTgt];
+      if (dst && dst.type === "creature" && dst.level === src.level && src.level < MAX_LVL) {
+        targetTile.classList.add("target-merge");
+      } else {
+        targetTile.classList.add("target-swap");
+      }
     }
   }
 }
-function clearHighlights(){
-  grid.querySelectorAll(".target-merge,.target-swap").forEach(t=>
-    t.classList.remove("target-merge","target-swap"));
+
+function clearHighlights() {
+  gridEl.querySelectorAll(".target-merge,.target-swap").forEach(t =>
+    t.classList.remove("target-merge", "target-swap")
+  );
 }
-function onEnd(){
-  window.removeEventListener("pointermove",onMove);
-  window.removeEventListener("pointerup",onEnd);
-  window.removeEventListener("pointercancel",onEnd);
-  ghost.style.display="none";clearHighlights();
-  if(dragMoved&&dragSrc!==null&&dragTgt!==null&&dragSrc!==dragTgt){
-    resolveDrop(dragSrc,dragTgt);
-  }else if(dragMoved){
+
+function onDragEnd() {
+  window.removeEventListener("pointermove", onDragMove);
+  window.removeEventListener("pointerup", onDragEnd);
+  window.removeEventListener("pointercancel", onDragEnd);
+
+  ghost.style.display = "none";
+  clearHighlights();
+
+  if (dragMoved && dragSrc !== null && dragTgt !== null && dragSrc !== dragTgt) {
+    resolveDrop(dragSrc, dragTgt);
+  } else if (dragMoved) {
     updateTile(dragSrc);
   }
-  dragSrc=null;dragTgt=null;dragMoved=false;
+
+  dragSrc = null;
+  dragTgt = null;
+  dragMoved = false;
 }
-function resolveDrop(from,to){
-  const src=state.board[from],dst=state.board[to];
-  if(!src||src.type!=="creature"){updateTile(from);return}
-  if(dst===null){
-    state.board[to]=src;state.board[from]=null;
-    updateTile(from);updateTile(to);save();return;
+
+function resolveDrop(from, to) {
+  const src = state.board[from];
+  const dst = state.board[to];
+  if (!src || src.type !== "creature") { updateTile(from); return; }
+
+  // Auf leeres Feld setzen
+  if (dst === null) {
+    state.board[to] = src;
+    state.board[from] = null;
+    updateTile(from);
+    updateTile(to);
+    save();
+    return;
   }
-  if(dst.type==="creature"&&dst.level===src.level&&src.level<MAX_LVL){
-    const nl=src.level+1, info=LEVELS[nl-1];
-    const oldCrateLvl=crateLvl();
-    state.board[to]={type:"creature",level:nl};
-    state.board[from]=null;state.merges++;boostCombo();
-    if(nl>state.unlocked){
-      state.unlocked=nl;
-      if(nl===MAX_LVL){Audio.final();toast(`🎉 FINALE: ${info.name}!`)}
-      else{
+
+  // Gleiche Stufe → MERGE
+  if (dst.type === "creature" && dst.level === src.level && src.level < MAX_LVL) {
+    const nl = src.level + 1;
+    const info = LEVELS[nl - 1];
+    const oldCrateLvl = crateLvl();
+
+    state.board[to] = { type: "creature", level: nl };
+    state.board[from] = null;
+    state.merges++;
+    boostCombo();
+
+    if (nl > state.unlocked) {
+      state.unlocked = nl;
+      if (nl === MAX_LVL) {
+        Audio.final();
+        showToast(`🎉 FINALE: ${info.name}!`);
+      } else {
         Audio.merge(nl);
-        const newCrateLvl=crateLvl();
-        if(newCrateLvl>oldCrateLvl)toast(`⚡ Kisten liefern jetzt Lv.${newCrateLvl}!`);
-        else toast(`✨ Neu: ${info.name}!`);
+        const newCrateLvl = crateLvl();
+        if (newCrateLvl > oldCrateLvl) showToast(`⚡ Kisten liefern jetzt Lv.${newCrateLvl}!`);
+        else showToast(`✨ Neu: ${info.name}!`);
       }
-    }else Audio.merge(nl);
-    updateTile(from);updateTile(to);
-    const el=grid.children[to].querySelector(".unit");
-    if(el)el.classList.add("anim-merge");
-    burst(to,info.color,true);
-    banner(to,nl===MAX_LVL?"👑 FINALE!":`LV.${nl} (${combo.toFixed(1)}x)`);
-    updateUI();save();return;
-  }
-  // swap
-  state.board[to]=src;state.board[from]=dst;
-  updateTile(from);updateTile(to);save();
-}
-
-/* ============ 14. SHOP ============ */
-function rapidBtn(el,fn){
-  el.addEventListener("pointerdown",e=>{
-    e.preventDefault();e.stopPropagation();fn();
-  });
-}
-rapidBtn(elBuyBtn,()=>{
-  const c=buyCost(),lvl=buyableLvl();
-  const empties=state.board.map((c,i)=>c===null?i:-1).filter(i=>i>=0);
-  if(state.coins<c||empties.length===0)return;
-  const idx=empties[Math.floor(Math.random()*empties.length)];
-  state.coins-=c;state.buyCount++;
-  state.board[idx]={type:"creature",level:lvl};
-  Audio.buy();updateTile(idx);
-  grid.children[idx].querySelector(".unit")?.classList.add("anim-spawn");
-  burst(idx,LEVELS[lvl-1].color,false);
-  updateUI();save();
-});
-rapidBtn(elSpeedBtn,()=>{
-  const c=speedCost();
-  if(state.coins<c||spawnInterval()<=750)return;
-  state.coins-=c;state.speedLvl++;
-  Audio.buy();updateUI();save();
-});
-
-/* ============ 15. EVENT DELEGATION ============ */
-grid.addEventListener("pointerdown",e=>{
-  const tile=e.target.closest(".tile");if(!tile)return;
-  const idx=parseInt(tile.dataset.index);
-  const d=state.board[idx];
-  if(!d)return;
-  if(d.type==="crate"){e.preventDefault();openCrate(idx)}
-  else if(d.type==="creature")startDrag(e,idx);
-});
-
-/* ============ 16. DEX MODAL ============ */
-function renderDex(){
-  $("stat-merges").textContent=fmt(state.merges);
-  $("stat-crates").textContent=fmt(state.crates);
-  $("stat-progress").textContent=`${state.unlocked}/${MAX_LVL}`;
-  const list=$("dex-list");list.innerHTML="";
-  LEVELS.forEach(info=>{
-    const unlocked=info.level<=state.unlocked;
-    const card=document.createElement("div");
-    card.className="dex-card"+(unlocked?"":" locked");
-    const av=document.createElement("div");
-    av.className="dex-avatar";
-    if(unlocked){
-      av.style.background=`radial-gradient(circle at 30% 25%,hsl(${info.hue},85%,70%),hsl(${info.hue},75%,40%))`;
-      av.style.boxShadow=`0 0 10px ${info.glow}`;
-      av.textContent=info.level===MAX_LVL?"∞":info.level;
-    }else{
-      av.style.background="#1e293b";
-      av.textContent="?";
+    } else {
+      Audio.merge(nl);
     }
-    const meta=document.createElement("div");
-    meta.className="dex-meta";
-    meta.innerHTML=`
-      <span class="dex-rarity" style="color:${unlocked?info.rarityColor:"#94a3b8"}">${unlocked?info.rarity:"Unbekannt"}</span>
-      <h3>${unlocked?info.name:`Stufe ${info.level}: ???`}</h3>
-      <p>${unlocked?info.desc:"Verschmelze zwei Stufen der vorherigen Ebene."}</p>`;
-    card.appendChild(av);card.appendChild(meta);
-    list.appendChild(card);
-  });
+
+    updateTile(from);
+    updateTile(to);
+
+    const unitEl = gridEl.children[to].querySelector(".unit");
+    if (unitEl) unitEl.classList.add("anim-merge");
+
+    burst(to, info.color, true);
+    banner(to, nl === MAX_LVL ? "👑 FINALE!" : `LV.${nl} (${combo.toFixed(1)}x)`);
+    updateUI();
+    save();
+    checkAchievements();
+    return;
+  }
+
+  // Plätze tauschen
+  state.board[to] = src;
+  state.board[from] = dst;
+  updateTile(from);
+  updateTile(to);
+  save();
 }
-$("open-dex").addEventListener("pointerdown",e=>{e.preventDefault();renderDex();$("dex-modal").classList.add("open")});
-$("close-dex").addEventListener("pointerdown",e=>{e.preventDefault();$("dex-modal").classList.remove("open")});
-$("dex-modal").addEventListener("pointerdown",e=>{if(e.target.id==="dex-modal")e.currentTarget.classList.remove("open")});
-$("claim-offline").addEventListener("pointerdown",e=>{e.preventDefault();$("offline-modal").classList.remove("open");save()});
-$("sound-btn").addEventListener("pointerdown",e=>{
-  e.preventDefault();state.sound=!state.sound;
-  if(state.sound)Audio.buy();updateUI();save();
+
+/* ═══════════════════════════════════════════════════════
+   17. SHOP-BUTTONS (SOFORTIGE POINTER-REAKTION)
+   ═══════════════════════════════════════════════════════ */
+function bindRapidButton(el, fn) {
+  el.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    e.stopPropagation();
+    el.classList.add("pressed");
+    fn();
+  });
+  const release = () => el.classList.remove("pressed");
+  el.addEventListener("pointerup", release);
+  el.addEventListener("pointerleave", release);
+  el.addEventListener("pointercancel", release);
+}
+
+bindRapidButton(elBuyBtn, () => {
+  const cost = buyCost();
+  const idx = randomEmptyTile();
+  if (state.coins < cost || idx === -1) return;
+
+  const lvl = buyableLvl();
+  const info = LEVELS[lvl - 1];
+  state.coins -= cost;
+  state.buyCount++;
+  state.buyCount2++;
+  state.board[idx] = { type: "creature", level: lvl };
+
+  Audio.buy();
+  updateTile(idx);
+  const unitEl = gridEl.children[idx].querySelector(".unit");
+  if (unitEl) unitEl.classList.add("anim-spawn");
+  burst(idx, info.color, false);
+  updateUI();
+  save();
+  checkAchievements();
 });
-$("reset-btn").addEventListener("click",()=>{
-  if(confirm("Spielstand wirklich zurücksetzen?")){
-    localStorage.removeItem(KEY);location.reload();
+
+bindRapidButton(elSpeedBtn, () => {
+  const cost = speedCost();
+  if (state.coins < cost || spawnInterval() <= 750) return;
+  state.coins -= cost;
+  state.speedLvl++;
+  state.speedUpgrades++;
+  Audio.buy();
+  updateUI();
+  save();
+});
+
+/* ═══════════════════════════════════════════════════════
+   18. EVENT-DELEGATION (Grid)
+   ═══════════════════════════════════════════════════════ */
+gridEl.addEventListener("pointerdown", e => {
+  const tile = e.target.closest(".tile");
+  if (!tile) return;
+  const idx = parseInt(tile.dataset.index, 10);
+  const d = state.board[idx];
+  if (!d) return;
+
+  if (d.type === "crate") {
+    e.preventDefault();
+    openCrate(idx);
+  } else if (d.type === "creature") {
+    startDrag(e, idx);
   }
 });
 
-/* ============ 17. GAME LOOP ============ */
-let lastTime=performance.now(),incomeAcc=0,textAcc=0;
+/* ═══════════════════════════════════════════════════════
+   19. ERFOLGE PRÜFEN
+   ═══════════════════════════════════════════════════════ */
+function checkAchievements() {
+  let newUnlock = false;
+  for (const ach of ACHIEVEMENTS) {
+    if (state.unlockedAchievements.includes(ach.id)) continue;
+    if (ach.check(state)) {
+      state.unlockedAchievements.push(ach.id);
+      newUnlock = true;
+      showToast(`🏆 ${ach.name} freigeschaltet!`, "achievement");
+      Audio.achievement();
+      // Nur einen pro Frame zeigen
+      break;
+    }
+  }
+  if (newUnlock) save();
+}
 
-function loop(now){
-  let dt=Math.min(100,now-lastTime);
-  lastTime=now;
+/* ═══════════════════════════════════════════════════════
+   20. DEX-MODAL (Tabs: Evolutionen / Erfolge)
+   ═══════════════════════════════════════════════════════ */
+let currentTab = "evolutions";
 
-  // Spawn-Progress
-  if(state.board.some(c=>c===null)){
-    const interval=spawnInterval();
-    state.spawnAccum+=dt;
-    if(state.spawnAccum>=interval){
-      state.spawnAccum=0;
-      const empties=state.board.map((c,i)=>c===null?i:-1).filter(i=>i>=0);
-      if(empties.length){
-        const idx=empties[Math.floor(Math.random()*empties.length)];
-        state.board[idx]={type:"crate"};
+function renderDex() {
+  $("stat-merges").textContent = fmt(state.merges);
+  $("stat-crates").textContent = fmt(state.crates);
+  $("stat-progress").textContent = `${state.unlocked}/${MAX_LVL}`;
+
+  const list = $("dex-list");
+  list.innerHTML = "";
+
+  if (currentTab === "evolutions") {
+    LEVELS.forEach(info => {
+      const unlocked = info.level <= state.unlocked;
+      const card = document.createElement("div");
+      card.className = "dex-card" + (unlocked ? "" : " locked");
+
+      const av = document.createElement("div");
+      av.className = "dex-avatar";
+      if (unlocked) {
+        av.style.background = `radial-gradient(circle at 30% 25%,hsl(${info.hue},85%,70%),hsl(${info.hue},75%,42%))`;
+        av.style.borderColor = info.color;
+        av.style.boxShadow = `0 0 10px ${info.glow}`;
+        av.textContent = info.level === MAX_LVL ? "∞" : info.level;
+      } else {
+        av.textContent = "?";
+      }
+
+      const meta = document.createElement("div");
+      meta.className = "dex-meta";
+      meta.innerHTML = `
+        <span class="dex-rarity" style="color:${unlocked ? info.rarityColor : "#94a3b8"}">
+          ${unlocked ? info.rarity : "Unbekannt"}
+        </span>
+        <h3>${unlocked ? info.name : `Stufe ${info.level}: ???`}</h3>
+        <p>${unlocked ? info.desc : "Verschmelze zwei Stufen der vorherigen Ebene."}</p>`;
+
+      card.appendChild(av);
+      card.appendChild(meta);
+      list.appendChild(card);
+    });
+  } else {
+    ACHIEVEMENTS.forEach(ach => {
+      const unlocked = state.unlockedAchievements.includes(ach.id);
+      const card = document.createElement("div");
+      card.className = "achievement-card" + (unlocked ? " unlocked" : "");
+
+      const icon = document.createElement("div");
+      icon.className = "achievement-icon";
+      icon.textContent = ach.icon;
+
+      const meta = document.createElement("div");
+      meta.className = "achievement-meta";
+      meta.innerHTML = `
+        <h3>${ach.name}</h3>
+        <p>${ach.desc}</p>`;
+
+      const status = document.createElement("span");
+      status.className = "achievement-status";
+      status.textContent = unlocked ? "✓" : "…";
+
+      card.appendChild(icon);
+      card.appendChild(meta);
+      card.appendChild(status);
+      list.appendChild(card);
+    });
+  }
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll(".dex-tab").forEach(t =>
+    t.classList.toggle("active", t.dataset.tab === tab)
+  );
+  renderDex();
+}
+
+/* ═══════════════════════════════════════════════════════
+   21. MODAL-BUTTONS & SETTINGS
+   ═══════════════════════════════════════════════════════ */
+$("open-dex").addEventListener("pointerdown", e => {
+  e.preventDefault();
+  currentTab = "evolutions";
+  document.querySelectorAll(".dex-tab").forEach(t =>
+    t.classList.toggle("active", t.dataset.tab === "evolutions")
+  );
+  renderDex();
+  $("dex-modal").classList.add("open");
+});
+
+$("close-dex").addEventListener("pointerdown", e => {
+  e.preventDefault();
+  $("dex-modal").classList.remove("open");
+});
+
+$("dex-modal").addEventListener("pointerdown", e => {
+  if (e.target.id === "dex-modal") e.currentTarget.classList.remove("open");
+});
+
+document.querySelectorAll(".dex-tab").forEach(tab => {
+  tab.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    switchTab(tab.dataset.tab);
+  });
+});
+
+$("open-stats").addEventListener("pointerdown", e => {
+  e.preventDefault();
+  renderStats();
+  $("stats-modal").classList.add("open");
+});
+
+$("close-stats").addEventListener("pointerdown", e => {
+  e.preventDefault();
+  $("stats-modal").classList.remove("open");
+});
+
+$("stats-modal").addEventListener("pointerdown", e => {
+  if (e.target.id === "stats-modal") e.currentTarget.classList.remove("open");
+});
+
+$("open-settings").addEventListener("pointerdown", e => {
+  e.preventDefault();
+  syncSettingsUI();
+  $("settings-modal").classList.add("open");
+});
+
+$("close-settings").addEventListener("pointerdown", e => {
+  e.preventDefault();
+  $("settings-modal").classList.remove("open");
+});
+
+$("settings-modal").addEventListener("pointerdown", e => {
+  if (e.target.id === "settings-modal") e.currentTarget.classList.remove("open");
+});
+
+function renderStats() {
+  const playSec = Math.floor((Date.now() - state.startTime) / 1000);
+  const hours = Math.floor(playSec / 3600);
+  const mins = Math.floor((playSec % 3600) / 60);
+
+  $("s-merges").textContent = fmt(state.merges);
+  $("s-crates").textContent = fmt(state.crates);
+  $("s-buys").textContent = fmt(state.buyCount2);
+  $("s-speed").textContent = fmt(state.speedUpgrades);
+  $("s-maxcombo").textContent = `${state.maxCombo.toFixed(1)}x`;
+  $("s-totalcoins").textContent = fmt(state.totalCoins);
+  $("s-highest").textContent = `Lv. ${state.unlocked}`;
+  $("s-playtime").textContent = hours > 0 ? `${hours}h ${mins}m` : `${mins}m`;
+}
+
+function syncSettingsUI() {
+  $("toggle-sound").classList.toggle("on", state.sound);
+  $("toggle-particles").classList.toggle("on", state.particles);
+  $("toggle-motion").classList.toggle("on", state.reducedMotion);
+  document.body.classList.toggle("reduced-motion", state.reducedMotion);
+}
+
+$("toggle-sound").addEventListener("pointerdown", e => {
+  e.preventDefault();
+  state.sound = !state.sound;
+  $("toggle-sound").classList.toggle("on", state.sound);
+  if (state.sound) Audio.buy();
+  updateUI();
+  save();
+});
+
+$("toggle-particles").addEventListener("pointerdown", e => {
+  e.preventDefault();
+  state.particles = !state.particles;
+  $("toggle-particles").classList.toggle("on", state.particles);
+  save();
+});
+
+$("toggle-motion").addEventListener("pointerdown", e => {
+  e.preventDefault();
+  state.reducedMotion = !state.reducedMotion;
+  $("toggle-motion").classList.toggle("on", state.reducedMotion);
+  document.body.classList.toggle("reduced-motion", state.reducedMotion);
+  save();
+});
+
+$("claim-offline").addEventListener("pointerdown", e => {
+  e.preventDefault();
+  $("offline-modal").classList.remove("open");
+  save();
+});
+
+$("sound-btn").addEventListener("pointerdown", e => {
+  e.preventDefault();
+  state.sound = !state.sound;
+  if (state.sound) Audio.buy();
+  updateUI();
+  save();
+});
+
+$("reset-btn").addEventListener("click", () => {
+  if (confirm("Spielstand wirklich zurücksetzen?")) {
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  }
+});
+
+/* ═══════════════════════════════════════════════════════
+   22. GAME-LOOP (rAF – eine Schleife für alles)
+   ═══════════════════════════════════════════════════════ */
+let lastFrame = performance.now();
+let incomeAcc = 0;
+let textAcc = 0;
+let autosaveAcc = 0;
+
+function loop(now) {
+  let dt = Math.min(100, now - lastFrame);
+  lastFrame = now;
+
+  // Kisten-Spawn
+  if (hasEmptyTile()) {
+    const interval = spawnInterval();
+    state.spawnAccum += dt;
+    if (state.spawnAccum >= interval) {
+      state.spawnAccum = 0;
+      const idx = randomEmptyTile();
+      if (idx !== -1) {
+        state.board[idx] = { type: "crate" };
         updateTile(idx);
-        grid.children[idx].querySelector(".crate")?.classList.add("anim-spawn");
-        save();
+        const crateEl = gridEl.children[idx].querySelector(".crate");
+        if (crateEl) crateEl.classList.add("anim-spawn");
       }
     }
-    textAcc+=dt;
-    if(textAcc>=100){
-      textAcc=0;
-      const rem=Math.max(0,(interval-state.spawnAccum)/1000).toFixed(1);
-      elTimer.textContent=`${rem}s`;
-      elProgress.style.width=`${Math.min(100,(state.spawnAccum/interval)*100)}%`;
+    // Text nur 10×/Sek updaten
+    textAcc += dt;
+    if (textAcc >= 100) {
+      textAcc = 0;
+      const rem = Math.max(0, (interval - state.spawnAccum) / 1000).toFixed(1);
+      elTimer.textContent = `${rem}s`;
+      elProgress.style.width = `${Math.min(100, (state.spawnAccum / interval) * 100)}%`;
     }
-  }else{
-    elTimer.textContent="Feld voll!";
-    elProgress.style.width="100%";
-    state.spawnAccum=0;
+  } else {
+    elTimer.textContent = "Feld voll!";
+    elProgress.style.width = "100%";
+    state.spawnAccum = 0;
   }
 
-  // Passives Einkommen
-  incomeAcc+=dt;
-  if(incomeAcc>=1000){
-    incomeAcc-=1000;
-    let earned=0;
-    const creatures=[];
-    state.board.forEach((c,i)=>{
-      if(c?.type==="creature"){
-        const base=LEVELS[c.level-1]?.income||0;
-        const boosted=Math.floor(base*combo);
-        earned+=boosted;creatures.push({i,boosted});
+  // Passives Einkommen (1× pro Sekunde)
+  incomeAcc += dt;
+  if (incomeAcc >= 1000) {
+    incomeAcc -= 1000;
+    let earned = 0;
+    const creatures = [];
+    state.board.forEach((c, i) => {
+      if (c && c.type === "creature") {
+        const base = LEVELS[c.level - 1]?.income || 0;
+        const boosted = Math.floor(base * combo);
+        earned += boosted;
+        creatures.push({ i, boosted });
       }
     });
-    if(earned>0){
-      state.coins+=earned;
-      if(document.visibilityState==="visible"&&creatures.length){
-        const pick=creatures[Math.floor(Math.random()*creatures.length)];
-        coinFloat(pick.i,pick.boosted);
+    if (earned > 0) {
+      state.coins += earned;
+      state.totalCoins += earned;
+      if (document.visibilityState === "visible" && creatures.length && state.particles) {
+        const pick = creatures[Math.floor(Math.random() * creatures.length)];
+        coinFloat(pick.i, pick.boosted);
       }
       updateUI();
     }
   }
+
+  // Auto-Save alle 15 Sekunden
+  autosaveAcc += dt;
+  if (autosaveAcc >= 15000) {
+    autosaveAcc = 0;
+    save();
+  }
+
   requestAnimationFrame(loop);
 }
 
-/* ============ 18. VISIBILITY & INIT ============ */
-document.addEventListener("visibilitychange",()=>{
-  if(document.hidden){save()}
-  else{
-    const el=Math.floor((Date.now()-state.lastSave)/1000);
-    if(el>=10){
-      const inc=baseIncome();
-      const earned=Math.floor(inc*el*.5);
-      if(earned>0){state.coins+=earned;toast(`+${fmt(earned)} 🪙 (Offline)`);updateUI()}
+/* ═══════════════════════════════════════════════════════
+   23. VISIBILITY
+   ═══════════════════════════════════════════════════════ */
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    save();
+  } else {
+    const elapsed = Math.floor((Date.now() - state.lastSave) / 1000);
+    if (elapsed >= 10) {
+      const inc = baseIncome();
+      const earned = Math.floor(inc * elapsed * 0.5);
+      if (earned > 0) {
+        state.coins += earned;
+        state.totalCoins += earned;
+        showToast(`+${fmt(earned)} 🪙 (Offline)`);
+        updateUI();
+      }
     }
-    state.lastSave=Date.now();
+    state.lastSave = Date.now();
   }
 });
 
+/* ═══════════════════════════════════════════════════════
+   24. INIT
+   ═══════════════════════════════════════════════════════ */
 load();
+document.body.classList.toggle("reduced-motion", state.reducedMotion);
 buildBoard();
 updateUI();
 requestAnimationFrame(loop);

@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Big Bang Evolution</title>
   <style>
     :root {
@@ -25,6 +25,7 @@
       -webkit-touch-callout: none;
       user-select: none;
       -webkit-user-select: none;
+      touch-action: manipulation;
     }
 
     html, body {
@@ -713,7 +714,7 @@
       <div class="shop-buttons">
         <button type="button" class="shop-card" id="buy-creature-btn">
           <span class="shop-title" id="buy-creature-title">Stufe 1 kaufen</span>
-          <span class="shop-desc">Direkt aufs Spielfeld</span>
+          <span class="shop-desc">Immer Stufe 1 aufs Feld</span>
           <span class="shop-price" id="buy-creature-cost">🪙 25</span>
         </button>
 
@@ -754,6 +755,26 @@
   </div>
 
   <script>
+    // Verhindert Pinch-Zoom und Doppel-Tap-Zoom bei schnellem Tippen auf dem Bildschirm
+    let lastTapTime = 0;
+    document.addEventListener("touchstart", (e) => {
+      if (e.touches.length > 1) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    document.addEventListener("touchend", (e) => {
+      const now = Date.now();
+      if (now - lastTapTime < 300) {
+        e.preventDefault();
+      }
+      lastTapTime = now;
+    }, { passive: false });
+
+    document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
+    document.addEventListener("gesturechange", (e) => e.preventDefault(), { passive: false });
+    document.addEventListener("gestureend", (e) => e.preventDefault(), { passive: false });
+
     const LEVELS = [
       {
         level: 1,
@@ -813,7 +834,7 @@
 
     const MAX_LEVEL = LEVELS.length;
     const GRID_SIZE = 16;
-    const STORAGE_KEY = "big_bang_evo_save_v6";
+    const STORAGE_KEY = "big_bang_evo_save_v7";
 
     let state = {
       coins: 30,
@@ -926,14 +947,13 @@
       return Math.floor(50 * Math.pow(1.65, state.spawnSpeedLevel - 1));
     }
 
+    // Im Evolution Shop wird immer nur Stufe 1 verkauft
     function getBuyableLevel() {
-      return Math.max(1, state.unlockedLevel - 1);
+      return 1;
     }
 
     function getCreatureBuyCost() {
-      const lvl = getBuyableLevel();
-      const base = 25 * Math.pow(3.1, lvl - 1);
-      return Math.floor(base * Math.pow(1.18, state.creatureBuyCount));
+      return Math.floor(25 * Math.pow(1.18, state.creatureBuyCount));
     }
 
     function getTotalIncome() {

@@ -3,18 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Big Bang Evolution</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Big Bang Evolution – Cosmic Deluxe</title>
   <style>
     :root {
-      --bg-void: #06080d;
-      --bg-card: rgba(19, 25, 38, 0.92);
-      --bg-cell: rgba(28, 37, 56, 0.9);
-      --bg-cell-active: rgba(45, 60, 90, 0.98);
-      --border-subtle: rgba(255, 255, 255, 0.09);
+      --bg-deep: #04060b;
+      --bg-panel: rgba(13, 18, 30, 0.86);
+      --bg-panel-strong: rgba(18, 25, 42, 0.94);
+      --bg-cell: rgba(24, 33, 52, 0.88);
+      --bg-cell-hover: rgba(42, 58, 92, 0.95);
+      --border-light: rgba(255, 255, 255, 0.11);
+      --border-faint: rgba(255, 255, 255, 0.06);
       --gold: #fbbf24;
+      --gold-bright: #fde68a;
       --emerald: #34d399;
+      --cyan: #38bdf8;
+      --purple: #a855f7;
+      --pink: #ec4899;
       --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+      --text-dim: #94a3b8;
     }
 
     * {
@@ -33,138 +41,174 @@
       height: 100%;
       overflow: hidden;
       overscroll-behavior: none;
-      background-color: var(--bg-void);
+      background-color: var(--bg-deep);
       color: var(--text-main);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       touch-action: manipulation;
     }
 
-    .cosmos-bg {
+    /* LIVE STARFIELD CANVAS */
+    #cosmos-canvas {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100%;
       z-index: 0;
-      background:
-        radial-gradient(circle at 20% 15%, rgba(59, 130, 246, 0.18) 0%, transparent 45%),
-        radial-gradient(circle at 80% 85%, rgba(168, 85, 247, 0.18) 0%, transparent 45%),
-        radial-gradient(circle at 50% 50%, #0d1322 0%, #05070b 100%);
       pointer-events: none;
     }
 
-    .app-shell {
-      position: relative;
+    .nebula-overlay {
+      position: fixed;
+      inset: 0;
       z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 82% 22%, rgba(168, 85, 247, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 50% 90%, rgba(236, 72, 153, 0.14) 0%, transparent 50%);
+    }
+
+    /* MAIN LAYOUT */
+    .app-wrapper {
+      position: relative;
+      z-index: 2;
       width: 100%;
-      max-width: 460px;
+      max-width: 470px;
       height: 100dvh;
       margin: 0 auto;
-      padding: max(10px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)) 12px;
+      padding: max(8px, env(safe-area-inset-top)) 12px max(10px, env(safe-area-inset-bottom)) 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
+      gap: 7px;
     }
 
-    .header-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
+    /* TOP HEADER */
+    .top-header {
+      background: var(--bg-panel);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-light);
       border-radius: 18px;
-      padding: 10px 14px;
+      padding: 9px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    .brand h1 {
-      font-size: 1.05rem;
+    .logo-block {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-title {
+      font-size: 1.02rem;
       font-weight: 900;
-      letter-spacing: 0.6px;
-      background: linear-gradient(90deg, #60a5fa, #c084fc, #f472b6);
+      letter-spacing: 0.7px;
+      background: linear-gradient(90deg, #60a5fa, #c084fc, #f472b6, #fbbf24);
+      background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      animation: titleShimmer 5s linear infinite;
     }
 
-    .brand p {
-      font-size: 0.72rem;
-      color: var(--text-muted);
+    @keyframes titleShimmer {
+      to { background-position: 200% center; }
+    }
+
+    .logo-sub {
+      font-size: 0.68rem;
+      color: var(--text-dim);
+      font-weight: 600;
       margin-top: 1px;
     }
 
-    .top-actions {
+    .nav-btns {
       display: flex;
       gap: 6px;
     }
 
-    button {
-      border: 1px solid var(--border-subtle);
-      background: rgba(30, 41, 59, 0.95);
+    .icon-btn {
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid var(--border-light);
       color: var(--text-main);
       border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.82rem;
-      padding: 8px 11px;
+      padding: 7px 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
       cursor: pointer;
-      touch-action: manipulation;
-      transition: transform 0.1s ease, background 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.08s ease, background 0.15s ease;
     }
 
-    button:active:not(:disabled) {
-      transform: scale(0.93);
+    .icon-btn:active {
+      transform: scale(0.91);
     }
 
-    button:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
+    .icon-btn.dex-btn {
       background: linear-gradient(135deg, #2563eb, #7c3aed);
-      border: none;
-      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.45);
+      border: 1px solid rgba(196, 181, 253, 0.35);
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.45);
     }
 
-    .stats-row {
+    /* CURRENCY & COMBO BAR */
+    .hud-grid {
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 8px;
+      grid-template-columns: 1.2fr 1fr 0.85fr;
+      gap: 7px;
     }
 
-    .stat-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
+    .hud-card {
+      background: var(--bg-panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-light);
       border-radius: 14px;
-      padding: 8px 12px;
+      padding: 7px 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
     }
 
-    .stat-label {
-      font-size: 0.66rem;
+    .hud-label {
+      font-size: 0.6rem;
       text-transform: uppercase;
       letter-spacing: 0.8px;
-      color: var(--text-muted);
+      color: var(--text-dim);
+      font-weight: 700;
     }
 
-    .stat-val {
-      font-size: 1.2rem;
+    .hud-value {
+      font-size: 1.08rem;
       font-weight: 900;
       margin-top: 1px;
       font-variant-numeric: tabular-nums;
     }
 
-    .stat-val.coins {
+    .hud-value.gold {
       color: var(--gold);
+      text-shadow: 0 0 12px rgba(251, 191, 36, 0.4);
     }
 
-    .stat-val.income {
+    .hud-value.green {
       color: var(--emerald);
+      text-shadow: 0 0 12px rgba(52, 211, 153, 0.35);
     }
 
-    .spawn-bar {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
+    .hud-value.combo {
+      color: #f472b6;
+      text-shadow: 0 0 12px rgba(244, 114, 182, 0.45);
+    }
+
+    /* CRATE SPAWN PROGRESS */
+    .progress-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-light);
       border-radius: 12px;
       padding: 6px 12px;
       display: flex;
@@ -172,56 +216,66 @@
       gap: 4px;
     }
 
-    .spawn-meta {
+    .progress-header {
       display: flex;
       justify-content: space-between;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      font-weight: 600;
+      align-items: center;
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--text-dim);
     }
 
-    .track {
+    .progress-bar-bg {
       width: 100%;
-      height: 6px;
-      background: rgba(15, 23, 42, 0.9);
+      height: 7px;
+      background: rgba(9, 13, 22, 0.95);
       border-radius: 999px;
       overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.05);
     }
 
-    .fill {
+    .progress-bar-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #3b82f6, #a855f7, #ec4899);
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #e879f9, #fbbf24);
+      background-size: 200% 100%;
       border-radius: 999px;
-      transition: width 0.06s linear;
+      animation: barFlow 2s linear infinite;
     }
 
-    .board-container {
+    @keyframes barFlow {
+      to { background-position: 200% 0; }
+    }
+
+    /* 4x4 ARENA BOARD */
+    .arena-frame {
       position: relative;
       width: 100%;
       aspect-ratio: 1 / 1;
-      max-height: 48dvh;
+      max-height: 46dvh;
       margin: 0 auto;
-      background: var(--bg-card);
-      border: 1.5px solid rgba(255, 255, 255, 0.12);
-      border-radius: 24px;
+      background: linear-gradient(165deg, rgba(22, 30, 48, 0.92), rgba(11, 16, 28, 0.96));
+      border: 1.5px solid rgba(148, 163, 184, 0.22);
+      border-radius: 26px;
       padding: 10px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.75),
+        inset 0 1px 1px rgba(255, 255, 255, 0.14);
     }
 
-    .board-shake {
-      animation: boardShake 0.32s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    .arena-frame.shake {
+      animation: arenaShake 0.34s cubic-bezier(0.36, 0.07, 0.19, 0.97);
     }
 
-    @keyframes boardShake {
-      0%, 100% { transform: translate(0, 0); }
-      20% { transform: translate(-3px, 2px); }
-      40% { transform: translate(3px, -2px); }
-      60% { transform: translate(-2px, -2px); }
-      80% { transform: translate(2px, 2px); }
+    @keyframes arenaShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      20% { transform: translate(-3px, 2px) rotate(-0.5deg); }
+      40% { transform: translate(3px, -2px) rotate(0.5deg); }
+      60% { transform: translate(-2px, -2px) rotate(-0.3deg); }
+      80% { transform: translate(2px, 2px) rotate(0.3deg); }
     }
 
-    .grid {
+    .grid-board {
       width: 100%;
       height: 100%;
       display: grid;
@@ -231,316 +285,442 @@
       touch-action: none;
     }
 
-    .cell {
+    .tile {
       position: relative;
       background: var(--bg-cell);
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 17px;
+      border: 1px solid var(--border-faint);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
     }
 
-    .cell.hover-swap {
-      background: var(--bg-cell-active);
-      border-color: rgba(96, 165, 250, 0.6);
+    .tile::before {
+      content: "";
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+      pointer-events: none;
     }
 
-    .cell.hover-merge {
-      background: rgba(16, 185, 129, 0.22);
+    .tile.target-swap {
+      background: var(--bg-cell-hover);
+      border-color: rgba(56, 189, 248, 0.65);
+      box-shadow: inset 0 0 14px rgba(56, 189, 248, 0.25);
+    }
+
+    .tile.target-merge {
+      background: rgba(16, 185, 129, 0.24);
       border-color: var(--emerald);
-      transform: scale(1.04);
+      box-shadow: 0 0 22px rgba(52, 211, 153, 0.55), inset 0 0 16px rgba(52, 211, 153, 0.4);
+      transform: scale(1.05);
     }
 
-    .crate {
+    /* DETAILED 3D CRATE */
+    .crate-box {
       position: relative;
-      width: 78%;
-      height: 78%;
+      width: 80%;
+      height: 80%;
       border-radius: 16px;
-      background: linear-gradient(145deg, #f59e0b, #b45309);
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(120, 53, 15, 0.35) 0px,
+          rgba(120, 53, 15, 0.35) 4px,
+          transparent 4px,
+          transparent 14px
+        ),
+        linear-gradient(145deg, #f59e0b 0%, #d97706 55%, #92400e 100%);
       border: 2.5px solid #fde68a;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
+      box-shadow:
+        0 8px 18px rgba(0, 0, 0, 0.6),
+        0 0 14px rgba(245, 158, 11, 0.35),
+        inset 0 2px 5px rgba(255, 255, 255, 0.55),
+        inset 0 -3px 6px rgba(69, 26, 3, 0.6);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.9rem;
       cursor: pointer;
-      touch-action: manipulation;
-      animation: crateFloat 2.4s ease-in-out infinite;
+      animation: crateHover 2.3s ease-in-out infinite;
     }
 
-    .crate::after {
-      content: "TAP";
+    .crate-core {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: radial-gradient(circle, #fef08a 0%, #f59e0b 70%, #b45309 100%);
+      border: 1.5px solid #fffbeb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      box-shadow: 0 0 12px rgba(253, 224, 71, 0.7);
+      animation: corePulse 1.4s ease-in-out infinite alternate;
+    }
+
+    .crate-badge {
       position: absolute;
       bottom: -6px;
-      background: #1e293b;
+      background: #0f172a;
       color: #fde68a;
-      font-size: 0.55rem;
+      font-size: 0.54rem;
       font-weight: 900;
-      padding: 1px 5px;
-      border-radius: 6px;
+      padding: 1px 6px;
+      border-radius: 999px;
       border: 1px solid #f59e0b;
+      letter-spacing: 0.6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
     }
 
-    @keyframes crateFloat {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      30% { transform: translateY(-3px) rotate(-2.5deg); }
-      70% { transform: translateY(-2px) rotate(2.5deg); }
+    @keyframes crateHover {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      30% { transform: translateY(-3px) rotate(-2.5deg) scale(1.02); }
+      70% { transform: translateY(-2px) rotate(2.5deg) scale(1.02); }
     }
 
-    .creature {
+    @keyframes corePulse {
+      from { transform: scale(0.94); filter: brightness(1); }
+      to { transform: scale(1.06); filter: brightness(1.25); }
+    }
+
+    /* CREATURE AVATARS */
+    .unit {
       position: relative;
-      width: 84%;
-      height: 84%;
+      width: 86%;
+      height: 86%;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      touch-action: none;
       cursor: grab;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      touch-action: none;
+      transition: transform 0.14s ease, opacity 0.14s ease;
     }
 
-    .creature.is-dragging {
-      opacity: 0.25;
-      transform: scale(0.85);
+    .unit.dragging {
+      opacity: 0.22;
+      transform: scale(0.84);
     }
 
-    .avatar-ring {
+    .unit-orbit {
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px dashed var(--u-color);
+      opacity: 0.55;
+      animation: orbitSpin 8s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes orbitSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .unit-ring {
       position: relative;
       width: 100%;
       height: 100%;
       border-radius: 50%;
       padding: 3px;
-      background: linear-gradient(135deg, var(--lvl-color), #ffffff55);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), 0 0 12px var(--lvl-glow);
+      background: linear-gradient(135deg, var(--u-color), #ffffffaa, var(--u-color));
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.65),
+        0 0 15px var(--u-glow);
     }
 
-    .avatar-inner {
+    .unit-photo-wrap {
       width: 100%;
       height: 100%;
       border-radius: 50%;
       overflow: hidden;
-      background: #1e293b;
+      background: radial-gradient(circle at 30% 30%, #334155, #0f172a);
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
     }
 
-    .avatar-inner img {
+    .unit-photo-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 22%;
+      object-position: center 20%;
       display: block;
       pointer-events: none;
     }
 
-    .fallback-num {
-      font-size: 1.35rem;
+    .unit-fallback {
+      font-size: 1.25rem;
       font-weight: 900;
       color: #fff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
     }
 
-    .creature.is-final .avatar-ring {
-      background: conic-gradient(from 0deg, #f43f5e, #fbbf24, #34d399, #3b82f6, #a855f7, #f43f5e);
-      animation: finalAura 1.6s ease-in-out infinite alternate;
+    /* FINALE (LEVEL 6) COSMIC AURA */
+    .unit.is-finale .unit-ring {
+      background: conic-gradient(from 0deg, #f43f5e, #fbbf24, #34d399, #38bdf8, #a855f7, #f43f5e);
       padding: 3.5px;
+      animation: finaleGlow 1.5s ease-in-out infinite alternate;
     }
 
-    .final-crown {
+    .unit.is-finale .unit-orbit {
+      inset: -6px;
+      border: 2px dotted #fde047;
+      opacity: 0.9;
+      animation: orbitSpin 4s linear infinite;
+    }
+
+    .crown-float {
       position: absolute;
-      top: -12px;
+      top: -13px;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 1rem;
+      font-size: 1.05rem;
+      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.9));
+      animation: crownDance 1.3s ease-in-out infinite alternate;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    @keyframes finaleGlow {
+      from { box-shadow: 0 0 16px rgba(236, 72, 153, 0.7), 0 0 24px rgba(251, 191, 36, 0.4); }
+      to { box-shadow: 0 0 30px rgba(236, 72, 153, 1), 0 0 48px rgba(251, 191, 36, 0.85); }
+    }
+
+    @keyframes crownDance {
+      from { transform: translateX(-50%) translateY(0) rotate(-5deg); }
+      to { transform: translateX(-50%) translateY(-3px) rotate(5deg); }
+    }
+
+    .unit-lvl-pill {
+      position: absolute;
+      bottom: -4px;
+      right: -3px;
+      background: #070b14;
+      color: #fff;
+      border: 1.5px solid var(--u-color);
+      font-size: 0.62rem;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
       pointer-events: none;
       z-index: 5;
     }
 
-    @keyframes finalAura {
-      from { box-shadow: 0 0 14px rgba(236, 72, 153, 0.6); }
-      to { box-shadow: 0 0 28px rgba(236, 72, 153, 0.95), 0 0 40px rgba(251, 191, 36, 0.8); }
-    }
-
-    .lvl-tag {
-      position: absolute;
-      bottom: -4px;
-      right: -3px;
-      background: #090d16;
-      color: #fff;
-      border: 1.5px solid var(--lvl-color);
-      font-size: 0.65rem;
-      font-weight: 900;
-      padding: 1px 6px;
-      border-radius: 999px;
-      pointer-events: none;
-      z-index: 4;
-    }
-
+    /* DRAG GHOST */
     #drag-ghost {
       position: fixed;
       pointer-events: none;
       z-index: 9999;
-      transform: translate(-50%, -50%) scale(1.16);
+      transform: translate(-50%, -50%) scale(1.18);
       display: none;
+      filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.8));
     }
 
+    /* ANIMATIONS */
     .anim-spawn {
-      animation: popIn 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: spawnBounce 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    @keyframes popIn {
-      0% { transform: scale(0.15) rotate(-15deg); opacity: 0; }
-      70% { transform: scale(1.1) rotate(4deg); opacity: 1; }
+    @keyframes spawnBounce {
+      0% { transform: scale(0.15) rotate(-18deg); opacity: 0; }
+      70% { transform: scale(1.12) rotate(5deg); opacity: 1; }
       100% { transform: scale(1) rotate(0deg); opacity: 1; }
     }
 
     .anim-merge {
-      animation: bigBangMerge 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: evolutionFlash 0.58s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @keyframes bigBangMerge {
-      0% { transform: scale(0.4); filter: brightness(2.5); }
-      40% { transform: scale(1.32) rotate(6deg); filter: brightness(1.6); }
-      70% { transform: scale(0.92) rotate(-4deg); }
+    @keyframes evolutionFlash {
+      0% { transform: scale(0.35); filter: brightness(3) contrast(1.4); }
+      38% { transform: scale(1.36) rotate(7deg); filter: brightness(1.8); }
+      72% { transform: scale(0.92) rotate(-4deg); filter: brightness(1.2); }
       100% { transform: scale(1) rotate(0deg); filter: brightness(1); }
     }
 
-    .shockwave {
+    /* PARTICLES & SHOCKWAVES */
+    .fx-ring {
       position: absolute;
-      width: 40px;
-      height: 40px;
+      left: 50%;
+      top: 50%;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       border: 3px solid #fff;
       pointer-events: none;
-      transform: translate(-50%, -50%) scale(0.3);
-      animation: shockwaveExpand 0.55s ease-out forwards;
+      transform: translate(-50%, -50%) scale(0.25);
+      animation: ringBlast 0.58s ease-out forwards;
       z-index: 30;
     }
 
-    @keyframes shockwaveExpand {
-      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.3); }
-      100% { opacity: 0; transform: translate(-50%, -50%) scale(2.8); }
+    @keyframes ringBlast {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.25); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(3.1); }
     }
 
-    .particle {
+    .fx-spark {
       position: absolute;
+      left: 50%;
+      top: 50%;
       width: 7px;
       height: 7px;
       border-radius: 50%;
       pointer-events: none;
       z-index: 35;
-      animation: particleFly 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: sparkBurst 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    @keyframes particleFly {
-      0% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
-      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.1); }
+    @keyframes sparkBurst {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(1.25); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.1); }
     }
 
-    .merge-callout {
-      position: absolute;
-      left: 50%;
-      top: 10%;
-      transform: translateX(-50%);
-      font-size: 0.78rem;
-      font-weight: 900;
-      color: #fff;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
-      pointer-events: none;
-      white-space: nowrap;
-      z-index: 45;
-      animation: calloutRise 0.9s ease-out forwards;
-    }
-
-    @keyframes calloutRise {
-      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.7); }
-      25% { opacity: 1; transform: translate(-50%, -6px) scale(1.1); }
-      100% { opacity: 0; transform: translate(-50%, -34px) scale(1); }
-    }
-
-    .floating-coin {
+    .fx-banner {
       position: absolute;
       left: 50%;
       top: 8%;
       transform: translateX(-50%);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95), 0 0 12px #c084fc;
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 45;
+      animation: bannerRise 0.95s ease-out forwards;
+    }
+
+    @keyframes bannerRise {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.7); }
+      25% { opacity: 1; transform: translate(-50%, -6px) scale(1.12); }
+      100% { opacity: 0; transform: translate(-50%, -36px) scale(1); }
+    }
+
+    .fx-coin {
+      position: absolute;
+      left: 50%;
+      top: 6%;
+      transform: translateX(-50%);
+      font-size: 0.78rem;
       font-weight: 900;
       color: var(--gold);
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
       pointer-events: none;
       z-index: 40;
-      animation: coinFloat 1s ease-out forwards;
+      animation: coinRise 1s ease-out forwards;
     }
 
-    @keyframes coinFloat {
-      0% { opacity: 1; transform: translate(-50%, 0) scale(0.85); }
+    @keyframes coinRise {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.88); }
       100% { opacity: 0; transform: translate(-50%, -32px) scale(1.08); }
     }
 
-    .shop-panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
+    /* RAPID-FIRE EVOLUTION SHOP */
+    .shop-box {
+      background: var(--bg-panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-light);
       border-radius: 18px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
     }
 
-    .shop-top {
+    .shop-head {
       display: flex;
       justify-content: space-between;
-      font-size: 0.72rem;
-      font-weight: 700;
+      align-items: center;
+      font-size: 0.69rem;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.7px;
-      color: var(--text-muted);
+      color: var(--text-dim);
     }
 
-    .shop-buttons {
+    .shop-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
 
-    .shop-card {
-      background: rgba(30, 41, 59, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 9px 11px;
+    .shop-btn {
+      position: relative;
+      background: linear-gradient(160deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.98));
+      border: 1.5px solid rgba(96, 165, 250, 0.25);
+      border-radius: 15px;
+      padding: 9px 10px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       text-align: left;
       gap: 2px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.05s ease, border-color 0.12s ease, opacity 0.12s ease;
     }
 
-    .shop-title {
-      font-size: 0.84rem;
-      font-weight: 800;
+    .shop-btn.pressed {
+      transform: scale(0.94);
+      border-color: var(--gold);
+      background: linear-gradient(160deg, rgba(45, 62, 92, 0.98), rgba(22, 32, 56, 0.98));
+    }
+
+    .shop-btn.is-disabled {
+      opacity: 0.42;
+      border-color: rgba(255, 255, 255, 0.06);
+    }
+
+    .shop-btn-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .shop-btn-title {
+      font-size: 0.83rem;
+      font-weight: 900;
       color: var(--text-main);
     }
 
-    .shop-desc {
-      font-size: 0.68rem;
-      color: var(--text-muted);
+    .shop-btn-tag {
+      font-size: 0.6rem;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--cyan);
     }
 
-    .shop-price {
+    .shop-btn-sub {
+      font-size: 0.67rem;
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+
+    .shop-btn-price {
       margin-top: 3px;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 900;
       color: var(--gold);
+      text-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
     }
 
-    .modal-overlay {
+    /* MODALS */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(4, 6, 11, 0.86);
+      background: rgba(3, 5, 10, 0.88);
+      backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -548,60 +728,84 @@
       z-index: 1000;
     }
 
-    .modal-overlay.active {
+    .modal-backdrop.open {
       display: flex;
     }
 
-    .modal-box {
+    .modal-card {
       width: 100%;
-      max-width: 430px;
-      max-height: 82dvh;
-      background: #111724;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      max-width: 440px;
+      max-height: 84dvh;
+      background: var(--bg-panel-strong);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 22px;
       padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 12px;
       overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
     }
 
-    .modal-head {
+    .modal-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-light);
       padding-bottom: 10px;
     }
 
-    .modal-head h2 {
+    .modal-top h2 {
       font-size: 1.05rem;
       font-weight: 900;
     }
 
-    .dex-list {
+    .stats-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: rgba(9, 13, 22, 0.65);
+      border: 1px solid var(--border-faint);
+      border-radius: 14px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .stats-summary div span {
+      display: block;
+      font-size: 0.62rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .stats-summary div strong {
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    .dex-items {
       display: flex;
       flex-direction: column;
       gap: 9px;
     }
 
-    .dex-row {
+    .dex-card {
       display: flex;
       align-items: center;
       gap: 12px;
-      background: rgba(25, 34, 52, 0.85);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
+      background: rgba(25, 34, 52, 0.88);
+      border: 1px solid var(--border-light);
+      border-radius: 15px;
       padding: 9px 12px;
     }
 
-    .dex-row.locked {
+    .dex-card.locked {
       opacity: 0.55;
     }
 
-    .dex-pic {
-      width: 54px;
-      height: 54px;
+    .dex-avatar {
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       flex-shrink: 0;
       overflow: hidden;
@@ -612,151 +816,204 @@
       justify-content: center;
     }
 
-    .dex-pic img {
+    .dex-avatar img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 22%;
+      object-position: center 20%;
     }
 
-    .dex-row.locked .dex-pic img {
+    .dex-card.locked .dex-avatar img {
       filter: brightness(0) invert(0.15);
     }
 
-    .dex-q {
+    .dex-unknown {
       font-size: 1.4rem;
       font-weight: 900;
-      color: var(--text-muted);
+      color: var(--text-dim);
     }
 
-    .dex-info h3 {
+    .dex-meta {
+      flex: 1;
+    }
+
+    .dex-rarity {
+      display: inline-block;
+      font-size: 0.58rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 1px 6px;
+      border-radius: 6px;
+      margin-bottom: 3px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .dex-meta h3 {
       font-size: 0.9rem;
       font-weight: 800;
     }
 
-    .dex-info p {
-      font-size: 0.74rem;
-      color: var(--text-muted);
+    .dex-meta p {
+      font-size: 0.73rem;
+      color: var(--text-dim);
       margin-top: 2px;
       line-height: 1.3;
     }
 
-    .toast-banner {
+    /* TOAST */
+    .toast-popup {
       position: fixed;
       top: 14px;
       left: 50%;
-      transform: translateX(-50%) translateY(-120px);
-      background: linear-gradient(135deg, #2563eb, #9333ea);
+      transform: translateX(-50%) translateY(-130px);
+      background: linear-gradient(135deg, #2563eb, #9333ea, #db2777);
       color: #fff;
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 0.82rem;
-      font-weight: 800;
+      font-weight: 900;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
       z-index: 2500;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
       white-space: nowrap;
     }
 
-    .toast-banner.visible {
+    .toast-popup.show {
       transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
-  <div class="cosmos-bg"></div>
-  <div id="toast" class="toast-banner">Neue Evolution entdeckt!</div>
+  <canvas id="cosmos-canvas"></canvas>
+  <div class="nebula-overlay"></div>
+  <div id="toast" class="toast-popup">Neue Evolution entdeckt!</div>
   <div id="drag-ghost"></div>
 
-  <div class="app-shell">
-    <header class="header-card">
-      <div class="brand">
-        <h1>BIG BANG EVOLUTION</h1>
-        <p>Verschmelze bis zum Finale (Stufe 6)</p>
+  <div class="app-wrapper">
+    <!-- HEADER -->
+    <header class="top-header">
+      <div class="logo-block">
+        <div class="logo-title">BIG BANG EVOLUTION</div>
+        <div class="logo-sub" id="highest-subtitle">Höchste Stufe: Lv. 1 / 6</div>
       </div>
-      <div class="top-actions">
-        <button type="button" id="sound-btn" title="Sound an/aus">🔊</button>
-        <button type="button" class="btn-primary" id="open-index-btn">📖 Index</button>
-        <button type="button" id="reset-btn" title="Neu starten">↺</button>
+      <div class="nav-btns">
+        <button type="button" class="icon-btn" id="sound-btn" title="Sound an/aus">🔊</button>
+        <button type="button" class="icon-btn dex-btn" id="open-index-btn">📖 Index</button>
+        <button type="button" class="icon-btn" id="reset-btn" title="Spielstand zurücksetzen">↺</button>
       </div>
     </header>
 
-    <div class="stats-row">
-      <div class="stat-box">
-        <span class="stat-label">Münzen</span>
-        <span class="stat-val coins" id="coins-display">0</span>
+    <!-- HUD -->
+    <section class="hud-grid">
+      <div class="hud-card">
+        <span class="hud-label">Münzen</span>
+        <span class="hud-value gold" id="coins-display">0</span>
       </div>
-      <div class="stat-box">
-        <span class="stat-label">Einkommen / Sek</span>
-        <span class="stat-val income" id="income-display">+0/s</span>
+      <div class="hud-card">
+        <span class="hud-label">Münzen / Sek</span>
+        <span class="hud-value green" id="income-display">+0/s</span>
       </div>
-    </div>
+      <div class="hud-card">
+        <span class="hud-label">Combo</span>
+        <span class="hud-value combo" id="combo-display">1.0x</span>
+      </div>
+    </section>
 
-    <div class="spawn-bar">
-      <div class="spawn-meta">
-        <span>Nächste Kiste</span>
+    <!-- SPAWN TIMER -->
+    <section class="progress-panel">
+      <div class="progress-header">
+        <span>⚡ Nächste Energie-Kiste</span>
         <span id="spawn-timer-text">4.0s</span>
       </div>
-      <div class="track">
-        <div class="fill" id="spawn-progress"></div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="spawn-progress"></div>
       </div>
-    </div>
+    </section>
 
-    <main class="board-container" id="board-container">
-      <div class="grid" id="game-grid"></div>
+    <!-- 4x4 ARENA -->
+    <main class="arena-frame" id="arena-frame">
+      <div class="grid-board" id="game-grid"></div>
     </main>
 
-    <section class="shop-panel">
-      <div class="shop-top">
-        <span>Evolution Shop</span>
-        <span id="spawn-lvl-text">Kisten-Tempo: Lv. 1</span>
+    <!-- RAPID-FIRE EVOLUTION SHOP -->
+    <section class="shop-box">
+      <div class="shop-head">
+        <span>🛒 Evolution Shop (Spam-Modus)</span>
+        <span id="spawn-lvl-text">Kisten-Speed: Lv. 1</span>
       </div>
-      <div class="shop-buttons">
-        <button type="button" class="shop-card" id="buy-creature-btn">
-          <span class="shop-title" id="buy-creature-title">Stufe 1 kaufen</span>
-          <span class="shop-desc">Immer Stufe 1 aufs Feld</span>
-          <span class="shop-price" id="buy-creature-cost">🪙 25</span>
-        </button>
+      <div class="shop-grid">
+        <div class="shop-btn" id="buy-creature-btn" role="button" tabindex="0">
+          <div class="shop-btn-top">
+            <span class="shop-btn-title" id="buy-creature-title">Stufe 1 kaufen</span>
+            <span class="shop-btn-tag" id="buy-creature-tag">MAX-3</span>
+          </div>
+          <span class="shop-btn-sub" id="buy-creature-sub">Direkt aufs Spielfeld</span>
+          <span class="shop-btn-price" id="buy-creature-cost">🪙 25</span>
+        </div>
 
-        <button type="button" class="shop-card" id="upgrade-spawn-btn">
-          <span class="shop-title">Schnellere Kisten</span>
-          <span class="shop-desc" id="upgrade-spawn-desc">-0.35s Spawnzeit</span>
-          <span class="shop-price" id="upgrade-spawn-cost">🪙 50</span>
-        </button>
+        <div class="shop-btn" id="upgrade-spawn-btn" role="button" tabindex="0">
+          <div class="shop-btn-top">
+            <span class="shop-btn-title">Kisten-Turbo</span>
+            <span class="shop-btn-tag" id="upgrade-spawn-tag">LV. 1</span>
+          </div>
+          <span class="shop-btn-sub" id="upgrade-spawn-desc">-0.30s Spawnzeit</span>
+          <span class="shop-btn-price" id="upgrade-spawn-cost">🪙 50</span>
+        </div>
       </div>
     </section>
   </div>
 
-  <div class="modal-overlay" id="index-modal">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h2>📖 Entdeckungs-Index</h2>
-        <button type="button" id="close-index-btn">✕</button>
+  <!-- ENTDECKUNGS-INDEX MODAL -->
+  <div class="modal-backdrop" id="index-modal">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h2>📖 Evolutions-Lexikon</h2>
+        <button type="button" class="icon-btn" id="close-index-btn">✕</button>
       </div>
-      <div class="dex-list" id="index-list"></div>
+      <div class="stats-summary">
+        <div>
+          <span>Merges</span>
+          <strong id="stat-merges">0</strong>
+        </div>
+        <div>
+          <span>Kisten</span>
+          <strong id="stat-crates">0</strong>
+        </div>
+        <div>
+          <span>Fortschritt</span>
+          <strong id="stat-progress">1 / 6</strong>
+        </div>
+      </div>
+      <div class="dex-items" id="index-list"></div>
     </div>
   </div>
 
-  <div class="modal-overlay" id="offline-modal">
-    <div class="modal-box" style="text-align: center;">
-      <div class="modal-head" style="justify-content: center;">
+  <!-- OFFLINE EARNINGS MODAL -->
+  <div class="modal-backdrop" id="offline-modal">
+    <div class="modal-card" style="text-align: center;">
+      <div class="modal-top" style="justify-content: center;">
         <h2>⚡ Willkommen zurück!</h2>
       </div>
-      <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.4;">
-        Während du weg warst, haben deine Evolutions-Stufen Münzen gesammelt:
+      <p style="font-size: 0.86rem; color: var(--text-dim); line-height: 1.4;">
+        Deine Evolutions-Stufen haben während deiner Pause weiter Münzen produziert:
       </p>
-      <div style="font-size: 1.6rem; font-weight: 900; color: var(--gold); margin: 6px 0;" id="offline-coins-text">
+      <div style="font-size: 1.65rem; font-weight: 900; color: var(--gold); margin: 6px 0;" id="offline-coins-text">
         +0 🪙
       </div>
-      <button type="button" class="btn-primary" id="claim-offline-btn" style="padding: 12px; font-size: 0.95rem;">
-        Einsammeln!
+      <button type="button" class="icon-btn dex-btn" id="claim-offline-btn" style="padding: 12px; font-size: 0.95rem; width: 100%;">
+        Münzen einsammeln!
       </button>
     </div>
   </div>
 
   <script>
-    // Verhindert Pinch-Zoom und Doppel-Tap-Zoom bei schnellem Tippen auf dem Bildschirm
-    let lastTapTime = 0;
+    /**
+     * 1. ANTI-ZOOM SCHUTZ FÜR IPAD / IPHONE / TOUCH-BILDSCHIRME
+     * Blockiert Doppel-Tap-Zoom und Pinch-Zoom beim schnellen Spammen im Shop & auf Kisten.
+     */
+    let lastGlobalTouch = 0;
     document.addEventListener("touchstart", (e) => {
       if (e.touches.length > 1) {
         e.preventDefault();
@@ -765,88 +1022,202 @@
 
     document.addEventListener("touchend", (e) => {
       const now = Date.now();
-      if (now - lastTapTime < 300) {
+      if (now - lastGlobalTouch <= 350) {
         e.preventDefault();
       }
-      lastTapTime = now;
+      lastGlobalTouch = now;
+    }, { passive: false });
+
+    document.addEventListener("dblclick", (e) => {
+      e.preventDefault();
     }, { passive: false });
 
     document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
     document.addEventListener("gesturechange", (e) => e.preventDefault(), { passive: false });
     document.addEventListener("gestureend", (e) => e.preventDefault(), { passive: false });
 
+    /**
+     * 2. ANIMIERTER WELTRAUM-HINTERGRUND (STERNE & STERNSCHNUPPEN)
+     */
+    const cosmosCanvas = document.getElementById("cosmos-canvas");
+    const ctx = cosmosCanvas.getContext("2d");
+    let stars = [];
+    let shootingStars = [];
+
+    function resizeCosmos() {
+      cosmosCanvas.width = window.innerWidth;
+      cosmosCanvas.height = window.innerHeight;
+      stars = Array.from({ length: 75 }, () => ({
+        x: Math.random() * cosmosCanvas.width,
+        y: Math.random() * cosmosCanvas.height,
+        r: Math.random() * 1.6 + 0.4,
+        alpha: Math.random() * 0.8 + 0.2,
+        speed: Math.random() * 0.15 + 0.03,
+        twinkle: Math.random() * 0.03 + 0.01
+      }));
+    }
+
+    function spawnShootingStar() {
+      shootingStars.push({
+        x: Math.random() * cosmosCanvas.width * 0.8,
+        y: Math.random() * cosmosCanvas.height * 0.35,
+        len: Math.random() * 60 + 40,
+        speed: Math.random() * 7 + 6,
+        alpha: 1
+      });
+    }
+
+    function renderCosmos() {
+      ctx.clearRect(0, 0, cosmosCanvas.width, cosmosCanvas.height);
+
+      for (const s of stars) {
+        s.y -= s.speed;
+        if (s.y < 0) {
+          s.y = cosmosCanvas.height;
+          s.x = Math.random() * cosmosCanvas.width;
+        }
+        s.alpha += s.twinkle;
+        if (s.alpha > 1 || s.alpha < 0.2) s.twinkle *= -1;
+
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(226, 232, 240, ${s.alpha})`;
+        ctx.fill();
+      }
+
+      if (Math.random() < 0.008 && shootingStars.length < 2) {
+        spawnShootingStar();
+      }
+
+      for (let i = shootingStars.length - 1; i >= 0; i--) {
+        const st = shootingStars[i];
+        st.x += st.speed;
+        st.y += st.speed * 0.55;
+        st.alpha -= 0.022;
+
+        if (st.alpha <= 0) {
+          shootingStars.splice(i, 1);
+          continue;
+        }
+
+        const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.len, st.y - st.len * 0.55);
+        grad.addColorStop(0, `rgba(255, 255, 255, ${st.alpha})`);
+        grad.addColorStop(1, "rgba(56, 189, 248, 0)");
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(st.x, st.y);
+        ctx.lineTo(st.x - st.len, st.y - st.len * 0.55);
+        ctx.stroke();
+      }
+
+      requestAnimationFrame(renderCosmos);
+    }
+
+    window.addEventListener("resize", resizeCosmos);
+    resizeCosmos();
+    renderCosmos();
+
+    /**
+     * 3. DIE 6 EVOLUTIONS-STUFEN (MIT SELTENHEIT & EIGENEN BILDERN)
+     */
     const LEVELS = [
       {
         level: 1,
+        rarity: "Common",
         name: "Stufe 1: Der Anfang",
         imgBase: "level1",
         income: 1,
         color: "#38bdf8",
         glow: "rgba(56, 189, 248, 0.45)",
-        desc: "Daumen hoch! Hier startet die Evolution."
+        desc: "Daumen hoch! Hier beginnt deine Evolution."
       },
       {
         level: 2,
+        rarity: "Uncommon",
         name: "Stufe 2: Locken & Style",
         imgBase: "level2",
         income: 4,
         color: "#34d399",
         glow: "rgba(52, 211, 153, 0.45)",
-        desc: "Das Grinsen wird breiter, die Energie wächst."
+        desc: "Das Grinsen wird breiter, die Energie steigt."
       },
       {
         level: 3,
+        rarity: "Rare",
         name: "Stufe 3: Hype-Modus",
         imgBase: "level3",
-        income: 15,
+        income: 16,
         color: "#fbbf24",
-        glow: "rgba(251, 191, 36, 0.5)",
-        desc: "Volle Begeisterung! Generiert ordentlich Münzen."
+        glow: "rgba(251, 191, 36, 0.55)",
+        desc: "Volle Begeisterung! Generiert starkes Einkommen."
       },
       {
         level: 4,
+        rarity: "Epic",
         name: "Stufe 4: Shadow Hoodie",
         imgBase: "level4",
-        income: 50,
+        income: 55,
         color: "#a855f7",
-        glow: "rgba(168, 85, 247, 0.55)",
-        desc: "Fokussiert, mysteriös und auf dem Weg nach oben."
+        glow: "rgba(168, 85, 247, 0.6)",
+        desc: "Fokussiert, mysteriös und kurz vor der Überladung."
       },
       {
         level: 5,
+        rarity: "Mythic",
         name: "Stufe 5: Überladung",
         imgBase: "level5",
-        income: 160,
+        income: 180,
         color: "#f97316",
-        glow: "rgba(249, 115, 22, 0.65)",
-        desc: "Kurz vor der Vollendung – pure Energie!"
+        glow: "rgba(249, 115, 22, 0.7)",
+        desc: "Pure kosmische Energie! Schaltet Stufe 2 im Shop frei."
       },
       {
         level: 6,
+        rarity: "Cosmic Finale",
         name: "FINALE: Big Bang Boss",
         imgBase: "level6",
-        income: 520,
+        income: 600,
         color: "#ec4899",
-        glow: "rgba(236, 72, 153, 0.8)",
-        desc: "DIE ULTIMATIVE STUFE! Maximale Power & Aura."
+        glow: "rgba(236, 72, 153, 0.85)",
+        desc: "DIE ULTIMATIVE STUFE! Maximale Aura & Stufe 3 im Shop!"
       }
     ];
 
     const MAX_LEVEL = LEVELS.length;
     const GRID_SIZE = 16;
-    const STORAGE_KEY = "big_bang_evo_save_v7";
+    const STORAGE_KEY = "big_bang_cosmic_deluxe_v1";
 
     let state = {
-      coins: 30,
+      coins: 35,
       board: Array(GRID_SIZE).fill(null),
       unlockedLevel: 1,
       spawnSpeedLevel: 1,
       creatureBuyCount: 0,
       spawnProgress: 0,
+      totalMerges: 0,
+      totalCratesOpened: 0,
       soundOn: true,
       lastSavedAt: Date.now()
     };
 
+    // COMBO SYSTEM (LIVE STATE)
+    let comboMultiplier = 1.0;
+    let comboDecayTimer = null;
+
+    function boostCombo() {
+      comboMultiplier = Math.min(3.0, +(comboMultiplier + 0.25).toFixed(2));
+      clearTimeout(comboDecayTimer);
+      comboDecayTimer = setTimeout(() => {
+        comboMultiplier = 1.0;
+        updateUI();
+      }, 4500);
+    }
+
+    /**
+     * 4. WEB AUDIO SOUND SYNTHESIZER
+     */
     const AudioEngine = {
       ctx: null,
       init() {
@@ -858,7 +1229,7 @@
           this.ctx.resume().catch(() => {});
         }
       },
-      playTone(freq, type, duration, vol = 0.12, slideTo = null) {
+      playTone(freq, type, duration, vol = 0.11, slideTo = null) {
         if (!state.soundOn) return;
         this.init();
         if (!this.ctx) return;
@@ -880,36 +1251,44 @@
         osc.stop(this.ctx.currentTime + duration);
       },
       crateOpen() {
-        this.playTone(320, "triangle", 0.14, 0.14, 620);
+        this.playTone(340, "triangle", 0.13, 0.13, 660);
       },
       merge(level) {
-        const base = 280 + level * 75;
-        this.playTone(base, "sine", 0.25, 0.18, base * 1.6);
-        setTimeout(() => this.playTone(base * 1.5, "triangle", 0.22, 0.12, base * 2), 60);
+        const base = 290 + level * 70;
+        this.playTone(base, "sine", 0.24, 0.16, base * 1.65);
+        setTimeout(() => this.playTone(base * 1.5, "triangle", 0.2, 0.11, base * 2), 55);
       },
       finalUnlock() {
-        [523.25, 659.25, 783.99, 1046.5].forEach((n, idx) => {
-          setTimeout(() => this.playTone(n, "triangle", 0.35, 0.16), idx * 90);
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((n, idx) => {
+          setTimeout(() => this.playTone(n, "triangle", 0.36, 0.15), idx * 85);
         });
       },
       buy() {
-        this.playTone(480, "sine", 0.12, 0.12, 740);
+        this.playTone(520, "sine", 0.09, 0.1, 780);
       }
     };
 
-    const boardContainer = document.getElementById("board-container");
+    /**
+     * 5. DOM REFERENZEN & FORMATIERUNG
+     */
+    const arenaFrame = document.getElementById("arena-frame");
     const gridEl = document.getElementById("game-grid");
+    const highestSubtitle = document.getElementById("highest-subtitle");
     const coinsDisplay = document.getElementById("coins-display");
     const incomeDisplay = document.getElementById("income-display");
+    const comboDisplay = document.getElementById("combo-display");
     const spawnProgressEl = document.getElementById("spawn-progress");
     const spawnTimerText = document.getElementById("spawn-timer-text");
     const spawnLvlText = document.getElementById("spawn-lvl-text");
 
     const buyCreatureBtn = document.getElementById("buy-creature-btn");
     const buyCreatureTitle = document.getElementById("buy-creature-title");
+    const buyCreatureTag = document.getElementById("buy-creature-tag");
+    const buyCreatureSub = document.getElementById("buy-creature-sub");
     const buyCreatureCostEl = document.getElementById("buy-creature-cost");
 
     const upgradeSpawnBtn = document.getElementById("upgrade-spawn-btn");
+    const upgradeSpawnTag = document.getElementById("upgrade-spawn-tag");
     const upgradeSpawnDesc = document.getElementById("upgrade-spawn-desc");
     const upgradeSpawnCostEl = document.getElementById("upgrade-spawn-cost");
 
@@ -917,6 +1296,9 @@
     const indexList = document.getElementById("index-list");
     const openIndexBtn = document.getElementById("open-index-btn");
     const closeIndexBtn = document.getElementById("close-index-btn");
+    const statMergesEl = document.getElementById("stat-merges");
+    const statCratesEl = document.getElementById("stat-crates");
+    const statProgressEl = document.getElementById("stat-progress");
 
     const offlineModal = document.getElementById("offline-modal");
     const offlineCoinsText = document.getElementById("offline-coins-text");
@@ -929,7 +1311,7 @@
 
     function formatNum(n) {
       if (n < 1000) return Math.floor(n).toString();
-      const units = ["K", "M", "B", "T"];
+      const units = ["K", "M", "B", "T", "Qa"];
       let u = -1;
       let val = n;
       while (val >= 1000 && u < units.length - 1) {
@@ -939,24 +1321,29 @@
       return val.toFixed(2).replace(/\.00$/, "") + units[u];
     }
 
+    /**
+     * 6. SPIEL-FORMELN (INKLUSIVE MAX-3 SHOP LOGIK)
+     */
     function getSpawnIntervalMs() {
-      return Math.max(850, 4000 - (state.spawnSpeedLevel - 1) * 350);
+      return Math.max(750, 4000 - (state.spawnSpeedLevel - 1) * 300);
     }
 
     function getSpawnUpgradeCost() {
-      return Math.floor(50 * Math.pow(1.65, state.spawnSpeedLevel - 1));
+      return Math.floor(50 * Math.pow(1.55, state.spawnSpeedLevel - 1));
     }
 
-    // Im Evolution Shop wird immer nur Stufe 1 verkauft
+    // Immer 3 Level unter dem höchsten freigeschalteten Level (mindestens Stufe 1)
     function getBuyableLevel() {
-      return 1;
+      return Math.max(1, state.unlockedLevel - 3);
     }
 
     function getCreatureBuyCost() {
-      return Math.floor(25 * Math.pow(1.18, state.creatureBuyCount));
+      const lvl = getBuyableLevel();
+      const levelBase = 25 * Math.pow(3.4, lvl - 1);
+      return Math.floor(levelBase * Math.pow(1.16, state.creatureBuyCount));
     }
 
-    function getTotalIncome() {
+    function getBaseIncomePerSec() {
       return state.board.reduce((sum, cell) => {
         if (cell && cell.type === "creature") {
           return sum + (LEVELS[cell.level - 1]?.income || 0);
@@ -965,6 +1352,13 @@
       }, 0);
     }
 
+    function getEffectiveIncomePerSec() {
+      return Math.floor(getBaseIncomePerSec() * comboMultiplier);
+    }
+
+    /**
+     * 7. SPEICHERN & LADEN
+     */
     function saveGame() {
       state.lastSavedAt = Date.now();
       try {
@@ -981,19 +1375,21 @@
           if (!Array.isArray(state.board) || state.board.length !== GRID_SIZE) {
             state.board = Array(GRID_SIZE).fill(null);
           }
-          const incomePerSec = getTotalIncome();
+
+          const baseInc = getBaseIncomePerSec();
           const elapsedSec = Math.min(14400, Math.floor((Date.now() - (state.lastSavedAt || Date.now())) / 1000));
-          if (incomePerSec > 0 && elapsedSec >= 10) {
-            const offlineEarned = Math.floor(incomePerSec * elapsedSec * 0.5);
-            if (offlineEarned > 0) {
-              state.coins += offlineEarned;
-              offlineCoinsText.textContent = `+${formatNum(offlineEarned)} 🪙`;
-              offlineModal.classList.add("active");
+          if (baseInc > 0 && elapsedSec >= 10) {
+            const earned = Math.floor(baseInc * elapsedSec * 0.5);
+            if (earned > 0) {
+              state.coins += earned;
+              offlineCoinsText.textContent = `+${formatNum(earned)} 🪙`;
+              offlineModal.classList.add("open");
             }
           }
         } else {
           state.board[5] = { type: "crate" };
           state.board[6] = { type: "crate" };
+          state.board[9] = { type: "crate" };
         }
       } catch (e) {
         state.board[5] = { type: "crate" };
@@ -1001,71 +1397,74 @@
       }
     }
 
-    function triggerBurstEffect(cellIndex, color, isMerge = false) {
+    /**
+     * 8. PARTIKEL, SCHOCKWELLEN & CALLOUTS
+     */
+    function spawnExplosion(cellIndex, color, isBig = false) {
       const cellEl = gridEl.children[cellIndex];
       if (!cellEl) return;
 
-      const wave = document.createElement("div");
-      wave.className = "shockwave";
-      wave.style.left = "50%";
-      wave.style.top = "50%";
-      wave.style.borderColor = color;
-      cellEl.appendChild(wave);
-      setTimeout(() => wave.remove(), 600);
+      const ring = document.createElement("div");
+      ring.className = "fx-ring";
+      ring.style.borderColor = color;
+      cellEl.appendChild(ring);
+      setTimeout(() => ring.remove(), 600);
 
-      const count = isMerge ? 16 : 8;
-      for (let i = 0; i < count; i++) {
-        const p = document.createElement("div");
-        p.className = "particle";
-        p.style.left = "50%";
-        p.style.top = "50%";
-        p.style.background = i % 2 === 0 ? color : "#ffffff";
+      const sparkCount = isBig ? 18 : 9;
+      for (let i = 0; i < sparkCount; i++) {
+        const sp = document.createElement("div");
+        sp.className = "fx-spark";
+        sp.style.background = i % 2 === 0 ? color : "#ffffff";
+        sp.style.boxShadow = `0 0 8px ${color}`;
 
-        const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.4 - 0.2);
-        const dist = (isMerge ? 42 : 26) + Math.random() * 24;
-        p.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
-        p.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+        const angle = (Math.PI * 2 * i) / sparkCount + (Math.random() * 0.4 - 0.2);
+        const radius = (isBig ? 46 : 28) + Math.random() * 24;
+        sp.style.setProperty("--tx", `${Math.cos(angle) * radius}px`);
+        sp.style.setProperty("--ty", `${Math.sin(angle) * radius}px`);
 
-        cellEl.appendChild(p);
-        setTimeout(() => p.remove(), 680);
+        cellEl.appendChild(sp);
+        setTimeout(() => sp.remove(), 700);
       }
 
-      if (isMerge) {
-        boardContainer.classList.remove("board-shake");
-        void boardContainer.offsetWidth;
-        boardContainer.classList.add("board-shake");
+      if (isBig) {
+        arenaFrame.classList.remove("shake");
+        void arenaFrame.offsetWidth;
+        arenaFrame.classList.add("shake");
       }
     }
 
-    function spawnCallout(cellIndex, text) {
+    function spawnBanner(cellIndex, text) {
       const cellEl = gridEl.children[cellIndex];
       if (!cellEl) return;
       const el = document.createElement("div");
-      el.className = "merge-callout";
+      el.className = "fx-banner";
       el.textContent = text;
       cellEl.appendChild(el);
-      setTimeout(() => el.remove(), 920);
+      setTimeout(() => el.remove(), 960);
     }
 
     function spawnFloatingCoin(cellIndex, amount) {
       const cellEl = gridEl.children[cellIndex];
       if (!cellEl) return;
       const el = document.createElement("div");
-      el.className = "floating-coin";
+      el.className = "fx-coin";
       el.textContent = `+${formatNum(amount)}`;
       cellEl.appendChild(el);
-      setTimeout(() => el.remove(), 1000);
+      setTimeout(() => el.remove(), 1020);
     }
 
     let toastTimer = null;
-    function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.add("visible");
+    function showToast(text) {
+      toastEl.textContent = text;
+      toastEl.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove("visible"), 2600);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2700);
     }
 
-    function createSmartImage(imgBase, altText, onAllFailed) {
+    /**
+     * 9. SMART IMAGE LOADER (.JPG -> .PNG -> FALLBACK)
+     */
+    function createAvatarImage(imgBase, altText, onFallback) {
       const img = document.createElement("img");
       img.alt = altText;
       img.src = `${imgBase}.jpg`;
@@ -1077,354 +1476,449 @@
           img.src = `${imgBase}.png`;
         } else {
           img.remove();
-          if (onAllFailed) onAllFailed();
+          if (onFallback) onFallback();
         }
       };
       return img;
     }
 
-    function buildCreatureNode(level, isGhost = false) {
+    function createUnitElement(level, isGhost = false) {
       const info = LEVELS[level - 1];
-      const root = document.createElement("div");
-      root.className = "creature" + (level === MAX_LEVEL ? " is-final" : "");
-      root.style.setProperty("--lvl-color", info.color);
-      root.style.setProperty("--lvl-glow", info.glow);
+      const unit = document.createElement("div");
+      unit.className = "unit" + (level === MAX_LEVEL ? " is-finale" : "");
+      unit.style.setProperty("--u-color", info.color);
+      unit.style.setProperty("--u-glow", info.glow);
 
       if (isGhost) {
-        root.style.width = "74px";
-        root.style.height = "74px";
+        unit.style.width = "76px";
+        unit.style.height = "76px";
       }
+
+      const orbit = document.createElement("div");
+      orbit.className = "unit-orbit";
+      unit.appendChild(orbit);
 
       if (level === MAX_LEVEL) {
         const crown = document.createElement("div");
-        crown.className = "final-crown";
+        crown.className = "crown-float";
         crown.textContent = "👑";
-        root.appendChild(crown);
+        unit.appendChild(crown);
       }
 
       const ring = document.createElement("div");
-      ring.className = "avatar-ring";
+      ring.className = "unit-ring";
 
-      const inner = document.createElement("div");
-      inner.className = "avatar-inner";
+      const wrap = document.createElement("div");
+      wrap.className = "unit-photo-wrap";
 
-      const img = createSmartImage(info.imgBase, info.name, () => {
-        const badge = document.createElement("span");
-        badge.className = "fallback-num";
-        badge.textContent = level === MAX_LEVEL ? "MAX" : `Lv.${level}`;
-        inner.appendChild(badge);
+      const img = createAvatarImage(info.imgBase, info.name, () => {
+        const fb = document.createElement("span");
+        fb.className = "unit-fallback";
+        fb.textContent = level === MAX_LEVEL ? "MAX" : `Lv.${level}`;
+        wrap.appendChild(fb);
       });
 
-      inner.appendChild(img);
-      ring.appendChild(inner);
-      root.appendChild(ring);
+      wrap.appendChild(img);
+      ring.appendChild(wrap);
+      unit.appendChild(ring);
 
-      const tag = document.createElement("span");
-      tag.className = "lvl-tag";
-      tag.textContent = level === MAX_LEVEL ? "FINALE" : `Lv.${level}`;
-      root.appendChild(tag);
+      const pill = document.createElement("span");
+      pill.className = "unit-lvl-pill";
+      pill.textContent = level === MAX_LEVEL ? "FINALE" : `Lv.${level}`;
+      unit.appendChild(pill);
 
-      return root;
+      return unit;
     }
 
-    function renderBoard(animIdx = -1, animKind = "") {
+    /**
+     * 10. SPIELFELD & UI RENDERN
+     */
+    function renderBoard(animIndex = -1, animType = "") {
       gridEl.innerHTML = "";
 
-      state.board.forEach((item, idx) => {
-        const cell = document.createElement("div");
-        cell.className = "cell";
-        cell.dataset.index = idx;
+      state.board.forEach((cellData, idx) => {
+        const tile = document.createElement("div");
+        tile.className = "tile";
+        tile.dataset.index = idx;
 
-        if (item) {
-          if (item.type === "crate") {
+        if (cellData) {
+          if (cellData.type === "crate") {
             const crate = document.createElement("div");
-            crate.className = "crate" + (idx === animIdx && animKind === "spawn" ? " anim-spawn" : "");
-            crate.textContent = "📦";
-            crate.addEventListener("click", (e) => {
+            crate.className = "crate-box" + (idx === animIndex && animType === "spawn" ? " anim-spawn" : "");
+
+            const core = document.createElement("div");
+            core.className = "crate-core";
+            core.textContent = "⚡";
+            crate.appendChild(core);
+
+            const badge = document.createElement("span");
+            badge.className = "crate-badge";
+            badge.textContent = "TAP";
+            crate.appendChild(badge);
+
+            // Direkte Pointer-Reaktion für sofortiges Öffnen ohne Doppel-Tap-Zoom
+            crate.addEventListener("pointerdown", (e) => {
+              e.preventDefault();
               e.stopPropagation();
               openCrate(idx);
             });
-            cell.appendChild(crate);
-          } else if (item.type === "creature") {
-            const node = buildCreatureNode(item.level);
-            if (idx === animIdx) {
-              node.classList.add(animKind === "merge" ? "anim-merge" : "anim-spawn");
+
+            tile.appendChild(crate);
+          } else if (cellData.type === "creature") {
+            const unitEl = createUnitElement(cellData.level);
+            if (idx === animIndex) {
+              unitEl.classList.add(animType === "merge" ? "anim-merge" : "anim-spawn");
             }
-            node.addEventListener("pointerdown", (e) => beginDrag(e, idx));
-            cell.appendChild(node);
+            unitEl.addEventListener("pointerdown", (e) => startUnitDrag(e, idx));
+            tile.appendChild(unitEl);
           }
         }
 
-        gridEl.appendChild(cell);
+        gridEl.appendChild(tile);
       });
     }
 
     function updateUI() {
+      highestSubtitle.textContent = `Höchste Stufe: Lv. ${state.unlockedLevel} / ${MAX_LEVEL}`;
       coinsDisplay.textContent = formatNum(state.coins);
-      incomeDisplay.textContent = `+${formatNum(getTotalIncome())}/s`;
+      incomeDisplay.textContent = `+${formatNum(getEffectiveIncomePerSec())}/s`;
+      comboDisplay.textContent = `${comboMultiplier.toFixed(1)}x`;
 
-      const sec = (getSpawnIntervalMs() / 1000).toFixed(1);
-      spawnLvlText.textContent = `Kisten-Tempo: Lv. ${state.spawnSpeedLevel} (${sec}s)`;
+      const sec = (getSpawnIntervalMs() / 1000).toFixed(2);
+      spawnLvlText.textContent = `Kisten-Speed: Lv. ${state.spawnSpeedLevel} (${sec}s)`;
 
+      // Shop Button 1: Höchstes Level - 3
       const buyLvl = getBuyableLevel();
       const buyCost = getCreatureBuyCost();
+      const canBuyUnit = state.coins >= buyCost && hasEmptyTile();
       buyCreatureTitle.textContent = `Stufe ${buyLvl} kaufen`;
+      buyCreatureTag.textContent = state.unlockedLevel >= 5 ? `LV.${state.unlockedLevel} - 3` : "STufe 1";
+      buyCreatureSub.textContent = !hasEmptyTile() ? "Spielfeld ist voll!" : `Sofort Lv.${buyLvl} spawnen`;
       buyCreatureCostEl.textContent = `🪙 ${formatNum(buyCost)}`;
-      buyCreatureBtn.disabled = state.coins < buyCost || !hasEmptyCell();
+      buyCreatureBtn.classList.toggle("is-disabled", !canBuyUnit);
 
+      // Shop Button 2: Kisten-Turbo
       const spawnCost = getSpawnUpgradeCost();
-      const maxed = getSpawnIntervalMs() <= 850;
-      upgradeSpawnCostEl.textContent = maxed ? "MAX" : `🪙 ${formatNum(spawnCost)}`;
-      upgradeSpawnDesc.textContent = maxed ? "Maximales Tempo!" : "-0.35s Spawnzeit";
-      upgradeSpawnBtn.disabled = maxed || state.coins < spawnCost;
+      const maxedSpeed = getSpawnIntervalMs() <= 750;
+      const canUpgradeSpawn = !maxedSpeed && state.coins >= spawnCost;
+      upgradeSpawnTag.textContent = `LV. ${state.spawnSpeedLevel}`;
+      upgradeSpawnCostEl.textContent = maxedSpeed ? "MAX" : `🪙 ${formatNum(spawnCost)}`;
+      upgradeSpawnDesc.textContent = maxedSpeed ? "Maximales Tempo!" : "-0.30s Spawnzeit";
+      upgradeSpawnBtn.classList.toggle("is-disabled", !canUpgradeSpawn);
 
       soundBtn.textContent = state.soundOn ? "🔊" : "🔇";
     }
 
-    function hasEmptyCell() {
+    function hasEmptyTile() {
       return state.board.some((c) => c === null);
     }
 
-    function getRandomEmptyIdx() {
-      const list = [];
-      state.board.forEach((c, i) => { if (c === null) list.push(i); });
-      return list.length ? list[Math.floor(Math.random() * list.length)] : -1;
+    function getRandomEmptyTile() {
+      const empties = [];
+      state.board.forEach((c, i) => {
+        if (c === null) empties.push(i);
+      });
+      return empties.length ? empties[Math.floor(Math.random() * empties.length)] : -1;
     }
 
+    /**
+     * 11. KISTE ÖFFNEN
+     */
     function openCrate(idx) {
       const item = state.board[idx];
       if (!item || item.type !== "crate") return;
 
       AudioEngine.crateOpen();
+      state.totalCratesOpened += 1;
       state.board[idx] = { type: "creature", level: 1 };
+
       renderBoard(idx, "spawn");
-      triggerBurstEffect(idx, "#fbbf24", false);
+      spawnExplosion(idx, "#fbbf24", false);
       updateUI();
       saveGame();
     }
 
-    let dragFrom = null;
-    let dragHover = null;
-    let hasMovedDrag = false;
-    let startX = 0;
-    let startY = 0;
+    /**
+     * 12. DRAG & DROP LOGIK (MAUS & TOUCH)
+     */
+    let dragSource = null;
+    let dragTarget = null;
+    let isDraggingMoved = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
 
-    function beginDrag(e, idx) {
+    function startUnitDrag(e, idx) {
       if (e.button !== undefined && e.button !== 0) return;
       const item = state.board[idx];
       if (!item || item.type !== "creature") return;
 
       AudioEngine.init();
-      dragFrom = idx;
-      dragHover = null;
-      hasMovedDrag = false;
-      startX = e.clientX;
-      startY = e.clientY;
+      dragSource = idx;
+      dragTarget = null;
+      isDraggingMoved = false;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
 
-      window.addEventListener("pointermove", onPointerMove);
-      window.addEventListener("pointerup", onPointerUp);
-      window.addEventListener("pointercancel", onPointerUp);
+      window.addEventListener("pointermove", onUnitDragMove);
+      window.addEventListener("pointerup", onUnitDragEnd);
+      window.addEventListener("pointercancel", onUnitDragEnd);
     }
 
-    function updateGhostPos(x, y) {
+    function moveGhostTo(x, y) {
       dragGhost.style.left = `${x}px`;
       dragGhost.style.top = `${y}px`;
     }
 
-    function onPointerMove(e) {
-      if (dragFrom === null) return;
-      const dist = Math.hypot(e.clientX - startX, e.clientY - startY);
-      if (!hasMovedDrag && dist > 8) {
-        hasMovedDrag = true;
-        const item = state.board[dragFrom];
-        const sourceCreature = gridEl.children[dragFrom]?.querySelector(".creature");
-        if (sourceCreature) sourceCreature.classList.add("is-dragging");
+    function onUnitDragMove(e) {
+      if (dragSource === null) return;
+      const dist = Math.hypot(e.clientX - dragStartX, e.clientY - dragStartY);
+
+      if (!isDraggingMoved && dist > 7) {
+        isDraggingMoved = true;
+        const item = state.board[dragSource];
+        const unitEl = gridEl.children[dragSource]?.querySelector(".unit");
+        if (unitEl) unitEl.classList.add("dragging");
+
         dragGhost.innerHTML = "";
-        dragGhost.appendChild(buildCreatureNode(item.level, true));
+        dragGhost.appendChild(createUnitElement(item.level, true));
         dragGhost.style.display = "block";
       }
 
-      if (!hasMovedDrag) return;
-      updateGhostPos(e.clientX, e.clientY);
+      if (!isDraggingMoved) return;
+      moveGhostTo(e.clientX, e.clientY);
 
-      const elUnder = document.elementFromPoint(e.clientX, e.clientY);
-      const cellEl = elUnder ? elUnder.closest(".cell") : null;
-      const newHover = cellEl ? parseInt(cellEl.dataset.index, 10) : null;
+      const elAtPoint = document.elementFromPoint(e.clientX, e.clientY);
+      const tileEl = elAtPoint ? elAtPoint.closest(".tile") : null;
+      const hoveredIdx = tileEl ? parseInt(tileEl.dataset.index, 10) : null;
 
-      if (newHover !== dragHover) {
-        clearCellHighlights();
-        dragHover = newHover;
+      if (hoveredIdx !== dragTarget) {
+        clearTileHighlights();
+        dragTarget = hoveredIdx;
 
-        if (dragHover !== null && dragHover !== dragFrom) {
-          const targetCell = gridEl.children[dragHover];
-          const src = state.board[dragFrom];
-          const dst = state.board[dragHover];
+        if (dragTarget !== null && dragTarget !== dragSource) {
+          const targetTile = gridEl.children[dragTarget];
+          const src = state.board[dragSource];
+          const dst = state.board[dragTarget];
 
           if (dst && dst.type === "creature" && dst.level === src.level && src.level < MAX_LEVEL) {
-            targetCell.classList.add("hover-merge");
+            targetTile.classList.add("target-merge");
           } else {
-            targetCell.classList.add("hover-swap");
+            targetTile.classList.add("target-swap");
           }
         }
       }
     }
 
-    function clearCellHighlights() {
-      Array.from(gridEl.children).forEach((c) => c.classList.remove("hover-merge", "hover-swap"));
+    function clearTileHighlights() {
+      Array.from(gridEl.children).forEach((t) => {
+        t.classList.remove("target-merge", "target-swap");
+      });
     }
 
-    function onPointerUp() {
-      window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("pointerup", onPointerUp);
-      window.removeEventListener("pointercancel", onPointerUp);
+    function onUnitDragEnd() {
+      window.removeEventListener("pointermove", onUnitDragMove);
+      window.removeEventListener("pointerup", onUnitDragEnd);
+      window.removeEventListener("pointercancel", onUnitDragEnd);
 
       dragGhost.style.display = "none";
-      clearCellHighlights();
+      clearTileHighlights();
 
-      if (hasMovedDrag && dragFrom !== null && dragHover !== null && dragFrom !== dragHover) {
-        completeMove(dragFrom, dragHover);
-      } else if (hasMovedDrag) {
+      if (isDraggingMoved && dragSource !== null && dragTarget !== null && dragSource !== dragTarget) {
+        resolveUnitDrop(dragSource, dragTarget);
+      } else if (isDraggingMoved) {
         renderBoard();
       }
 
-      dragFrom = null;
-      dragHover = null;
-      hasMovedDrag = false;
+      dragSource = null;
+      dragTarget = null;
+      isDraggingMoved = false;
     }
 
-    function completeMove(from, to) {
-      const src = state.board[from];
-      const dst = state.board[to];
+    function resolveUnitDrop(fromIdx, toIdx) {
+      const src = state.board[fromIdx];
+      const dst = state.board[toIdx];
+
       if (!src || src.type !== "creature") {
         renderBoard();
         return;
       }
 
+      // Auf leeres Feld setzen
       if (dst === null) {
-        state.board[to] = src;
-        state.board[from] = null;
+        state.board[toIdx] = src;
+        state.board[fromIdx] = null;
         renderBoard();
         saveGame();
         return;
       }
 
+      // Gleiche Stufe -> MERGE!
       if (dst.type === "creature" && dst.level === src.level && src.level < MAX_LEVEL) {
-        const nextLvl = src.level + 1;
-        const info = LEVELS[nextLvl - 1];
+        const nextLevel = src.level + 1;
+        const info = LEVELS[nextLevel - 1];
 
-        state.board[to] = { type: "creature", level: nextLvl };
-        state.board[from] = null;
+        state.board[toIdx] = { type: "creature", level: nextLevel };
+        state.board[fromIdx] = null;
+        state.totalMerges += 1;
+        boostCombo();
 
-        if (nextLvl > state.unlockedLevel) {
-          state.unlockedLevel = nextLvl;
-          if (nextLvl === MAX_LEVEL) {
+        if (nextLevel > state.unlockedLevel) {
+          state.unlockedLevel = nextLevel;
+          if (nextLevel === MAX_LEVEL) {
             AudioEngine.finalUnlock();
             showToast(`🎉 FINALE FREIGESCHALTET: ${info.name}!`);
           } else {
-            AudioEngine.merge(nextLvl);
-            showToast(`✨ Neu entdeckt: ${info.name}!`);
+            AudioEngine.merge(nextLevel);
+            const shopLvl = getBuyableLevel();
+            showToast(`✨ Neu: ${info.name}! (Shop bietet jetzt Lv.${shopLvl})`);
           }
         } else {
-          AudioEngine.merge(nextLvl);
+          AudioEngine.merge(nextLevel);
         }
 
-        renderBoard(to, "merge");
-        triggerBurstEffect(to, info.color, true);
-        spawnCallout(to, nextLvl === MAX_LEVEL ? "👑 FINALE!" : `LV.${nextLvl}!`);
+        renderBoard(toIdx, "merge");
+        spawnExplosion(toIdx, info.color, true);
+        spawnBanner(toIdx, nextLevel === MAX_LEVEL ? "👑 FINALE!" : `LV.${nextLevel} (${comboMultiplier.toFixed(1)}x)`);
         updateUI();
         saveGame();
         return;
       }
 
-      state.board[to] = src;
-      state.board[from] = dst;
+      // Plätze tauschen
+      state.board[toIdx] = src;
+      state.board[fromIdx] = dst;
       renderBoard();
       saveGame();
     }
 
-    buyCreatureBtn.addEventListener("click", () => {
+    /**
+     * 13. SPAM-FÄHIGE SHOP-BUTTONS (SOFORTIGE POINTERDOWN-REAKTION)
+     */
+    function bindRapidShopButton(el, actionFn) {
+      el.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        el.classList.add("pressed");
+        actionFn();
+      });
+
+      const release = () => el.classList.remove("pressed");
+      el.addEventListener("pointerup", release);
+      el.addEventListener("pointerleave", release);
+      el.addEventListener("pointercancel", release);
+    }
+
+    bindRapidShopButton(buyCreatureBtn, () => {
       const cost = getCreatureBuyCost();
-      const idx = getRandomEmptyIdx();
-      if (state.coins < cost || idx === -1) return;
+      const emptyIdx = getRandomEmptyTile();
+      if (state.coins < cost || emptyIdx === -1) return;
 
       const lvl = getBuyableLevel();
       const info = LEVELS[lvl - 1];
+
       state.coins -= cost;
       state.creatureBuyCount += 1;
-      state.board[idx] = { type: "creature", level: lvl };
+      state.board[emptyIdx] = { type: "creature", level: lvl };
 
       AudioEngine.buy();
-      renderBoard(idx, "spawn");
-      triggerBurstEffect(idx, info.color, false);
+      renderBoard(emptyIdx, "spawn");
+      spawnExplosion(emptyIdx, info.color, false);
       updateUI();
       saveGame();
     });
 
-    upgradeSpawnBtn.addEventListener("click", () => {
+    bindRapidShopButton(upgradeSpawnBtn, () => {
       const cost = getSpawnUpgradeCost();
-      if (state.coins < cost || getSpawnIntervalMs() <= 850) return;
+      if (state.coins < cost || getSpawnIntervalMs() <= 750) return;
 
       state.coins -= cost;
       state.spawnSpeedLevel += 1;
+
       AudioEngine.buy();
       updateUI();
       saveGame();
     });
 
-    function renderIndex() {
+    /**
+     * 14. ENTDECKUNGS-INDEX MODAL & BUTTONS
+     */
+    function renderDexModal() {
+      statMergesEl.textContent = formatNum(state.totalMerges);
+      statCratesEl.textContent = formatNum(state.totalCratesOpened);
+      statProgressEl.textContent = `${state.unlockedLevel} / ${MAX_LEVEL}`;
+
       indexList.innerHTML = "";
       LEVELS.forEach((info) => {
         const unlocked = info.level <= state.unlockedLevel;
-        const row = document.createElement("div");
-        row.className = "dex-row" + (unlocked ? "" : " locked");
+        const card = document.createElement("div");
+        card.className = "dex-card" + (unlocked ? "" : " locked");
 
-        const pic = document.createElement("div");
-        pic.className = "dex-pic";
-        if (unlocked) pic.style.borderColor = info.color;
+        const avatar = document.createElement("div");
+        avatar.className = "dex-avatar";
+        if (unlocked) {
+          avatar.style.borderColor = info.color;
+          avatar.style.boxShadow = `0 0 12px ${info.glow}`;
+        }
 
-        const img = createSmartImage(info.imgBase, info.name, () => {
-          const q = document.createElement("span");
-          q.className = "dex-q";
-          q.textContent = unlocked ? info.level : "?";
-          pic.appendChild(q);
+        const img = createAvatarImage(info.imgBase, info.name, () => {
+          const unk = document.createElement("span");
+          unk.className = "dex-unknown";
+          unk.textContent = unlocked ? info.level : "?";
+          avatar.appendChild(unk);
         });
-        pic.appendChild(img);
+        avatar.appendChild(img);
 
-        const details = document.createElement("div");
-        details.className = "dex-info";
+        const meta = document.createElement("div");
+        meta.className = "dex-meta";
 
-        const h3 = document.createElement("h3");
-        h3.textContent = unlocked ? info.name : `Stufe ${info.level}: ???`;
+        const rarity = document.createElement("span");
+        rarity.className = "dex-rarity";
+        rarity.style.color = unlocked ? info.color : "#94a3b8";
+        rarity.textContent = unlocked ? info.rarity : "Unbekannt";
 
-        const p = document.createElement("p");
-        p.textContent = unlocked
+        const title = document.createElement("h3");
+        title.textContent = unlocked ? info.name : `Stufe ${info.level}: ???`;
+
+        const desc = document.createElement("p");
+        desc.textContent = unlocked
           ? `${info.desc} (+${formatNum(info.income)} 🪙/Sek)`
-          : "Verschmelze zwei Stufen der vorherigen Ebene, um dieses Gesicht freizuschalten.";
+          : "Verschmelze zwei Stufen der vorherigen Ebene, um diese Evolution zu enthüllen.";
 
-        details.appendChild(h3);
-        details.appendChild(p);
-        row.appendChild(pic);
-        row.appendChild(details);
-        indexList.appendChild(row);
+        meta.appendChild(rarity);
+        meta.appendChild(title);
+        meta.appendChild(desc);
+
+        card.appendChild(avatar);
+        card.appendChild(meta);
+        indexList.appendChild(card);
       });
     }
 
-    openIndexBtn.addEventListener("click", () => {
-      renderIndex();
-      indexModal.classList.add("active");
+    openIndexBtn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      renderDexModal();
+      indexModal.classList.add("open");
     });
 
-    closeIndexBtn.addEventListener("click", () => indexModal.classList.remove("active"));
-    indexModal.addEventListener("click", (e) => {
-      if (e.target === indexModal) indexModal.classList.remove("active");
+    closeIndexBtn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      indexModal.classList.remove("open");
     });
 
-    claimOfflineBtn.addEventListener("click", () => {
-      offlineModal.classList.remove("active");
+    indexModal.addEventListener("pointerdown", (e) => {
+      if (e.target === indexModal) {
+        indexModal.classList.remove("open");
+      }
+    });
+
+    claimOfflineBtn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      offlineModal.classList.remove("open");
       saveGame();
     });
 
-    soundBtn.addEventListener("click", () => {
+    soundBtn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
       state.soundOn = !state.soundOn;
       if (state.soundOn) AudioEngine.buy();
       updateUI();
@@ -1432,14 +1926,17 @@
     });
 
     resetBtn.addEventListener("click", () => {
-      if (confirm("Gesamten Spielstand zurücksetzen?")) {
+      if (confirm("Möchtest du deinen gesamten Spielstand wirklich auf Anfang zurücksetzen?")) {
         localStorage.removeItem(STORAGE_KEY);
         location.reload();
       }
     });
 
+    /**
+     * 15. GAME LOOPS (KISTEN-SPAWN & PASSIVES EINKOMMEN)
+     */
     setInterval(() => {
-      if (!hasEmptyCell()) {
+      if (!hasEmptyTile()) {
         spawnTimerText.textContent = "Feld voll!";
         spawnProgressEl.style.width = "100%";
         return;
@@ -1450,7 +1947,7 @@
 
       if (state.spawnProgress >= interval) {
         state.spawnProgress = 0;
-        const idx = getRandomEmptyIdx();
+        const idx = getRandomEmptyTile();
         if (idx !== -1) {
           state.board[idx] = { type: "crate" };
           renderBoard(idx, "spawn");
@@ -1459,28 +1956,32 @@
         }
       }
 
-      const rem = Math.max(0, (interval - state.spawnProgress) / 1000).toFixed(1);
-      spawnTimerText.textContent = `${rem}s`;
-      spawnProgressEl.style.width = `${Math.min(100, (state.spawnProgress / interval) * 100)}%`;
+      const remaining = Math.max(0, (interval - state.spawnProgress) / 1000).toFixed(2);
+      spawnTimerText.textContent = `${remaining}s`;
+      const pct = Math.min(100, (state.spawnProgress / interval) * 100);
+      spawnProgressEl.style.width = `${pct}%`;
     }, 50);
 
     setInterval(() => {
-      let earned = 0;
+      let totalEarned = 0;
+
       state.board.forEach((cell, idx) => {
         if (cell && cell.type === "creature") {
-          const inc = LEVELS[cell.level - 1]?.income || 0;
-          earned += inc;
-          spawnFloatingCoin(idx, inc);
+          const base = LEVELS[cell.level - 1]?.income || 0;
+          const boosted = Math.floor(base * comboMultiplier);
+          totalEarned += boosted;
+          spawnFloatingCoin(idx, boosted);
         }
       });
 
-      if (earned > 0) {
-        state.coins += earned;
+      if (totalEarned > 0) {
+        state.coins += totalEarned;
         updateUI();
         saveGame();
       }
     }, 1000);
 
+    // INITIALISIERUNG
     loadGame();
     renderBoard();
     updateUI();

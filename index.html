@@ -9,37 +9,46 @@
 <title>Big Bang Evolution – Cosmic Masterpiece</title>
 <style>
 /* ═══════════════════════════════════════════════════════════════════════════
-   1. SYSTEM VARIABLEN & RESET
+1. SYSTEM VARIABLEN & RESET
    ═══════════════════════════════════════════════════════════════════════════ */
 :root {
   --bg-deep: #02040a;
-  --bg-panel: rgba(10, 15, 28, 0.75);
-  --bg-panel-heavy: rgba(6, 10, 20, 0.95);
-  --bg-cell: rgba(20, 30, 50, 0.6);
-  --bg-cell-hover: rgba(40, 60, 100, 0.8);
+  --bg-midnight: #050914;
+  --bg-panel: rgba(11, 17, 34, 0.78);
+  --bg-panel-elevated: rgba(16, 25, 48, 0.88);
+  --bg-panel-heavy: rgba(6, 10, 22, 0.96);
+  --bg-cell: rgba(18, 28, 48, 0.65);
+  --bg-cell-alt: rgba(23, 35, 58, 0.72);
+  --bg-cell-hover: rgba(42, 68, 114, 0.85);
   
-  --border-light: rgba(255, 255, 255, 0.15);
-  --border-faint: rgba(255, 255, 255, 0.05);
+  --border-light: rgba(255, 255, 255, 0.16);
+  --border-accent: rgba(56, 189, 248, 0.35);
+  --border-faint: rgba(255, 255, 255, 0.06);
   
   --gold: #fbbf24;
   --gold-bright: #fef08a;
+  --gold-deep: #d97706;
   --emerald: #10b981;
+  --emerald-bright: #6ee7b7;
   --cyan: #06b6d4;
+  --sky: #38bdf8;
   --purple: #a855f7;
+  --purple-bright: #d8b4fe;
   --pink: #ec4899;
   --red: #ef4444;
   
   --text-main: #f8fafc;
+  --text-sub: #cbd5e1;
   --text-dim: #94a3b8;
   
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   
-  --glass-blur: blur(16px);
-  --glass-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255,255,255,0.1);
+  --glass-blur: blur(18px);
+  --glass-shadow: 0 12px 42px 0 rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
-* {
+*, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -56,13 +65,14 @@ html, body {
   overflow: hidden;
   overscroll-behavior: none;
   background-color: var(--bg-deep);
+  background-image: radial-gradient(circle at 50% 0%, #0b132b 0%, var(--bg-deep) 72%);
   color: var(--text-main);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   2. HINTERGRUND & ANIMATIONEN
+2. HINTERGRUND & ANIMATIONEN
    ═══════════════════════════════════════════════════════════════════════════ */
 #bg-canvas {
   position: fixed;
@@ -79,17 +89,19 @@ html, body {
   z-index: 1;
   pointer-events: none;
   background-image: 
-    linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
-  background-size: 50px 50px;
-  transform: perspective(600px) rotateX(60deg);
-  animation: gridMove 8s linear infinite;
-  opacity: 0.6;
+    linear-gradient(rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168, 85, 247, 0.045) 1px, transparent 1px);
+  background-size: 52px 52px;
+  transform: perspective(640px) rotateX(60deg);
+  animation: gridMove 9s linear infinite;
+  opacity: 0.65;
+  mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 25%, rgba(0,0,0,0) 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 25%, rgba(0,0,0,0) 75%);
 }
 
 @keyframes gridMove {
-  0% { transform: perspective(600px) rotateX(60deg) translateY(0); }
-  100% { transform: perspective(600px) rotateX(60deg) translateY(50px); }
+  0% { transform: perspective(640px) rotateX(60deg) translateY(0); }
+  100% { transform: perspective(640px) rotateX(60deg) translateY(52px); }
 }
 
 .nebula {
@@ -98,15 +110,16 @@ html, body {
   z-index: 1;
   pointer-events: none;
   background:
-    radial-gradient(circle at 10% 10%, rgba(168, 85, 247, 0.18) 0%, transparent 40%),
-    radial-gradient(circle at 90% 20%, rgba(6, 182, 212, 0.18) 0%, transparent 40%),
-    radial-gradient(circle at 50% 90%, rgba(236, 72, 153, 0.18) 0%, transparent 40%);
-  animation: nebulaPulse 6s ease-in-out infinite alternate;
+    radial-gradient(circle at 12% 14%, rgba(168, 85, 247, 0.22) 0%, transparent 44%),
+    radial-gradient(circle at 88% 20%, rgba(6, 182, 212, 0.22) 0%, transparent 44%),
+    radial-gradient(circle at 50% 88%, rgba(236, 72, 153, 0.2) 0%, transparent 46%),
+    radial-gradient(circle at 75% 70%, rgba(251, 191, 36, 0.08) 0%, transparent 35%);
+  animation: nebulaPulse 7s ease-in-out infinite alternate;
 }
 
 @keyframes nebulaPulse {
-  0% { opacity: 0.6; transform: scale(1); }
-  100% { opacity: 1; transform: scale(1.08); }
+  0% { opacity: 0.65; transform: scale(1) rotate(0deg); }
+  100% { opacity: 1; transform: scale(1.09) rotate(1.5deg); }
 }
 
 #fx-canvas {
@@ -119,7 +132,7 @@ html, body {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   3. APP LAYOUT
+3. APP LAYOUT
    ═══════════════════════════════════════════════════════════════════════════ */
 .app-wrapper {
   position: relative;
@@ -131,70 +144,161 @@ html, body {
   padding: max(8px, var(--safe-top)) 12px max(10px, var(--safe-bottom)) 12px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 @media (min-width: 600px) and (min-height: 700px) {
-  .app-wrapper { max-width: 600px; padding: 16px 20px; gap: 14px; }
+  .app-wrapper { max-width: 600px; padding: 14px 20px; gap: 11px; }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   4. HEADER & HUD
+4. HEADER, FEVER BANNER & HUD
    ═══════════════════════════════════════════════════════════════════════════ */
 .top-header {
-  background: var(--bg-panel);
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(9, 14, 28, 0.82));
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--border-light);
-  border-radius: 18px;
+  border-radius: 20px;
   padding: 10px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   box-shadow: var(--glass-shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.top-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.05) 50%, transparent 80%);
+  pointer-events: none;
 }
 
 .logo-block { display: flex; flex-direction: column; cursor: pointer; }
 .logo-title {
-  font-size: 1.1rem;
+  font-size: 1.12rem;
   font-weight: 900;
   letter-spacing: 1.2px;
-  background: linear-gradient(90deg, #38bdf8, #a855f7, #ec4899, #fbbf24);
+  background: linear-gradient(90deg, #38bdf8, #a855f7, #ec4899, #fbbf24, #38bdf8);
   background-size: 300% auto;
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: titleShimmer 3s linear infinite;
-  text-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+  animation: titleShimmer 4s linear infinite;
+  filter: drop-shadow(0 0 14px rgba(168, 85, 247, 0.45));
 }
 @keyframes titleShimmer { to { background-position: 300% center; } }
-.logo-sub { font-size: 0.75rem; color: var(--text-dim); font-weight: 800; margin-top: 2px; }
+.logo-sub {
+  font-size: 0.74rem;
+  color: var(--text-sub);
+  font-weight: 800;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
 
-.nav-btns { display: flex; gap: 8px; }
+.nav-btns { display: flex; gap: 8px; position: relative; z-index: 2; }
 .icon-btn {
-  background: rgba(30, 41, 59, 0.9);
+  background: linear-gradient(160deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
   border: 1px solid var(--border-light);
   color: var(--text-main);
   border-radius: 12px;
-  padding: 8px 14px;
-  font-size: 0.85rem;
+  padding: 8px 13px;
+  font-size: 0.88rem;
   font-weight: 900;
   cursor: pointer;
-  transition: transform 0.1s, background 0.2s, box-shadow 0.2s;
+  transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s, box-shadow 0.2s, border-color 0.2s;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.12);
+}
+.icon-btn:hover {
+  border-color: rgba(148, 163, 184, 0.45);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.65), 0 0 12px rgba(56, 189, 248, 0.2);
 }
 .icon-btn:active { transform: scale(0.9); }
-.dex-btn { background: linear-gradient(135deg, #2563eb, #7c3aed); border-color: #a78bfa; box-shadow: 0 0 15px rgba(124, 58, 237, 0.5); }
+.dex-btn {
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  border-color: #c4b5fd;
+  box-shadow: 0 4px 15px rgba(124, 58, 237, 0.55), inset 0 1px 0 rgba(255,255,255,0.25);
+}
+.dex-btn:hover {
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.75), inset 0 1px 0 rgba(255,255,255,0.35);
+}
 
-.hud-grid { display: grid; grid-template-columns: 1.2fr 1fr 0.8fr 0.8fr; gap: 10px; }
+/* Cosmic Fever Event Bar */
+.fever-banner {
+  background: linear-gradient(135deg, rgba(30, 27, 75, 0.88), rgba(88, 28, 135, 0.72));
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(192, 132, 252, 0.45);
+  border-radius: 14px;
+  padding: 7px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: var(--glass-shadow);
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+.fever-banner.active {
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.34), rgba(219, 39, 119, 0.34), rgba(124, 58, 237, 0.36));
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 24px rgba(251, 191, 36, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  animation: feverPulse 1.3s ease-in-out infinite alternate;
+}
+@keyframes feverPulse {
+  0% { box-shadow: 0 0 16px rgba(251, 191, 36, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18); }
+  100% { box-shadow: 0 0 28px rgba(236, 72, 153, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+}
+.fever-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.74rem;
+  font-weight: 900;
+  color: #f3e8ff;
+}
+.fever-banner.active .fever-status {
+  color: var(--gold-bright);
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.65);
+}
+.fever-trigger-btn {
+  padding: 5px 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(251, 191, 36, 0.65);
+  background: linear-gradient(135deg, #f59e0b, #ec4899);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 900;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 3px 12px rgba(236, 72, 153, 0.4);
+  transition: transform 0.12s, opacity 0.2s;
+}
+.fever-trigger-btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+.fever-trigger-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background: rgba(30, 41, 59, 0.9);
+  border-color: var(--border-light);
+  color: var(--text-dim);
+  box-shadow: none;
+}
+
+.hud-grid { display: grid; grid-template-columns: 1.25fr 1fr 0.82fr 0.82fr; gap: 10px; }
 .hud-card {
-  background: var(--bg-panel);
+  background: linear-gradient(170deg, rgba(16, 24, 46, 0.86), rgba(8, 13, 26, 0.82));
   backdrop-filter: var(--glass-blur);
   border: 1px solid var(--border-light);
   border-radius: 16px;
-  padding: 10px;
+  padding: 9px 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -202,63 +306,104 @@ html, body {
   box-shadow: var(--glass-shadow);
   position: relative;
   overflow: hidden;
+  transition: transform 0.15s ease, border-color 0.2s ease;
 }
 .hud-card::before {
   content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
-  opacity: 0.5;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
+  opacity: 0.6;
+}
+.hud-card.pulse {
+  transform: scale(1.04);
+  border-color: rgba(251, 191, 36, 0.55);
+}
+.hud-card.fever-boost {
+  border-color: rgba(251, 191, 36, 0.75);
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.25), var(--glass-shadow);
 }
 .hud-label { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 1.2px; color: var(--text-dim); font-weight: 900; }
-.hud-value { font-size: 1.1rem; font-weight: 900; margin-top: 2px; font-variant-numeric: tabular-nums; }
-.hud-value.gold { color: var(--gold); text-shadow: 0 0 15px rgba(251, 191, 36, 0.6); }
-.hud-value.green { color: var(--emerald); text-shadow: 0 0 15px rgba(16, 185, 129, 0.6); }
-.hud-value.pink { color: var(--pink); text-shadow: 0 0 15px rgba(236, 72, 153, 0.6); }
-.hud-value.purple { color: var(--purple); text-shadow: 0 0 15px rgba(168, 85, 247, 0.6); }
+.hud-value { font-size: 1.06rem; font-weight: 900; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.hud-value.gold { color: var(--gold); text-shadow: 0 0 16px rgba(251, 191, 36, 0.65); }
+.hud-value.green { color: var(--emerald); text-shadow: 0 0 16px rgba(16, 185, 129, 0.65); }
+.hud-value.pink { color: var(--pink); text-shadow: 0 0 16px rgba(236, 72, 153, 0.65); }
+.hud-value.purple { color: var(--purple-bright); text-shadow: 0 0 16px rgba(168, 85, 247, 0.7); }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   5. PROGRESS BAR
+5. PROGRESS BAR
    ═══════════════════════════════════════════════════════════════════════════ */
 .progress-panel {
-  background: var(--bg-panel);
+  background: linear-gradient(140deg, rgba(15, 23, 42, 0.85), rgba(8, 12, 24, 0.82));
   backdrop-filter: var(--glass-blur);
   border: 1px solid var(--border-light);
-  border-radius: 14px;
-  padding: 10px 14px;
+  border-radius: 15px;
+  padding: 9px 14px;
   display: flex;
   flex-direction: column;
   gap: 6px;
   box-shadow: var(--glass-shadow);
 }
-.progress-header { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 900; color: var(--text-dim); }
-.progress-bar-bg { width: 100%; height: 10px; background: rgba(0, 0, 0, 0.8); border-radius: 99px; overflow: hidden; border: 1px solid var(--border-faint); }
+.progress-header { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 900; color: var(--text-sub); }
+.progress-header span:last-child { color: var(--sky); font-variant-numeric: tabular-nums; }
+.progress-bar-bg {
+  width: 100%; height: 10px;
+  background: rgba(2, 6, 15, 0.88);
+  border-radius: 99px;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.8);
+}
 .progress-bar-fill {
   height: 100%; width: 0%;
   background: linear-gradient(90deg, #38bdf8, #818cf8, #e879f9, #fbbf24);
   background-size: 200% 100%;
   border-radius: 99px;
-  animation: barFlow 1.5s linear infinite;
-  transition: width 0.1s linear;
-  box-shadow: 0 0 15px #38bdf8, inset 0 0 5px #fff;
+  animation: barFlow 1.6s linear infinite;
+  transition: width 0.08s linear;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.85), inset 0 0 6px rgba(255,255,255,0.85);
 }
 @keyframes barFlow { to { background-position: 200% 0; } }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   6. ARENA (10x10 Grid)
+6. ARENA (10x10 Grid) & KOSMISCHE METEOREN
    ═══════════════════════════════════════════════════════════════════════════ */
 .arena-frame {
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-  max-height: 48dvh;
+  max-height: 45dvh;
   margin: 0 auto;
-  background: linear-gradient(160deg, rgba(15, 23, 42, 0.9), rgba(3, 7, 18, 0.98));
-  border: 2px solid rgba(56, 189, 248, 0.4);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.09) 0%, rgba(15, 23, 42, 0.92) 65%, rgba(3, 7, 18, 0.99) 100%);
+  border: 2px solid rgba(56, 189, 248, 0.45);
   border-radius: 24px;
   padding: 8px;
-  box-shadow: 0 0 50px rgba(0, 0, 0, 0.9), inset 0 0 30px rgba(56, 189, 248, 0.15);
+  box-shadow:
+    0 0 55px rgba(0, 0, 0, 0.92),
+    0 0 24px rgba(56, 189, 248, 0.16),
+    inset 0 0 34px rgba(56, 189, 248, 0.16);
   display: flex;
   justify-content: center;
   align-items: center;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.arena-frame.fever-mode {
+  border-color: rgba(251, 191, 36, 0.78);
+  box-shadow:
+    0 0 60px rgba(236, 72, 153, 0.28),
+    0 0 28px rgba(251, 191, 36, 0.34),
+    inset 0 0 36px rgba(251, 191, 36, 0.2);
+}
+.arena-frame::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 24px;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.55), transparent 45%, rgba(168, 85, 247, 0.55));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
 }
 .arena-frame.shake { animation: arenaShake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
 @keyframes arenaShake {
@@ -279,168 +424,495 @@ html, body {
 }
 .tile {
   position: relative;
-  background: var(--bg-cell);
+  background: linear-gradient(145deg, var(--bg-cell-alt), var(--bg-cell));
   border-radius: 8px;
   border: 1px solid var(--border-faint);
-  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.7);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.04);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.1s, border-color 0.1s, box-shadow 0.1s, transform 0.1s;
+  transition: background 0.12s, border-color 0.12s, box-shadow 0.12s, transform 0.12s;
   will-change: transform, box-shadow;
 }
 .tile.target-swap {
   background: var(--bg-cell-hover);
-  border-color: rgba(56, 189, 248, 0.8);
-  box-shadow: inset 0 0 15px rgba(56, 189, 248, 0.8);
+  border-color: rgba(56, 189, 248, 0.85);
+  box-shadow: inset 0 0 16px rgba(56, 189, 248, 0.75), 0 0 10px rgba(56, 189, 248, 0.35);
 }
 .tile.target-merge {
-  background: rgba(16, 185, 129, 0.5);
-  border-color: var(--emerald);
-  box-shadow: 0 0 20px rgba(16, 185, 129, 0.9), inset 0 0 15px rgba(16, 185, 129, 0.8);
-  transform: scale(1.15);
+  background: rgba(16, 185, 129, 0.45);
+  border-color: var(--emerald-bright);
+  box-shadow: 0 0 22px rgba(16, 185, 129, 0.95), inset 0 0 16px rgba(16, 185, 129, 0.85);
+  transform: scale(1.14);
   z-index: 10;
 }
 
+.cosmic-meteor {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 45;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 30% 28%, #fffbeb 0%, #fbbf24 38%, #ea580c 72%, #7c2d12 100%);
+  border: 2px solid #fef08a;
+  box-shadow:
+    0 0 22px rgba(251, 191, 36, 0.95),
+    0 0 38px rgba(236, 72, 153, 0.65),
+    inset 0 2px 6px rgba(255, 255, 255, 0.85);
+  animation: meteorDropAndPulse 1.1s ease-in-out infinite alternate;
+  transition: transform 0.12s ease;
+}
+.cosmic-meteor.fever-meteor {
+  background: radial-gradient(circle at 30% 28%, #fdf4ff 0%, #e879f9 40%, #9333ea 75%, #3b0764 100%);
+  border-color: #f5d0fe;
+  box-shadow:
+    0 0 24px rgba(232, 121, 249, 0.95),
+    0 0 42px rgba(56, 189, 248, 0.65),
+    inset 0 2px 6px rgba(255, 255, 255, 0.9);
+}
+.cosmic-meteor:active {
+  transform: translate(-50%, -50%) scale(0.84);
+}
+.meteor-icon {
+  font-size: 1.05rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.7));
+}
+.meteor-badge {
+  margin-top: 1px;
+  font-size: 0.52rem;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+  padding: 1px 4px;
+  border-radius: 99px;
+  background: rgba(2, 6, 16, 0.85);
+  color: #fde047;
+  border: 1px solid rgba(254, 240, 138, 0.45);
+  white-space: nowrap;
+}
+@keyframes meteorDropAndPulse {
+  0% { transform: translate(-50%, -50%) scale(0.95) rotate(-4deg); }
+  100% { transform: translate(-50%, -50%) scale(1.12) rotate(4deg); }
+}
+
 /* ═══════════════════════════════════════════════════════════════════════════
-   7. DYNAMISCHE EINHEITEN (Das Herzstück)
+7. DYNAMISCHE EINHEITEN (Das Herzstück)
    ═══════════════════════════════════════════════════════════════════════════ */
 .unit {
   position: relative;
+  width: 88%;
+  height: 88%;
   display: flex; align-items: center; justify-content: center;
   cursor: grab; touch-action: none;
   transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s, filter 0.2s;
   will-change: transform, opacity, filter;
 }
+.unit:hover {
+  transform: scale(1.08);
+  z-index: 5;
+}
+.unit:active { cursor: grabbing; }
 .unit.dragging { opacity: 0.2; transform: scale(0.7); filter: grayscale(1); }
 
 .unit-inner {
   width: 100%; height: 100%;
   display: flex; align-items: center; justify-content: center;
   position: relative;
+  border-radius: 36%;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.45), transparent 55%),
+    radial-gradient(circle at 75% 80%, rgba(0, 0, 0, 0.45), transparent 65%),
+    var(--unit-color, #38bdf8);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.65),
+    0 0 12px var(--unit-glow, rgba(56, 189, 248, 0.55)),
+    inset 0 1px 3px rgba(255, 255, 255, 0.65);
 }
+
+.unit.tier-uncommon .unit-inner { border-radius: 32%; box-shadow: 0 4px 14px rgba(0,0,0,0.7), 0 0 14px rgba(34, 197, 94, 0.65); }
+.unit.tier-rare .unit-inner { border-radius: 50%; box-shadow: 0 4px 14px rgba(0,0,0,0.7), 0 0 16px rgba(59, 130, 246, 0.75); }
+.unit.tier-epic .unit-inner { border-radius: 28%; transform: rotate(45deg); box-shadow: 0 4px 16px rgba(0,0,0,0.75), 0 0 18px rgba(168, 85, 247, 0.8); }
+.unit.tier-epic .unit-num { transform: rotate(-45deg); }
+.unit.tier-legendary .unit-inner { border-radius: 50%; border-color: var(--gold-bright); animation: pulseUnit 1.6s ease-in-out infinite alternate; }
+.unit.tier-mythic .unit-inner { border-radius: 35%; border-color: #fca5a5; animation: spinUnit 12s linear infinite; }
+.unit.tier-mythic .unit-num { animation: spinUnitReverse 12s linear infinite; }
+.unit.tier-cosmic .unit-inner { border-radius: 50%; border-color: #f9a8d4; animation: floatUnit 1.4s ease-in-out infinite alternate; }
+.unit.tier-divine .unit-inner { border-radius: 50%; border-color: var(--gold-bright); animation: megaPulse 1.2s ease-in-out infinite alternate; }
+.unit.tier-transcendent .unit-inner { border-radius: 30%; border-color: #e9d5ff; animation: megaPulse 1s ease-in-out infinite alternate; }
+.unit.tier-supreme .unit-inner {
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: conic-gradient(from 0deg, #38bdf8, #a855f7, #ec4899, #fbbf24, #10b981, #38bdf8);
+  animation: megaPulse 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes spinUnitReverse { 100% { transform: rotate(-360deg); } }
 
 .unit-num {
   font-size: 0.65rem; font-weight: 900; color: #fff;
-  text-shadow: 0 2px 4px #000, 0 0 8px #000, 0 0 12px rgba(255,255,255,0.8);
+  text-shadow: 0 1px 2px #000, 0 0 6px #000, 0 0 12px rgba(255,255,255,0.85);
   pointer-events: none; z-index: 20;
-  font-family: monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: -0.3px;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   8. DRAG GHOST
+8. DRAG GHOST
    ═══════════════════════════════════════════════════════════════════════════ */
 #drag-ghost {
   position: fixed;
-  width: 45px; height: 45px;
+  width: 48px; height: 48px;
   pointer-events: none; z-index: 9999;
   display: none;
-  transform: translate(-50%, -50%) scale(1.4);
-  filter: drop-shadow(0 20px 25px rgba(0, 0, 0, 0.9));
+  transform: translate(-50%, -50%) scale(1.38);
+  filter: drop-shadow(0 20px 28px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 16px rgba(56, 189, 248, 0.45));
 }
 #drag-ghost .unit { width: 100% !important; height: 100% !important; }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   9. GIGANTISCHER SHOP
+9. GIGANTISCHER SHOP & SOFORT-MERGE
    ═══════════════════════════════════════════════════════════════════════════ */
 .shop-box {
-  background: var(--bg-panel);
+  background: linear-gradient(155deg, rgba(15, 23, 42, 0.88), rgba(7, 11, 22, 0.86));
   backdrop-filter: var(--glass-blur);
   border: 1px solid var(--border-light);
-  border-radius: 20px;
-  padding: 14px;
-  display: flex; flex-direction: column; gap: 12px;
+  border-radius: 22px;
+  padding: 12px 14px;
+  display: flex; flex-direction: column; gap: 10px;
   box-shadow: var(--glass-shadow);
 }
-.shop-head { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 900; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; }
-.shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.shop-head {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.78rem; font-weight: 900; color: var(--text-dim);
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.shop-head span:last-child {
+  color: var(--gold);
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  padding: 2px 9px;
+  border-radius: 99px;
+  font-size: 0.7rem;
+}
+.shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .shop-btn {
-  background: linear-gradient(160deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.98));
+  background: linear-gradient(160deg, rgba(30, 41, 59, 0.95), rgba(13, 20, 36, 0.98));
   border: 1px solid rgba(96, 165, 250, 0.4);
-  border-radius: 16px;
-  padding: 14px;
-  display: flex; flex-direction: column; gap: 6px;
+  border-radius: 15px;
+  padding: 11px 10px;
+  display: flex; flex-direction: column; gap: 5px;
   cursor: pointer;
-  transition: transform 0.05s, border-color 0.1s, box-shadow 0.2s;
+  transition: transform 0.08s, border-color 0.15s, box-shadow 0.2s, background 0.2s;
   touch-action: manipulation;
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255,255,255,0.1);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255,255,255,0.12);
+  position: relative;
+  overflow: hidden;
+}
+.shop-btn.instant-merge-btn {
+  border-color: rgba(16, 185, 129, 0.55);
+  background: linear-gradient(160deg, rgba(6, 78, 59, 0.72), rgba(13, 20, 36, 0.98));
+}
+.shop-btn.instant-merge-btn .shop-btn-tag {
+  background: rgba(16, 185, 129, 0.22);
+  color: var(--emerald-bright);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+.shop-btn.instant-merge-btn .shop-btn-price {
+  color: var(--emerald-bright);
+  text-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
+}
+.shop-btn:hover {
+  border-color: rgba(125, 211, 252, 0.75);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.75), 0 0 18px rgba(56, 189, 248, 0.22), inset 0 1px 0 rgba(255,255,255,0.18);
+}
+.shop-btn.instant-merge-btn:hover {
+  border-color: var(--emerald-bright);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.75), 0 0 18px rgba(16, 185, 129, 0.32);
 }
 .shop-btn:active { transform: scale(0.95); border-color: var(--gold); box-shadow: 0 0 25px rgba(251, 191, 36, 0.6); }
-.shop-btn.is-disabled { opacity: 0.3; pointer-events: none; filter: grayscale(1); }
-.shop-btn-top { display: flex; justify-content: space-between; align-items: center; }
-.shop-btn-title { font-size: 0.95rem; font-weight: 900; }
-.shop-btn-tag { font-size: 0.7rem; font-weight: 900; padding: 2px 8px; border-radius: 6px; background: rgba(56, 189, 248, 0.25); color: var(--cyan); }
-.shop-btn-sub { font-size: 0.75rem; color: var(--text-dim); font-weight: 600; }
-.shop-btn-price { margin-top: 6px; font-size: 1rem; font-weight: 900; color: var(--gold); text-shadow: 0 0 12px rgba(251, 191, 36, 0.6); }
+.shop-btn.is-disabled { opacity: 0.34; pointer-events: none; filter: grayscale(0.9); }
+.shop-btn-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+.shop-btn-title { font-size: 0.84rem; font-weight: 900; }
+.shop-btn-tag {
+  font-size: 0.62rem; font-weight: 900; padding: 2px 6px;
+  border-radius: 6px; background: rgba(56, 189, 248, 0.22);
+  color: var(--sky); border: 1px solid rgba(56, 189, 248, 0.3);
+  white-space: nowrap;
+}
+.shop-btn-sub { font-size: 0.68rem; color: var(--text-dim); font-weight: 600; }
+.shop-btn-price {
+  margin-top: 4px; font-size: 0.88rem; font-weight: 900;
+  color: var(--gold); text-shadow: 0 0 12px rgba(251, 191, 36, 0.6);
+  font-variant-numeric: tabular-nums;
+}
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   10. MODALS
+10. MODALS
    ═══════════════════════════════════════════════════════════════════════════ */
 .modal-backdrop {
   position: fixed; inset: 0;
-  background: rgba(2, 4, 10, 0.85);
-  backdrop-filter: blur(12px);
+  background: rgba(2, 4, 10, 0.86);
+  backdrop-filter: blur(14px);
   display: none; align-items: center; justify-content: center;
   padding: 20px; z-index: 1000;
+  opacity: 0;
+  transition: opacity 0.2s ease;
 }
-.modal-backdrop.open { display: flex; }
+.modal-backdrop.open { display: flex; opacity: 1; }
 .modal-card {
   width: 100%; max-width: 440px; max-height: 85dvh;
-  background: var(--bg-panel-heavy);
+  background: linear-gradient(175deg, rgba(16, 24, 46, 0.98), rgba(6, 10, 20, 0.99));
   border: 1px solid var(--border-light);
   border-radius: 24px; padding: 24px;
   display: flex; flex-direction: column; gap: 20px;
   overflow-y: auto;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255,255,255,0.1);
+  box-shadow: 0 30px 65px rgba(0, 0, 0, 0.96), inset 0 1px 0 rgba(255,255,255,0.14);
 }
+.modal-card::-webkit-scrollbar { width: 6px; }
+.modal-card::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); border-radius: 99px; }
+.modal-card::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 99px; }
 .modal-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-light); padding-bottom: 14px; }
 .modal-top h2 { font-size: 1.2rem; font-weight: 900; }
 
 /* Dex & Achievements */
 .dex-tabs { display: flex; gap: 8px; }
-.dex-tab { flex: 1; padding: 10px; background: rgba(30, 41, 59, 0.8); border: 1px solid var(--border-light); border-radius: 12px; color: var(--text-dim); font-weight: 900; font-size: 0.8rem; cursor: pointer; transition: all 0.2s; }
-.dex-tab.active { background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; border-color: #a78bfa; box-shadow: 0 0 15px rgba(124, 58, 237, 0.5); }
-.stats-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; background: rgba(0, 0, 0, 0.5); border: 1px solid var(--border-faint); border-radius: 14px; padding: 12px; text-align: center; }
+.dex-tab {
+  flex: 1; padding: 10px; background: rgba(30, 41, 59, 0.8);
+  border: 1px solid var(--border-light); border-radius: 12px;
+  color: var(--text-dim); font-weight: 900; font-size: 0.8rem;
+  cursor: pointer; transition: all 0.2s;
+}
+.dex-tab.active {
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  color: #fff; border-color: #a78bfa;
+  box-shadow: 0 0 16px rgba(124, 58, 237, 0.55);
+}
+.stats-summary {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  background: rgba(2, 6, 16, 0.65); border: 1px solid var(--border-faint);
+  border-radius: 14px; padding: 12px; text-align: center;
+}
 .stats-summary span { display: block; font-size: 0.65rem; color: var(--text-dim); text-transform: uppercase; font-weight: 900; }
-.stats-summary strong { font-size: 1rem; color: var(--text-main); }
+.stats-summary strong { font-size: 1.02rem; color: var(--text-main); font-variant-numeric: tabular-nums; }
 .dex-items { display: flex; flex-direction: column; gap: 10px; }
-.dex-card { display: flex; align-items: center; gap: 14px; background: rgba(25, 34, 52, 0.9); border: 1px solid var(--border-light); border-radius: 16px; padding: 12px; }
-.dex-card.locked { opacity: 0.4; filter: grayscale(1); }
-.dex-avatar { width: 50px; height: 50px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: 900; color: #fff; border: 2px solid; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+.dex-card {
+  display: flex; align-items: center; gap: 14px;
+  background: linear-gradient(135deg, rgba(25, 35, 56, 0.92), rgba(14, 21, 36, 0.92));
+  border: 1px solid var(--border-light); border-radius: 16px; padding: 12px;
+  transition: transform 0.15s ease, border-color 0.2s ease;
+}
+.dex-card:not(.locked):hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+.dex-card.locked { opacity: 0.42; filter: grayscale(1); }
+.dex-avatar {
+  width: 50px; height: 50px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.05rem; font-weight: 900; color: #fff;
+  border-radius: 14px; border: 2px solid;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.55);
+  text-shadow: 0 1px 4px rgba(0,0,0,0.85);
+}
+.dex-meta { flex: 1; min-width: 0; }
+.dex-meta-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .dex-meta h3 { font-size: 0.95rem; font-weight: 900; }
-.dex-meta p { font-size: 0.75rem; color: var(--text-dim); margin-top: 4px; }
-.dex-rarity { font-size: 0.65rem; font-weight: 900; text-transform: uppercase; padding: 2px 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.1); }
+.dex-meta p { font-size: 0.75rem; color: var(--text-dim); margin-top: 3px; }
+.dex-rarity {
+  font-size: 0.64rem; font-weight: 900; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  white-space: nowrap;
+}
 
 /* Settings & Prestige Tree */
 .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border-faint); }
 .setting-info h3 { font-size: 0.9rem; font-weight: 900; }
 .setting-info p { font-size: 0.75rem; color: var(--text-dim); margin-top: 2px; }
-.toggle-switch { width: 50px; height: 28px; border-radius: 99px; background: rgba(30, 41, 59, 0.9); border: 1px solid var(--border-light); position: relative; cursor: pointer; transition: background 0.2s; flex-shrink: 0; }
-.toggle-switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%; background: #94a3b8; transition: transform 0.2s, background 0.2s; }
-.toggle-switch.on { background: linear-gradient(135deg, #2563eb, #7c3aed); box-shadow: 0 0 10px rgba(124, 58, 237, 0.5); }
+.toggle-switch {
+  width: 50px; height: 28px; border-radius: 99px;
+  background: rgba(30, 41, 59, 0.9); border: 1px solid var(--border-light);
+  position: relative; cursor: pointer; transition: background 0.2s, box-shadow 0.2s; flex-shrink: 0;
+}
+.toggle-switch::after {
+  content: ""; position: absolute; top: 2px; left: 2px;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: #94a3b8; transition: transform 0.2s, background 0.2s;
+}
+.toggle-switch.on {
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  box-shadow: 0 0 12px rgba(124, 58, 237, 0.55);
+}
 .toggle-switch.on::after { background: #fff; transform: translateX(22px); }
 
-.prestige-box { padding: 20px; background: rgba(168, 85, 247, 0.1); border: 1px solid var(--purple); border-radius: 16px; box-shadow: 0 0 25px rgba(168, 85, 247, 0.2); }
-.prestige-box h3 { color: #d8b4fe; font-size: 1.1rem; margin-bottom: 8px; font-weight: 900; text-align: center; }
-.prestige-box p { font-size: 0.8rem; color: var(--text-dim); margin-bottom: 16px; text-align: center; }
-.prestige-upgrade { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: rgba(0,0,0,0.4); border: 1px solid var(--border-light); border-radius: 10px; margin-bottom: 10px; }
-.prestige-upgrade button { padding: 8px 16px; border-radius: 8px; background: var(--purple); color: #fff; border: none; font-weight: 900; cursor: pointer; }
-.prestige-upgrade button:disabled { background: #333; color: #666; cursor: not-allowed; }
+/* Save Export / Import */
+.save-transfer-box {
+  padding: 16px;
+  background: linear-gradient(155deg, rgba(15, 23, 42, 0.85), rgba(7, 12, 24, 0.9));
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.save-transfer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.save-transfer-top h3 {
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: var(--sky);
+}
+.save-format-switch {
+  display: flex;
+  gap: 6px;
+}
+.format-pill {
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 0.7rem;
+  font-weight: 900;
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid var(--border-light);
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.format-pill.active {
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  border-color: #7dd3fc;
+  color: #fff;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+}
+.save-textarea {
+  width: 100%;
+  min-height: 86px;
+  max-height: 150px;
+  resize: vertical;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(2, 6, 16, 0.85);
+  border: 1px solid var(--border-light);
+  color: var(--text-main);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  user-select: text;
+  -webkit-user-select: text;
+  outline: none;
+}
+.save-textarea:focus {
+  border-color: var(--sky);
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+}
+.save-action-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.save-file-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.save-mini-btn {
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-light);
+  background: rgba(30, 41, 59, 0.92);
+  color: var(--text-main);
+  font-size: 0.75rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.1s, border-color 0.15s, background 0.15s;
+}
+.save-mini-btn:hover {
+  border-color: var(--sky);
+}
+.save-mini-btn:active {
+  transform: scale(0.95);
+}
+.save-mini-btn.export {
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  border-color: #7dd3fc;
+}
+.save-mini-btn.import {
+  background: linear-gradient(135deg, #059669, #10b981);
+  border-color: #6ee7b7;
+}
+.save-mini-btn.file-dl {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  border-color: #c4b5fd;
+}
+.save-mini-btn.file-ul {
+  background: linear-gradient(135deg, #0d9488, #059669);
+  border-color: #5eead4;
+}
+
+.prestige-box {
+  padding: 20px;
+  background: radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.2), rgba(168, 85, 247, 0.06) 75%);
+  border: 1px solid rgba(168, 85, 247, 0.65);
+  border-radius: 18px;
+  box-shadow: 0 0 28px rgba(168, 85, 247, 0.22), inset 0 1px 0 rgba(255,255,255,0.12);
+}
+.prestige-box h3 { color: #e9d5ff; font-size: 1.12rem; margin-bottom: 6px; font-weight: 900; text-align: center; }
+.prestige-box p { font-size: 0.8rem; color: var(--text-dim); margin-bottom: 14px; text-align: center; }
+.prestige-upgrade {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 12px; background: rgba(4, 7, 17, 0.55);
+  border: 1px solid var(--border-light); border-radius: 12px; margin-bottom: 10px;
+}
+.prestige-upgrade button {
+  padding: 8px 14px; border-radius: 9px;
+  background: linear-gradient(135deg, #9333ea, #7c3aed);
+  color: #fff; border: 1px solid rgba(216, 180, 254, 0.4);
+  font-weight: 900; font-size: 0.78rem; cursor: pointer;
+  white-space: nowrap; transition: transform 0.1s, opacity 0.2s;
+}
+.prestige-upgrade button:hover:not(:disabled) { transform: scale(1.04); }
+.prestige-upgrade button:disabled { background: #273043; border-color: transparent; color: #64748b; cursor: not-allowed; }
 
 /* Admin */
-#admin-modal .modal-card { border-color: var(--red); box-shadow: 0 0 40px rgba(239, 68, 68, 0.5); }
-.admin-input { width: 100%; padding: 14px; border-radius: 10px; background: rgba(0, 0, 0, 0.7); border: 1px solid var(--red); color: #fff; font-size: 1.1rem; text-align: center; letter-spacing: 4px; outline: none; margin-bottom: 16px; }
-.admin-btn { width: 100%; padding: 14px; margin-bottom: 12px; background: linear-gradient(135deg, var(--red), #b91c1c); border: none; border-radius: 10px; color: #fff; font-weight: 900; font-size: 0.9rem; cursor: pointer; transition: transform 0.1s; }
+#admin-modal .modal-card { border-color: var(--red); box-shadow: 0 0 45px rgba(239, 68, 68, 0.5); }
+.admin-input {
+  width: 100%; padding: 14px; border-radius: 12px;
+  background: rgba(0, 0, 0, 0.75); border: 1px solid var(--red);
+  color: #fff; font-size: 1.1rem; text-align: center; letter-spacing: 4px;
+  outline: none; margin-bottom: 16px;
+}
+.admin-btn {
+  width: 100%; padding: 14px; margin-bottom: 12px;
+  background: linear-gradient(135deg, var(--red), #b91c1c);
+  border: none; border-radius: 12px; color: #fff;
+  font-weight: 900; font-size: 0.9rem; cursor: pointer; transition: transform 0.1s;
+}
+.admin-btn:last-child { margin-bottom: 0; }
 .admin-btn:active { transform: scale(0.95); }
 .admin-btn.green { background: linear-gradient(135deg, var(--emerald), #047857); }
 .admin-btn.blue { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
 
 /* Toast */
 .toast-popup {
-  position: fixed; top: 15px; left: 50%; transform: translateX(-50%) translateY(-150px);
+  position: fixed; top: max(16px, var(--safe-top)); left: 50%;
+  transform: translateX(-50%) translateY(-160px);
   background: linear-gradient(135deg, #2563eb, #9333ea, #db2777); color: #fff;
   padding: 12px 24px; border-radius: 99px; font-size: 0.9rem; font-weight: 900;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255,255,255,0.3); z-index: 2500; pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255,255,255,0.35);
+  z-index: 2500; pointer-events: none;
   white-space: nowrap; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .toast-popup.show { transform: translateX(-50%) translateY(0); }
@@ -448,7 +920,7 @@ html, body {
 .toast-popup.admin { background: linear-gradient(135deg, var(--red), #991b1b); }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   11. ANIMATIONEN
+11. ANIMATIONEN
    ═══════════════════════════════════════════════════════════════════════════ */
 .anim-spawn { animation: spawnPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
 @keyframes spawnPop {
@@ -467,8 +939,8 @@ html, body {
 /* Dynamische Keyframes für die Einheiten */
 @keyframes floatUnit { 0% { transform: translateY(0); } 100% { transform: translateY(-4px); } }
 @keyframes spinUnit { 100% { transform: rotate(360deg); } }
-@keyframes pulseUnit { 0% { transform: scale(1); filter: brightness(1); } 100% { transform: scale(1.05); filter: brightness(1.3); } }
-@keyframes megaPulse { 0% { transform: scale(1); filter: brightness(1) drop-shadow(0 0 10px #fff); } 100% { transform: scale(1.15); filter: brightness(2) drop-shadow(0 0 30px #fff); } }
+@keyframes pulseUnit { 0% { transform: scale(1); filter: brightness(1); } 100% { transform: scale(1.06); filter: brightness(1.32); } }
+@keyframes megaPulse { 0% { transform: scale(1); filter: brightness(1.05) drop-shadow(0 0 10px rgba(255,255,255,0.75)); } 100% { transform: scale(1.14); filter: brightness(1.85) drop-shadow(0 0 26px rgba(255,255,255,0.95)); } }
 </style>
 </head>
 <body>
@@ -497,21 +969,27 @@ html, body {
     </div>
   </header>
 
+  <!-- COSMIC FEVER EVENT BANNER -->
+  <section class="fever-banner" id="fever-banner">
+    <div class="fever-status" id="fever-status-text">🌌 Cosmic Fever: Bereit (2x Einkommen für 25s)</div>
+    <button type="button" class="fever-trigger-btn" id="fever-trigger-btn">🔥 Fever starten</button>
+  </section>
+
   <!-- HUD -->
   <section class="hud-grid">
-    <div class="hud-card">
+    <div class="hud-card" id="coins-card">
       <span class="hud-label">Münzen</span>
       <span class="hud-value gold" id="coins-display">0</span>
     </div>
-    <div class="hud-card">
+    <div class="hud-card" id="income-card">
       <span class="hud-label">Einkommen</span>
       <span class="hud-value green" id="income-display">+0/s</span>
     </div>
-    <div class="hud-card">
+    <div class="hud-card" id="combo-card">
       <span class="hud-label">Combo</span>
       <span class="hud-value pink" id="combo-display">1.0x</span>
     </div>
-    <div class="hud-card">
+    <div class="hud-card" id="prestige-card">
       <span class="hud-label">Prestige</span>
       <span class="hud-value purple" id="prestige-display">x1.0</span>
     </div>
@@ -533,7 +1011,7 @@ html, body {
     <div class="grid-board" id="game-grid"></div>
   </main>
 
-  <!-- GIGANTISCHER SHOP -->
+  <!-- GIGANTISCHER SHOP & SOFORT-MERGE -->
   <section class="shop-box">
     <div class="shop-head">
       <span>🛒 Evolution Shop</span>
@@ -542,15 +1020,23 @@ html, body {
     <div class="shop-grid">
       <div class="shop-btn" id="buy-creature-btn">
         <div class="shop-btn-top">
-          <span class="shop-btn-title" id="buy-creature-title">Stufe kaufen</span>
+          <span class="shop-btn-title" id="buy-creature-title">Kaufen</span>
           <span class="shop-btn-tag" id="buy-creature-tag">Lv.1</span>
         </div>
         <span class="shop-btn-sub" id="buy-creature-sub">Sofort spawnen</span>
         <span class="shop-btn-price" id="buy-creature-cost">🪙 25</span>
       </div>
+      <div class="shop-btn instant-merge-btn" id="instant-merge-btn">
+        <div class="shop-btn-top">
+          <span class="shop-btn-title">Sofort-Merge</span>
+          <span class="shop-btn-tag" id="instant-merge-tag">1x Paar</span>
+        </div>
+        <span class="shop-btn-sub" id="instant-merge-sub">Gleiche fusionieren</span>
+        <span class="shop-btn-price" id="instant-merge-cost">🪙 50</span>
+      </div>
       <div class="shop-btn" id="upgrade-spawn-btn">
         <div class="shop-btn-top">
-          <span class="shop-btn-title">Spawn-Turbo</span>
+          <span class="shop-btn-title">Turbo</span>
           <span class="shop-btn-tag" id="upgrade-spawn-tag">LV.1</span>
         </div>
         <span class="shop-btn-sub" id="upgrade-spawn-desc">-0.25s Spawnzeit</span>
@@ -622,6 +1108,28 @@ html, body {
       <button class="icon-btn dex-btn" id="do-prestige-btn" style="width:100%; padding:14px; font-size:1rem; margin-top:10px;">Jetzt Prestige ausführen</button>
     </div>
 
+    <!-- Spielstand Export & Import -->
+    <div class="save-transfer-box">
+      <div class="save-transfer-top">
+        <h3>💾 Spielstand Export & Import</h3>
+        <div class="save-format-switch">
+          <button type="button" class="format-pill active" id="format-json-btn" data-format="json">JSON</button>
+          <button type="button" class="format-pill" id="format-base64-btn" data-format="base64">Base64</button>
+        </div>
+      </div>
+      <textarea class="save-textarea" id="save-transfer-io" placeholder="Hier JSON oder Base64-Spielstand einfügen oder exportieren..."></textarea>
+      <div class="save-action-row">
+        <button type="button" class="save-mini-btn export" id="export-save-btn">Exportieren</button>
+        <button type="button" class="save-mini-btn" id="copy-save-btn">Kopieren</button>
+        <button type="button" class="save-mini-btn import" id="import-save-btn">Importieren</button>
+      </div>
+      <div class="save-file-row">
+        <button type="button" class="save-mini-btn file-dl" id="download-save-btn">⬇ Datei speichern</button>
+        <button type="button" class="save-mini-btn file-ul" id="upload-save-btn">⬆ Datei laden</button>
+      </div>
+      <input type="file" id="save-file-input" accept=".json,.txt,application/json,text/plain" style="display:none;">
+    </div>
+
     <div class="setting-row">
       <div class="setting-info"><h3>🔊 Sound</h3><p>Effekte beim Spielen</p></div>
       <div class="toggle-switch on" id="toggle-sound"></div>
@@ -672,11 +1180,17 @@ html, body {
 
 <script>
 /* ═══════════════════════════════════════════════════════════════════════════
-   1. DATEN & KONSTANTEN (100 Einzigartige Stufen)
+1. DATEN & KONSTANTEN (100 Einzigartige Stufen)
    ═══════════════════════════════════════════════════════════════════════════ */
 const MAX_LVL = 100;
 const GRID_SIZE = 100;
 const STORAGE_KEY = "bbe_cosmic_10x10_v3";
+const FEVER_DURATION_SEC = 25;
+const FEVER_COOLDOWN_SEC = 60;
+const METEOR_SPAWN_MIN_SEC = 14;
+const METEOR_SPAWN_MAX_SEC = 24;
+const METEOR_LIFETIME_SEC = 8.5;
+const METEOR_FEVER_BONUS_SEC = 8;
 
 const NAMES = [
   "Der Anfang","Erste Schritte","Locken & Style","Hype-Modus","Energie-Boost","Shadow Hoodie","Neon-Puls","Sternenkind","Plasma-Kern","Überladung",
@@ -692,16 +1206,16 @@ const NAMES = [
 ];
 
 const RARITIES = [
-  { max: 10, name: "Gewöhnlich", color: "#94a3b8" },
-  { max: 20, name: "Ungewöhnlich", color: "#22c55e" },
-  { max: 30, name: "Selten", color: "#3b82f6" },
-  { max: 40, name: "Episch", color: "#a855f7" },
-  { max: 50, name: "Legendär", color: "#f59e0b" },
-  { max: 60, name: "Mythisch", color: "#ef4444" },
-  { max: 70, name: "Kosmisch", color: "#ec4899" },
-  { max: 80, name: "Göttlich", color: "#fbbf24" },
-  { max: 90, name: "Transzendent", color: "#8b5cf6" },
-  { max: 100, name: "Höchstes Wesen", color: "#fde047" }
+  { max: 10, name: "Gewöhnlich", color: "#94a3b8", cls: "tier-common" },
+  { max: 20, name: "Ungewöhnlich", color: "#22c55e", cls: "tier-uncommon" },
+  { max: 30, name: "Selten", color: "#3b82f6", cls: "tier-rare" },
+  { max: 40, name: "Episch", color: "#a855f7", cls: "tier-epic" },
+  { max: 50, name: "Legendär", color: "#f59e0b", cls: "tier-legendary" },
+  { max: 60, name: "Mythisch", color: "#ef4444", cls: "tier-mythic" },
+  { max: 70, name: "Kosmisch", color: "#ec4899", cls: "tier-cosmic" },
+  { max: 80, name: "Göttlich", color: "#fbbf24", cls: "tier-divine" },
+  { max: 90, name: "Transzendent", color: "#8b5cf6", cls: "tier-transcendent" },
+  { max: 100, name: "Höchstes Wesen", color: "#fde047", cls: "tier-supreme" }
 ];
 
 const LEVELS = NAMES.map((name, i) => {
@@ -710,8 +1224,9 @@ const LEVELS = NAMES.map((name, i) => {
   const hue = (i * 137.5) % 360; // Goldener Winkel
   const income = Math.floor(Math.pow(1.6, lvl - 1));
   return {
-    level: lvl, name, rarity: tier.name, rarityColor: tier.color, hue, income,
-    color: `hsl(${hue}, 80%, 60%)`,
+    level: lvl, name, rarity: tier.name, rarityColor: tier.color, tierClass: tier.cls, hue, income,
+    color: `hsl(${hue}, 82%, 58%)`,
+    glow: `hsla(${hue}, 90%, 62%, 0.65)`,
     desc: `Stufe ${lvl} · +${income.toLocaleString("de-DE")} 🪙/s`
   };
 });
@@ -723,840 +1238,1500 @@ const ACHIEVEMENTS = [
   { id: "m2000", icon: "🧪", name: "Fusions-Legende", desc: "2.000 Merges", check: s => s.merges >= 2000 },
   { id: "c10", icon: "📦", name: "Sammler", desc: "10 Einheiten", check: s => s.crates >= 10 },
   { id: "c200", icon: "🎁", name: "Jäger", desc: "200 Einheiten", check: s => s.crates >= 200 },
+  { id: "mt1", icon: "☄️", name: "Meteor-Späher", desc: "1 Meteor einsammeln", check: s => s.meteorsCollected >= 1 },
+  { id: "mt10", icon: "🌠", name: "Sternschnuppen-Jäger", desc: "10 Meteore einsammeln", check: s => s.meteorsCollected >= 10 },
+  { id: "mt35", icon: "🌌", name: "Kosmos-Auffänger", desc: "35 Meteore einsammeln", check: s => s.meteorsCollected >= 35 },
   { id: "l10", icon: "⭐", name: "Aufsteiger", desc: "Stufe 10", check: s => s.unlocked >= 10 },
   { id: "l30", icon: "🌟", name: "Sternenkrieger", desc: "Stufe 30", check: s => s.unlocked >= 30 },
   { id: "l50", icon: "💫", name: "Galaxie-Held", desc: "Stufe 50", check: s => s.unlocked >= 50 },
-  { id: "l80", icon: "🔥", name: "Kosmos-Titan", desc: "Stufe 80", check: s => s.unlocked >= 80 },
-  { id: "l100", icon: "👑", name: "Ewige Legende", desc: "Stufe 100", check: s => s.unlocked >= 100 },
-  { id: "p1", icon: "✨", name: "Wiedergeburt", desc: "1x Prestige", check: s => s.prestige >= 1 },
+  { id: "l75", icon: "🌌", name: "Kosmos-Architekt", desc: "Stufe 75", check: s => s.unlocked >= 75 },
+  { id: "l100", icon: "👑", name: "Gigaversum-Gott", desc: "Stufe 100", check: s => s.unlocked >= 100 },
+  { id: "p1", icon: "✨", name: "Wiedergeburt", desc: "1. Prestige ausführen", check: s => s.prestiges >= 1 }
 ];
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   2. STATE & INITIALISIERUNG
+2. ZUSTAND, SOUND & SPEICHERUNG
    ═══════════════════════════════════════════════════════════════════════════ */
-const defaultState = {
-  coins: 200, board: Array(GRID_SIZE).fill(null), unlocked: 1,
-  speedLvl: 1, buyCount: 0, spawnAccum: 0, merges: 0, crates: 0,
-  totalCoins: 0, maxCombo: 1, prestige: 0, prestigePoints: 0,
-  autoSpawn: false, autoMerge: false, autoBuy: false,
-  sound: true, particles: true, reducedMotion: false,
-  unlockedAchievements: [], startTime: Date.now(), lastSave: Date.now()
-};
-
-let state = { ...defaultState };
-let combo = 1.0;
-let comboTimer = null;
-
-function boostCombo() {
-  combo = Math.min(5.0, +(combo + 0.2).toFixed(2));
-  if (combo > state.maxCombo) state.maxCombo = combo;
-  clearTimeout(comboTimer);
-  comboTimer = setTimeout(() => { combo = 1.0; updateUI(); }, 4000);
+function createDefaultState() {
+  return {
+    coins: 100,
+    spawnLevel: 1,
+    spawnTurboLvl: 1,
+    spawnTimer: 0,
+    highestLevel: 1,
+    unlocked: 1,
+    merges: 0,
+    crates: 1,
+    meteorsCollected: 0,
+    prestiges: 0,
+    prestigePoints: 0,
+    upgrades: {
+      autoSpawn: false,
+      autoMerge: false,
+      autoBuy: false
+    },
+    combo: 1.0,
+    comboTimer: 0,
+    feverActiveSec: 0,
+    feverCooldownSec: 0,
+    grid: Array(GRID_SIZE).fill(null),
+    sound: true,
+    particles: true,
+    lastSave: Date.now()
+  };
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   3. FORMELN & LOGIK
-   ═══════════════════════════════════════════════════════════════════════════ */
-function getPrestigeMult() { return 1 + (state.prestige * 0.5); }
-function spawnInterval() { return Math.max(400, 5000 - (state.speedLvl - 1) * 250); }
-function speedCost() { return Math.floor(200 * Math.pow(3, state.speedLvl - 1)); }
-
-function autoSpawnLvl() { return Math.max(1, state.unlocked - 5); }
-function buyableLvl() { return Math.max(1, state.unlocked - 5); }
-
-function buyCost() {
-  const lvl = buyableLvl();
-  const base = LEVELS[lvl - 1].income * 80 + 20;
-  return Math.floor(base * Math.pow(1.08, state.buyCount));
-}
-
-function baseIncome() {
-  let sum = 0;
-  for (let i = 0; i < GRID_SIZE; i++) {
-    const c = state.board[i];
-    if (c && c.type === "creature") sum += (LEVELS[c.level - 1]?.income || 0);
+function sanitizeImportedState(parsed) {
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new Error("Ungültige Datenstruktur");
   }
-  return sum;
-}
-function totalIncome() { return Math.floor(baseIncome() * combo * getPrestigeMult()); }
-function hasEmptyTile() { return state.board.includes(null); }
-function randomEmptyTile() {
-  const empty = [];
-  for (let i = 0; i < GRID_SIZE; i++) if (state.board[i] === null) empty.push(i);
-  return empty.length ? empty[Math.floor(Math.random() * empty.length)] : -1;
-}
+  const base = createDefaultState();
+  const safeNum = (val, fallback, min = 0, max = Number.MAX_SAFE_INTEGER) => {
+    const n = Number(val);
+    if (!Number.isFinite(n)) return fallback;
+    return Math.min(max, Math.max(min, n));
+  };
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   4. DYNAMISCHE CSS-GENERIERUNG FÜR EINHEITEN (100% Einzigartig)
-   ═══════════════════════════════════════════════════════════════════════════ */
-function getUnitStyle(lvl) {
-  const info = LEVELS[lvl - 1];
-  const hue = info.hue;
-  
-  // 1. Grundform bestimmen (Modulo 10 für Abwechslung)
-  let shape = "50%"; 
-  let clip = "none";
-  const mod = lvl % 10;
-  
-  if (mod === 0) { shape = "15%"; } // Squircle
-  else if (mod === 1) { shape = "0"; } // Quadrat
-  else if (mod === 2) { shape = "30% 70% 70% 30% / 30% 30% 70% 70%"; } // Blob 1
-  else if (mod === 3) { shape = "50%"; clip = "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)"; } // Hexagon
-  else if (mod === 4) { shape = "50%"; clip = "polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)"; } // Stern
-  else if (mod === 5) { shape = "70% 30% 30% 70% / 60% 40% 60% 40%"; } // Blob 2
-  else if (mod === 6) { shape = "0 50% 50% 50%"; } // Tropfen
-  else if (mod === 7) { shape = "50% 0 50% 50%"; } // Tropfen invertiert
-  else if (mod === 8) { shape = "40% 60% 70% 30% / 40% 50% 60% 50%"; } // Blob 3
-  else { shape = "50%"; } // Kreis
+  const merged = {
+    ...base,
+    ...parsed,
+    coins: safeNum(parsed.coins, base.coins, 0, 1e18),
+    spawnLevel: Math.round(safeNum(parsed.spawnLevel, base.spawnLevel, 1, MAX_LVL)),
+    spawnTurboLvl: Math.round(safeNum(parsed.spawnTurboLvl, base.spawnTurboLvl, 1, 50)),
+    spawnTimer: safeNum(parsed.spawnTimer, 0, 0, 60),
+    highestLevel: Math.round(safeNum(parsed.highestLevel, base.highestLevel, 1, MAX_LVL)),
+    unlocked: Math.round(safeNum(parsed.unlocked, base.unlocked, 1, MAX_LVL)),
+    merges: Math.round(safeNum(parsed.merges, base.merges, 0, 1e15)),
+    crates: Math.round(safeNum(parsed.crates, base.crates, 0, 1e15)),
+    meteorsCollected: Math.round(safeNum(parsed.meteorsCollected, base.meteorsCollected, 0, 1e15)),
+    prestiges: Math.round(safeNum(parsed.prestiges, base.prestiges, 0, 1e9)),
+    prestigePoints: Math.round(safeNum(parsed.prestigePoints, base.prestigePoints, 0, 1e9)),
+    combo: +safeNum(parsed.combo, 1.0, 1.0, 25.0).toFixed(1),
+    comboTimer: safeNum(parsed.comboTimer, 0, 0, 60),
+    feverActiveSec: safeNum(parsed.feverActiveSec, 0, 0, FEVER_DURATION_SEC),
+    feverCooldownSec: safeNum(parsed.feverCooldownSec, 0, 0, FEVER_COOLDOWN_SEC),
+    upgrades: {
+      autoSpawn: Boolean(parsed.upgrades && parsed.upgrades.autoSpawn),
+      autoMerge: Boolean(parsed.upgrades && parsed.upgrades.autoMerge),
+      autoBuy: Boolean(parsed.upgrades && parsed.upgrades.autoBuy)
+    },
+    grid: Array.isArray(parsed.grid) && parsed.grid.length === GRID_SIZE
+      ? parsed.grid.map(v => (typeof v === "number" && v >= 1 && v <= MAX_LVL ? Math.round(v) : null))
+      : base.grid,
+    sound: parsed.sound !== undefined ? Boolean(parsed.sound) : true,
+    particles: parsed.particles !== undefined ? Boolean(parsed.particles) : true,
+    lastSave: Date.now()
+  };
 
-  // 2. Farbverlauf (Background) - Wird mit steigendem Level krasser
-  let bg = `radial-gradient(circle at 30% 30%, hsl(${hue}, 100%, 80%), hsl(${hue}, 90%, 40%) 60%, hsl(${hue}, 80%, 15%))`;
-  if (lvl > 20) bg = `linear-gradient(135deg, hsl(${hue}, 100%, 75%), hsl(${(hue + 60) % 360}, 90%, 50%), hsl(${hue}, 80%, 20%))`;
-  if (lvl > 50) bg = `conic-gradient(from 0deg at 50% 50%, hsl(${hue}, 100%, 70%), hsl(${(hue + 120) % 360}, 100%, 70%), hsl(${(hue + 240) % 360}, 100%, 70%), hsl(${hue}, 100%, 70%))`;
-  if (lvl > 80) bg = `radial-gradient(circle at 50% 50%, #fff 0%, hsl(${hue}, 100%, 60%) 30%, #000 80%)`;
-
-  // 3. Rahmen & Schatten (Aura)
-  let border = `1.5px solid hsl(${hue}, 90%, 70%)`;
-  let shadow = `0 0 8px hsla(${hue}, 90%, 60%, 0.6), inset 0 2px 4px rgba(255,255,255,0.4), inset 0 -2px 4px rgba(0,0,0,0.6)`;
-  
-  if (lvl > 10) border = `2px solid hsl(${hue}, 100%, 80%)`;
-  if (lvl > 30) shadow = `0 0 15px hsl(${hue}, 100%, 50%), 0 0 30px hsl(${(hue+180)%360}, 100%, 50%), inset 0 0 10px #fff`;
-  if (lvl > 60) shadow = `0 0 20px #fff, 0 0 40px hsl(${hue}, 100%, 50%), inset 0 0 15px hsl(${hue}, 100%, 70%)`;
-  if (lvl > 90) shadow = `0 0 30px #fff, 0 0 60px hsl(${hue}, 100%, 50%), inset 0 0 20px #fff`;
-
-  // 4. Animationen
-  let anim = "none";
-  let size = "95%";
-  if (lvl > 15) anim = `pulseUnit 2s ease-in-out infinite alternate`;
-  if (lvl > 35) anim = `floatUnit 1.5s ease-in-out infinite alternate, pulseUnit 2s infinite`;
-  if (lvl > 65) anim = `spinUnit 4s linear infinite, pulseUnit 1s infinite`;
-  if (lvl > 85) {
-    anim = `spinUnit 2s linear infinite, megaPulse 0.5s infinite`;
-    size = "105%"; // Sprengt die Kachel optisch leicht
+  for (const ach of ACHIEVEMENTS) {
+    const key = `ach_${ach.id}`;
+    merged[key] = Boolean(parsed[key]);
   }
 
-  return `
-    width: ${size}; height: ${size};
-    background: ${bg};
-    border-radius: ${shape};
-    clip-path: ${clip};
-    border: ${border};
-    box-shadow: ${shadow};
-    animation: ${anim};
-    z-index: 10;
-  `;
+  return merged;
 }
 
-function unitHTML(level, ghostMode = false) {
-  const style = getUnitStyle(level);
-  return `
-    <div class="unit" style="${style}">
-      <div class="unit-inner">
-        <span class="unit-num" style="font-size:${level > 99 ? '0.65rem' : '0.6rem'}">${level}</span>
-      </div>
-    </div>`;
+let state = loadState();
+let activeDexTab = "evolutions";
+let activeSaveFormat = "json";
+let pendingOfflineCoins = 0;
+let audioCtx = null;
+
+/* Kosmische Meteoren Zustand */
+let activeMeteor = null; // { el, xPct, yPct, rewardType, ttl }
+let meteorSpawnCountdown = randomMeteorSpawnDelay();
+
+function randomMeteorSpawnDelay() {
+  return METEOR_SPAWN_MIN_SEC + Math.random() * (METEOR_SPAWN_MAX_SEC - METEOR_SPAWN_MIN_SEC);
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   5. DOM-REFERENZEN
-   ═══════════════════════════════════════════════════════════════════════════ */
-const $ = id => document.getElementById(id);
-const arenaFrame = $("arena-frame");
-const gridEl = $("game-grid");
-const ghost = $("drag-ghost");
-const elCoins = $("coins-display");
-const elIncome = $("income-display");
-const elCombo = $("combo-display");
-const elPrestige = $("prestige-display");
-const elProgress = $("spawn-progress");
-const elTimer = $("spawn-timer-text");
-const elSpeedLvl = $("spawn-lvl-text");
-const elSubtitle = $("highest-subtitle");
-const elToast = $("toast");
-
-const elBuyBtn = $("buy-creature-btn");
-const elBuyTitle = $("buy-creature-title");
-const elBuyTag = $("buy-creature-tag");
-const elBuySub = $("buy-creature-sub");
-const elBuyCost = $("buy-creature-cost");
-
-const elSpeedBtn = $("upgrade-spawn-btn");
-const elSpeedTag = $("upgrade-spawn-tag");
-const elSpeedDesc = $("upgrade-spawn-desc");
-const elSpeedCost = $("upgrade-spawn-cost");
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   6. HELPER & SOUND
-   ═══════════════════════════════════════════════════════════════════════════ */
-const UNITS = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc"];
-function fmt(n) {
-  if (n < 1000) return Math.floor(n).toString();
-  let v = n, u = -1;
-  while (v >= 1000 && u < UNITS.length - 1) { v /= 1000; u++; }
-  return v.toFixed(2).replace(/\.00$/, "") + UNITS[u + 1];
-}
-
-const Audio = {
-  ctx: null,
-  init() {
-    if (!this.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) this.ctx = new AC(); }
-    if (this.ctx && this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
-  },
-  tone(f, type, dur, vol = 0.1, slide = null) {
-    if (!state.sound) return; this.init(); if (!this.ctx) return;
-    const o = this.ctx.createOscillator(), g = this.ctx.createGain();
-    o.type = type; o.frequency.setValueAtTime(f, this.ctx.currentTime);
-    if (slide) o.frequency.exponentialRampToValueAtTime(slide, this.ctx.currentTime + dur);
-    g.gain.setValueAtTime(vol, this.ctx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + dur);
-    o.connect(g); g.connect(this.ctx.destination); o.start(); o.stop(this.ctx.currentTime + dur);
-  },
-  merge(l) { const b = 300 + l * 15; this.tone(b, "sine", 0.2, 0.15, b * 1.5); },
-  buy() { this.tone(520, "sine", 0.08, 0.1, 780); },
-  achievement() { [660, 880, 1100].forEach((n, i) => setTimeout(() => this.tone(n, "triangle", 0.15, 0.1), i * 80)); }
-};
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   7. SAVE / LOAD
-   ═══════════════════════════════════════════════════════════════════════════ */
-function save() { state.lastSave = Date.now(); try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
-function load() {
+function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const p = JSON.parse(raw);
-      state = { ...defaultState, ...p };
-      if (!Array.isArray(state.board) || state.board.length !== GRID_SIZE) state.board = Array(GRID_SIZE).fill(null);
-      if (!Array.isArray(state.unlockedAchievements)) state.unlockedAchievements = [];
-      
-      const inc = baseIncome();
-      const el = Math.min(14400, Math.floor((Date.now() - (state.lastSave || Date.now())) / 1000));
-      if (inc > 0 && el >= 10) {
-        const earned = Math.floor(inc * el * 0.5 * getPrestigeMult());
-        if (earned > 0) {
-          state.coins += earned; state.totalCoins += earned;
-          $("offline-coins-text").textContent = `+${fmt(earned)} 🪙`;
-          $("offline-modal").classList.add("open");
-        }
-      }
+    if (!raw) {
+      const init = createDefaultState();
+      init.grid[0] = 1;
+      return init;
     }
-  } catch (e) {}
+    return sanitizeImportedState(JSON.parse(raw));
+  } catch {
+    const init = createDefaultState();
+    init.grid[0] = 1;
+    return init;
+  }
+}
+
+function saveState() {
+  state.lastSave = Date.now();
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {}
+}
+
+function encodeBase64Utf8(str) {
+  const bytes = new TextEncoder().encode(str);
+  let binary = "";
+  for (let i = 0; i < bytes.length; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary);
+}
+
+function decodeBase64Utf8(b64) {
+  const clean = b64.replace(/\s+/g, "");
+  const binary = atob(clean);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return new TextDecoder().decode(bytes);
+}
+
+function serializeSave(format = activeSaveFormat) {
+  saveState();
+  const jsonStr = JSON.stringify(state, null, format === "json" ? 2 : 0);
+  if (format === "base64") {
+    return encodeBase64Utf8(jsonStr);
+  }
+  return jsonStr;
+}
+
+function parseSavePayload(rawInput) {
+  const trimmed = rawInput.trim();
+  if (!trimmed) {
+    throw new Error("Leerer Spielstand");
+  }
+  if (trimmed.startsWith("{")) {
+    return sanitizeImportedState(JSON.parse(trimmed));
+  }
+  const decoded = decodeBase64Utf8(trimmed);
+  return sanitizeImportedState(JSON.parse(decoded));
+}
+
+function applyImportedState(imported, sourceLabel = "Spielstand") {
+  state = imported;
+  saveState();
+  document.getElementById("save-transfer-io").value = serializeSave(activeSaveFormat);
+  renderGrid(0, "anim-spawn");
+  updateHUD();
+  playMergeChord(14, 1.1, false);
+  showToast(`${sourceLabel} erfolgreich geladen!`, "achievement");
+}
+
+function downloadSaveFile(format = activeSaveFormat) {
+  const content = serializeSave(format);
+  const ext = format === "base64" ? "txt" : "json";
+  const mime = format === "base64" ? "text/plain;charset=utf-8" : "application/json;charset=utf-8";
+  const stamp = new Date().toISOString().slice(0, 10);
+  const filename = `big-bang-evolution-save-${stamp}.${ext}`;
+
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+  document.getElementById("save-transfer-io").value = content;
+  playTone(620, "triangle", 0.14, 0.08);
+  showToast(`Datei ${filename} heruntergeladen!`);
+}
+
+function ensureAudioContext() {
+  if (!state.sound) return null;
+  try {
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
+    return audioCtx;
+  } catch {
+    return null;
+  }
+}
+
+function playTone(freq, type = "sine", duration = 0.12, gainVal = 0.08, delay = 0) {
+  const ctx = ensureAudioContext();
+  if (!ctx) return;
+  try {
+    const startTime = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, startTime);
+    gain.gain.setValueAtTime(0.0001, startTime);
+    gain.gain.linearRampToValueAtTime(gainVal, startTime + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(startTime);
+    osc.stop(startTime + duration + 0.02);
+  } catch {}
+}
+
+function playMergeChord(level, combo = 1.0, isNewDiscovery = false) {
+  const ctx = ensureAudioContext();
+  if (!ctx) return;
+  try {
+    const baseFreq = 220 * Math.pow(1.045, Math.min(level, 60)) * (1 + (combo - 1) * 0.03);
+    const intervals = isNewDiscovery ? [1, 1.25, 1.5, 1.875, 2] : [1, 1.25, 1.5, 2];
+    const now = ctx.currentTime;
+
+    intervals.forEach((ratio, idx) => {
+      const osc = ctx.createOscillator();
+      const subOsc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      const noteStart = now + idx * 0.035;
+      const noteDur = isNewDiscovery ? 0.55 : 0.34;
+      const freq = baseFreq * ratio;
+
+      osc.type = idx % 2 === 0 ? "triangle" : "sine";
+      osc.frequency.setValueAtTime(freq, noteStart);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.012, noteStart + noteDur);
+
+      subOsc.type = "sine";
+      subOsc.frequency.setValueAtTime(freq * 2, noteStart);
+
+      const peakGain = (0.075 / Math.sqrt(intervals.length)) * Math.min(1.4, 0.85 + combo * 0.05);
+      gain.gain.setValueAtTime(0.0001, noteStart);
+      gain.gain.linearRampToValueAtTime(peakGain, noteStart + 0.018);
+      gain.gain.exponentialRampToValueAtTime(0.0001, noteStart + noteDur);
+
+      osc.connect(gain);
+      subOsc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(noteStart);
+      subOsc.start(noteStart);
+      osc.stop(noteStart + noteDur + 0.03);
+      subOsc.stop(noteStart + noteDur + 0.03);
+    });
+  } catch {}
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   8. CANVAS PARTIKEL ENGINE (Extrem Performant)
+3. HINTERGRUND-STERNE & PARTIKEL-ENGINE
    ═══════════════════════════════════════════════════════════════════════════ */
-const fxCanvas = $("fx-canvas");
+const bgCanvas = document.getElementById("bg-canvas");
+const bgCtx = bgCanvas.getContext("2d");
+const fxCanvas = document.getElementById("fx-canvas");
 const fxCtx = fxCanvas.getContext("2d");
+
+let stars = [];
 let particles = [];
+let shockwaves = [];
+let floatingTexts = [];
 
-function resizeFx() { fxCanvas.width = window.innerWidth; fxCanvas.height = window.innerHeight; }
-window.addEventListener("resize", resizeFx); resizeFx();
+function resizeCanvases() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  bgCanvas.width = window.innerWidth * dpr;
+  bgCanvas.height = window.innerHeight * dpr;
+  bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-function spawnParticles(x, y, color, count = 10, isBig = false) {
+  fxCanvas.width = window.innerWidth * dpr;
+  fxCanvas.height = window.innerHeight * dpr;
+  fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  if (stars.length === 0) {
+    stars = Array.from({ length: 110 }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: Math.random() * 1.9 + 0.4,
+      a: Math.random() * 0.85 + 0.2,
+      s: Math.random() * 0.5 + 0.12,
+      twinkle: Math.random() * Math.PI * 2
+    }));
+  }
+}
+
+window.addEventListener("resize", resizeCanvases);
+resizeCanvases();
+
+function spawnShockwave(x, y, color, maxRadius = 85, lineWidth = 3.2) {
+  if (!state.particles) return;
+  shockwaves.push({
+    x, y,
+    radius: 8,
+    maxRadius,
+    lineWidth,
+    life: 1,
+    decay: 0.032,
+    color
+  });
+}
+
+function spawnParticles(x, y, color, count = 20, speedScale = 1) {
   if (!state.particles) return;
   for (let i = 0; i < count; i++) {
-    const angle = Math.random() * Math.PI * 2;
-    const speed = isBig ? Math.random() * 12 + 6 : Math.random() * 5 + 2;
+    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+    const speed = (Math.random() * 4.2 + 1.4) * speedScale;
+    const isSpark = i % 3 === 0;
     particles.push({
-      x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
-      life: 1.0, decay: Math.random() * 0.02 + 0.02,
-      size: isBig ? Math.random() * 5 + 3 : Math.random() * 3 + 1,
-      color: color
+      x, y,
+      prevX: x,
+      prevY: y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 1,
+      decay: Math.random() * 0.022 + 0.016,
+      size: isSpark ? Math.random() * 2.5 + 1.5 : Math.random() * 4.2 + 2.2,
+      color,
+      spark: isSpark
     });
   }
 }
 
-function drawParticles() {
-  fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
-  for (let i = particles.length - 1; i >= 0; i--) {
-    const p = particles[i];
-    p.x += p.vx; p.y += p.vy;
-    p.vy += 0.15; // Schwerkraft
-    p.life -= p.decay;
-    if (p.life <= 0) { particles.splice(i, 1); continue; }
-    
-    fxCtx.globalAlpha = p.life;
-    fxCtx.fillStyle = p.color;
-    fxCtx.beginPath();
-    fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-    fxCtx.fill();
-  }
-  fxCtx.globalAlpha = 1.0;
-}
-
-function getTileCenter(idx) {
-  const tile = gridEl.children[idx];
-  if (!tile) return { x: 0, y: 0 };
-  const rect = tile.getBoundingClientRect();
-  return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
-}
-
-let toastTimer = null;
-function showToast(text, type = "normal") {
-  elToast.textContent = text;
-  elToast.className = "toast-popup show" + (type !== "normal" ? " " + type : "");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => elToast.classList.remove("show"), 2500);
-}
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   9. RENDERING & BOARD UPDATE (Optimiert für 60 FPS)
-   ═══════════════════════════════════════════════════════════════════════════ */
-function updateTile(idx) {
-  const tile = gridEl.children[idx];
-  if (!tile) return;
-  const d = state.board[idx];
-  
-  if (!d) {
-    tile.innerHTML = ""; return;
-  }
-
-  // Wenn bereits ein Element da ist, aktualisieren wir nur die Styles
-  // Anstatt das DOM komplett neu zu bauen (was zu Rucklern führt)
-  let unit = tile.querySelector(".unit");
-  
-  if (!unit) {
-    tile.innerHTML = unitHTML(d.level);
-  } else {
-    // Nur die Styles und den Text ändern, nicht das DOM zerstören!
-    unit.style.cssText = getUnitStyle(d.level);
-    const num = unit.querySelector(".unit-num");
-    if (num) num.textContent = d.level;
-  }
-}
-
-function buildBoard() {
-  gridEl.innerHTML = "";
-  for (let i = 0; i < GRID_SIZE; i++) {
-    const t = document.createElement("div");
-    t.className = "tile"; t.dataset.index = i;
-    gridEl.appendChild(t); updateTile(i);
-  }
-}
-
-function updateUI() {
-  elSubtitle.textContent = `Höchste Stufe: Lv. ${state.unlocked} / ${MAX_LVL}`;
-  elCoins.textContent = fmt(state.coins);
-  elIncome.textContent = `+${fmt(totalIncome())}/s`;
-  elCombo.textContent = `${combo.toFixed(1)}x`;
-  elPrestige.textContent = `x${getPrestigeMult().toFixed(1)}`;
-
-  const sec = (spawnInterval() / 1000).toFixed(1);
-  elSpeedLvl.textContent = `Spawn: Lv. ${state.speedLvl} (${sec}s)`;
-
-  const bl = buyableLvl(), bc = buyCost(), empty = hasEmptyTile();
-  const canBuy = state.coins >= bc && empty;
-  elBuyTitle.textContent = `Stufe ${bl} kaufen`;
-  elBuyTag.textContent = `Lv.${bl}`;
-  elBuySub.textContent = empty ? `Sofort spawnen` : "Feld voll!";
-  elBuyCost.textContent = `🪙 ${fmt(bc)}`;
-  elBuyBtn.classList.toggle("is-disabled", !canBuy);
-
-  const sc = speedCost(), maxed = spawnInterval() <= 400;
-  const canSpeed = !maxed && state.coins >= sc;
-  elSpeedTag.textContent = `LV. ${state.speedLvl}`;
-  elSpeedCost.textContent = maxed ? "MAX" : `🪙 ${fmt(sc)}`;
-  elSpeedDesc.textContent = maxed ? "Maximum!" : "-0.25s Spawnzeit";
-  elSpeedBtn.classList.toggle("is-disabled", !canSpeed);
-
-  // Prestige Shop Update
-  $("prestige-points-display").textContent = state.prestigePoints;
-  $("buy-autospawn").disabled = state.autoSpawn || state.prestigePoints < 1;
-  $("buy-automerge").disabled = state.autoMerge || state.prestigePoints < 3;
-  $("buy-autobuy").disabled = state.autoBuy || state.prestigePoints < 5;
-  
-  $("buy-autospawn").textContent = state.autoSpawn ? "Gekauft" : "1 Punkt";
-  $("buy-automerge").textContent = state.autoMerge ? "Gekauft" : "3 Punkte";
-  $("buy-autobuy").textContent = state.autoBuy ? "Gekauft" : "5 Punkte";
-}
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   10. SPIEL LOGIK (Auto Spawn / Merge)
-   ═══════════════════════════════════════════════════════════════════════════ */
-function spawnAutoUnit() {
-  const idx = randomEmptyTile();
-  if (idx === -1) return;
-  const lvl = autoSpawnLvl();
-  state.board[idx] = { type: "creature", level: lvl };
-  updateTile(idx);
-  
-  const unitEl = gridEl.children[idx].querySelector(".unit");
-  if (unitEl) unitEl.classList.add("anim-spawn");
-  
-  const center = getTileCenter(idx);
-  spawnParticles(center.x, center.y, LEVELS[lvl-1].color, 8, false);
-  
-  state.crates++;
-  save();
-}
-
-function resolveDrop(from, to) {
-  const src = state.board[from], dst = state.board[to];
-  if (!src || src.type !== "creature") { updateTile(from); return; }
-
-  if (dst === null) {
-    state.board[to] = src; state.board[from] = null;
-    updateTile(from); updateTile(to); save(); return;
-  }
-
-  if (dst.type === "creature" && dst.level === src.level && src.level < MAX_LVL) {
-    const nl = src.level + 1;
-    const info = LEVELS[nl - 1];
-    state.board[to] = { type: "creature", level: nl };
-    state.board[from] = null;
-    state.merges++;
-    boostCombo();
-
-    if (nl > state.unlocked) {
-      state.unlocked = nl;
-      showToast(`✨ Neu: ${info.name}!`);
-    }
-
-    Audio.merge(nl);
-    updateTile(from); updateTile(to);
-    
-    const unitEl = gridEl.children[to].querySelector(".unit");
-    if (unitEl) unitEl.classList.add("anim-merge");
-    
-    const center = getTileCenter(to);
-    spawnParticles(center.x, center.y, info.color, 25, true);
-    
-    arenaFrame.classList.remove("shake");
-    void arenaFrame.offsetWidth;
-    arenaFrame.classList.add("shake");
-    
-    updateUI(); save(); checkAchievements();
-    return;
-  }
-
-  state.board[to] = src; state.board[from] = dst;
-  updateTile(from); updateTile(to); save();
-}
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   11. TOUCH / DRAG & DROP
-   ═══════════════════════════════════════════════════════════════════════════ */
-let dragSrc = null, dragTgt = null, dragMoved = false;
-let startX = 0, startY = 0;
-
-function startDrag(e, idx) {
-  if (e.pointerType === "mouse" && e.button !== 0) return;
-  const d = state.board[idx];
-  if (!d || d.type !== "creature") return;
-
-  Audio.init();
-  dragSrc = idx; dragTgt = null; dragMoved = false;
-  startX = e.clientX; startY = e.clientY;
-
-  window.addEventListener("pointermove", onDragMove, { passive: false });
-  window.addEventListener("pointerup", onDragEnd);
-  window.addEventListener("pointercancel", onDragEnd);
-}
-
-function onDragMove(e) {
-  if (dragSrc === null) return;
-  const dist = Math.hypot(e.clientX - startX, e.clientY - startY);
-
-  if (!dragMoved && dist > 5) {
-    dragMoved = true;
-    const src = state.board[dragSrc];
-    gridEl.children[dragSrc]?.querySelector(".unit")?.classList.add("dragging");
-    ghost.innerHTML = unitHTML(src.level, true);
-    ghost.style.display = "block";
-  }
-
-  if (!dragMoved) return;
-  ghost.style.left = e.clientX + "px";
-  ghost.style.top = e.clientY + "px";
-
-  const elAtPoint = document.elementFromPoint(e.clientX, e.clientY);
-  const tileEl = elAtPoint ? elAtPoint.closest(".tile") : null;
-  const hovered = tileEl ? parseInt(tileEl.dataset.index, 10) : null;
-
-  if (hovered !== dragTgt) {
-    clearHighlights();
-    dragTgt = hovered;
-    if (dragTgt !== null && dragTgt !== dragSrc) {
-      const targetTile = gridEl.children[dragTgt];
-      const src = state.board[dragSrc];
-      const dst = state.board[dragTgt];
-      if (dst && dst.type === "creature" && dst.level === src.level && src.level < MAX_LVL) {
-        targetTile.classList.add("target-merge");
-      } else {
-        targetTile.classList.add("target-swap");
-      }
-    }
-  }
-}
-
-function clearHighlights() {
-  gridEl.querySelectorAll(".target-merge,.target-swap").forEach(t => t.classList.remove("target-merge", "target-swap"));
-}
-
-function onDragEnd() {
-  window.removeEventListener("pointermove", onDragMove);
-  window.removeEventListener("pointerup", onDragEnd);
-  window.removeEventListener("pointercancel", onDragEnd);
-
-  ghost.style.display = "none";
-  clearHighlights();
-
-  if (dragMoved && dragSrc !== null && dragTgt !== null && dragSrc !== dragTgt) {
-    resolveDrop(dragSrc, dragTgt);
-  } else if (dragMoved) {
-    updateTile(dragSrc);
-  }
-
-  dragSrc = null; dragTgt = null; dragMoved = false;
-}
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   12. EVENT LISTENER & SHOP
-   ═══════════════════════════════════════════════════════════════════════════ */
-gridEl.addEventListener("pointerdown", e => {
-  const tile = e.target.closest(".tile");
-  if (!tile) return;
-  const idx = parseInt(tile.dataset.index, 10);
-  const d = state.board[idx];
-  if (d && d.type === "creature") startDrag(e, idx);
-});
-
-function bindRapidButton(el, fn) {
-  el.addEventListener("pointerdown", e => {
-    e.preventDefault(); e.stopPropagation(); fn();
+function spawnFloatingText(x, y, text, color = "#fbbf24", scale = 1, vy = -1.45) {
+  if (!state.particles) return;
+  floatingTexts.push({
+    x, y,
+    vy,
+    life: 1,
+    decay: 0.016,
+    text,
+    color,
+    scale
   });
 }
 
-bindRapidButton(elBuyBtn, () => {
-  const cost = buyCost(), idx = randomEmptyTile();
-  if (state.coins < cost || idx === -1) return;
+function updateAndRenderCanvas() {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
 
-  const lvl = buyableLvl();
-  state.coins -= cost; state.buyCount++;
-  state.board[idx] = { type: "creature", level: lvl };
-  Audio.buy(); updateTile(idx);
-  
-  gridEl.children[idx].querySelector(".unit")?.classList.add("anim-spawn");
-  const center = getTileCenter(idx);
-  spawnParticles(center.x, center.y, LEVELS[lvl-1].color, 6, false);
-  
-  updateUI(); save(); checkAchievements();
-});
+  bgCtx.clearRect(0, 0, w, h);
+  for (const st of stars) {
+    st.y += st.s;
+    st.twinkle += 0.04;
+    if (st.y > h) {
+      st.y = -2;
+      st.x = Math.random() * w;
+    }
+    const alphaBoost = 0.78 + 0.22 * Math.sin(st.twinkle);
+    bgCtx.globalAlpha = Math.min(1, st.a * alphaBoost);
+    bgCtx.fillStyle = state.feverActiveSec > 0 ? "#fde68a" : "#e2e8f0";
+    bgCtx.beginPath();
+    bgCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+    bgCtx.fill();
+  }
+  bgCtx.globalAlpha = 1;
 
-bindRapidButton(elSpeedBtn, () => {
-  const cost = speedCost();
-  if (state.coins < cost || spawnInterval() <= 400) return;
-  state.coins -= cost; state.speedLvl++;
-  Audio.buy(); updateUI(); save();
-});
+  fxCtx.clearRect(0, 0, w, h);
+
+  // Schockwellen-Ringe
+  for (let i = shockwaves.length - 1; i >= 0; i--) {
+    const sw = shockwaves[i];
+    sw.radius += (sw.maxRadius - sw.radius) * 0.14 + 1.6;
+    sw.life -= sw.decay;
+    if (sw.life <= 0 || sw.radius >= sw.maxRadius) {
+      shockwaves.splice(i, 1);
+      continue;
+    }
+    fxCtx.save();
+    fxCtx.globalAlpha = Math.max(0, sw.life * 0.85);
+    fxCtx.strokeStyle = sw.color;
+    fxCtx.lineWidth = sw.lineWidth * sw.life;
+    fxCtx.shadowColor = sw.color;
+    fxCtx.shadowBlur = 12;
+    fxCtx.beginPath();
+    fxCtx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+    fxCtx.stroke();
+    fxCtx.restore();
+  }
+
+  // Partikel & Funkenschweife
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.prevX = p.x;
+    p.prevY = p.y;
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vx *= 0.955;
+    p.vy = p.vy * 0.955 + 0.03;
+    p.life -= p.decay;
+    if (p.life <= 0) {
+      particles.splice(i, 1);
+      continue;
+    }
+    fxCtx.save();
+    fxCtx.globalAlpha = Math.max(0, p.life);
+    fxCtx.strokeStyle = p.color;
+    fxCtx.fillStyle = p.color;
+    if (p.spark) {
+      fxCtx.lineWidth = Math.max(1, p.size * p.life);
+      fxCtx.beginPath();
+      fxCtx.moveTo(p.prevX, p.prevY);
+      fxCtx.lineTo(p.x, p.y);
+      fxCtx.stroke();
+    } else {
+      fxCtx.beginPath();
+      fxCtx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+      fxCtx.fill();
+    }
+    fxCtx.restore();
+  }
+
+  // Schwebende Text- & Einkommens-Anzeigen
+  for (let i = floatingTexts.length - 1; i >= 0; i--) {
+    const ft = floatingTexts[i];
+    ft.y += ft.vy;
+    ft.vy *= 0.97;
+    ft.life -= ft.decay;
+    if (ft.life <= 0) {
+      floatingTexts.splice(i, 1);
+      continue;
+    }
+    const fontSize = Math.round(13.5 * ft.scale);
+    fxCtx.save();
+    fxCtx.globalAlpha = Math.max(0, Math.min(1, ft.life * 1.15));
+    fxCtx.font = `900 ${fontSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
+    fxCtx.textAlign = "center";
+    fxCtx.fillStyle = ft.color;
+    fxCtx.shadowColor = "rgba(0, 0, 0, 0.95)";
+    fxCtx.shadowBlur = 10;
+    fxCtx.fillText(ft.text, ft.x, ft.y);
+    fxCtx.restore();
+  }
+}
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   13. ACHIEVEMENTS & DEX
+4. ÖKONOMIE, FORMELN & UI-RENDERING
    ═══════════════════════════════════════════════════════════════════════════ */
-function checkAchievements() {
-  for (const ach of ACHIEVEMENTS) {
-    if (state.unlockedAchievements.includes(ach.id)) continue;
-    if (ach.check(state)) {
-      state.unlockedAchievements.push(ach.id);
-      showToast(`🏆 ${ach.name} freigeschaltet!`, "achievement");
-      Audio.achievement(); save(); break;
+function getSpawnInterval() {
+  return Math.max(0.5, 4.0 - (state.spawnTurboLvl - 1) * 0.25);
+}
+
+function getPrestigeMultiplier() {
+  return +(1 + state.prestigePoints * 0.5).toFixed(1);
+}
+
+function getFeverMultiplier() {
+  return state.feverActiveSec > 0 ? 2 : 1;
+}
+
+function getIncomePerSecond() {
+  let base = 0;
+  for (const lvl of state.grid) {
+    if (lvl && LEVELS[lvl - 1]) {
+      base += LEVELS[lvl - 1].income;
+    }
+  }
+  return Math.floor(base * state.combo * getPrestigeMultiplier() * getFeverMultiplier());
+}
+
+function getCreatureCost() {
+  return Math.floor(25 * Math.pow(1.45, state.spawnLevel - 1));
+}
+
+function getSpawnTurboCost() {
+  return Math.floor(200 * Math.pow(1.85, state.spawnTurboLvl - 1));
+}
+
+function findMergeablePair() {
+  for (let i = 0; i < GRID_SIZE; i++) {
+    const lvlA = state.grid[i];
+    if (!lvlA || lvlA >= MAX_LVL) continue;
+    for (let j = i + 1; j < GRID_SIZE; j++) {
+      if (state.grid[j] === lvlA) {
+        return [i, j, lvlA];
+      }
+    }
+  }
+  return null;
+}
+
+function getInstantMergeCost(pairLevel = null) {
+  const pair = findMergeablePair();
+  const lvl = pairLevel || (pair ? pair[2] : state.spawnLevel);
+  const inc = (LEVELS[Math.max(0, lvl - 1)] || LEVELS[0]).income;
+  return Math.max(50, Math.floor(inc * 4));
+}
+
+function getMeteorCoinsReward() {
+  const baseIps = Math.max(15, getIncomePerSecond());
+  return Math.max(120, Math.floor(baseIps * 12));
+}
+
+function getPendingPrestigePoints() {
+  const bonusFromLvl = Math.max(0, Math.floor((state.highestLevel - 5) / 3));
+  const bonusFromCoins = Math.floor(Math.log10(Math.max(1, state.coins)) / 2);
+  return Math.max(0, bonusFromLvl + bonusFromCoins);
+}
+
+function formatNumber(num) {
+  if (num >= 1e12) return (num / 1e12).toFixed(2) + "T";
+  if (num >= 1e9) return (num / 1e9).toFixed(2) + "B";
+  if (num >= 1e6) return (num / 1e6).toFixed(2) + "M";
+  if (num >= 1e3) return (num / 1e3).toFixed(1) + "K";
+  return Math.floor(num).toLocaleString("de-DE");
+}
+
+function showToast(msg, variant = "") {
+  const toast = document.getElementById("toast");
+  toast.textContent = msg;
+  toast.className = `toast-popup show ${variant}`.trim();
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2400);
+}
+
+function createUnitElement(level, animClass = "") {
+  const info = LEVELS[level - 1] || LEVELS[0];
+  const unit = document.createElement("div");
+  unit.className = `unit ${info.tierClass} ${animClass}`.trim();
+  unit.style.setProperty("--unit-color", info.color);
+  unit.style.setProperty("--unit-glow", info.glow);
+  unit.dataset.level = String(level);
+
+  const inner = document.createElement("div");
+  inner.className = "unit-inner";
+
+  const num = document.createElement("span");
+  num.className = "unit-num";
+  num.textContent = String(level);
+
+  inner.appendChild(num);
+  unit.appendChild(inner);
+  return unit;
+}
+
+const gridBoardEl = document.getElementById("game-grid");
+const tileElements = [];
+
+function buildGridBoard() {
+  gridBoardEl.innerHTML = "";
+  tileElements.length = 0;
+  for (let i = 0; i < GRID_SIZE; i++) {
+    const tile = document.createElement("div");
+    tile.className = "tile";
+    tile.dataset.index = String(i);
+    gridBoardEl.appendChild(tile);
+    tileElements.push(tile);
+  }
+}
+
+function renderGrid(highlightIndex = null, animType = "") {
+  for (let i = 0; i < GRID_SIZE; i++) {
+    const tile = tileElements[i];
+    tile.innerHTML = "";
+    const lvl = state.grid[i];
+    if (lvl) {
+      const cls = highlightIndex === i ? animType : "";
+      const unitEl = createUnitElement(lvl, cls);
+      attachDragListeners(unitEl, i);
+      tile.appendChild(unitEl);
     }
   }
 }
 
-let currentTab = "evolutions";
-function renderDex() {
-  $("stat-merges").textContent = fmt(state.merges);
-  $("stat-crates").textContent = fmt(state.crates);
-  $("stat-progress").textContent = `${state.unlocked}/${MAX_LVL}`;
-  const list = $("index-list"); list.innerHTML = "";
+function updateHUD() {
+  const income = getIncomePerSecond();
+  const creatureCost = getCreatureCost();
+  const turboCost = getSpawnTurboCost();
+  const pair = findMergeablePair();
+  const mergeCost = getInstantMergeCost(pair ? pair[2] : null);
+  const interval = getSpawnInterval();
+  const progPct = Math.min(100, (state.spawnTimer / interval) * 100);
+  const remainSec = Math.max(0, interval - state.spawnTimer).toFixed(1);
 
-  if (currentTab === "evolutions") {
-    LEVELS.forEach(info => {
-      const unlocked = info.level <= state.unlocked;
+  document.getElementById("highest-subtitle").textContent = `Höchste Stufe: Lv. ${state.highestLevel} / ${MAX_LVL}`;
+  document.getElementById("coins-display").textContent = formatNumber(state.coins);
+  document.getElementById("income-display").textContent = `+${formatNumber(income)}/s`;
+  document.getElementById("combo-display").textContent = `${state.combo.toFixed(1)}x`;
+  document.getElementById("prestige-display").textContent = `x${getPrestigeMultiplier().toFixed(1)}`;
+
+  document.getElementById("income-card").classList.toggle("fever-boost", state.feverActiveSec > 0);
+  document.getElementById("arena-frame").classList.toggle("fever-mode", state.feverActiveSec > 0);
+
+  const feverBanner = document.getElementById("fever-banner");
+  const feverStatus = document.getElementById("fever-status-text");
+  const feverBtn = document.getElementById("fever-trigger-btn");
+
+  if (state.feverActiveSec > 0) {
+    feverBanner.classList.add("active");
+    feverStatus.textContent = `🔥 COSMIC FEVER AKTIV: 2x Einkommen (${Math.ceil(state.feverActiveSec)}s)`;
+    feverBtn.disabled = true;
+    feverBtn.textContent = `2x (${Math.ceil(state.feverActiveSec)}s)`;
+  } else if (state.feverCooldownSec > 0) {
+    feverBanner.classList.remove("active");
+    feverStatus.textContent = `⏳ Cosmic Fever lädt auf (${Math.ceil(state.feverCooldownSec)}s)`;
+    feverBtn.disabled = true;
+    feverBtn.textContent = `${Math.ceil(state.feverCooldownSec)}s`;
+  } else {
+    feverBanner.classList.remove("active");
+    feverStatus.textContent = `🌌 Cosmic Fever: Bereit (2x Einkommen für ${FEVER_DURATION_SEC}s)`;
+    feverBtn.disabled = false;
+    feverBtn.textContent = "🔥 Fever starten";
+  }
+
+  document.getElementById("spawn-timer-text").textContent = `${remainSec}s`;
+  document.getElementById("spawn-progress").style.width = `${progPct}%`;
+
+  document.getElementById("spawn-lvl-text").textContent = `Spawn: Lv. ${state.spawnLevel}`;
+  document.getElementById("buy-creature-tag").textContent = `Lv.${state.spawnLevel}`;
+  document.getElementById("buy-creature-cost").textContent = `🪙 ${formatNumber(creatureCost)}`;
+
+  document.getElementById("instant-merge-tag").textContent = pair ? `Lv.${pair[2]}→${pair[2] + 1}` : "Kein Paar";
+  document.getElementById("instant-merge-cost").textContent = `🪙 ${formatNumber(mergeCost)}`;
+
+  document.getElementById("upgrade-spawn-tag").textContent = `LV.${state.spawnTurboLvl}`;
+  document.getElementById("upgrade-spawn-cost").textContent = `🪙 ${formatNumber(turboCost)}`;
+
+  const buyBtn = document.getElementById("buy-creature-btn");
+  const mergeBtn = document.getElementById("instant-merge-btn");
+  const turboBtn = document.getElementById("upgrade-spawn-btn");
+  const hasEmpty = state.grid.some(v => v === null);
+
+  buyBtn.classList.toggle("is-disabled", state.coins < creatureCost || !hasEmpty);
+  mergeBtn.classList.toggle("is-disabled", !pair || state.coins < mergeCost);
+  turboBtn.classList.toggle("is-disabled", state.coins < turboCost || interval <= 0.5);
+
+  document.getElementById("prestige-points-display").textContent = String(state.prestigePoints);
+  const autoSpawnBtn = document.getElementById("buy-autospawn");
+  const autoMergeBtn = document.getElementById("buy-automerge");
+  const autoBuyBtn = document.getElementById("buy-autobuy");
+
+  autoSpawnBtn.disabled = state.upgrades.autoSpawn || state.prestigePoints < 1;
+  autoSpawnBtn.textContent = state.upgrades.autoSpawn ? "Aktiv" : "Kaufen (1)";
+
+  autoMergeBtn.disabled = state.upgrades.autoMerge || state.prestigePoints < 3;
+  autoMergeBtn.textContent = state.upgrades.autoMerge ? "Aktiv" : "Kaufen (3)";
+
+  autoBuyBtn.disabled = state.upgrades.autoBuy || state.prestigePoints < 5;
+  autoBuyBtn.textContent = state.upgrades.autoBuy ? "Aktiv" : "Kaufen (5)";
+
+  document.getElementById("toggle-sound").classList.toggle("on", state.sound);
+  document.getElementById("toggle-particles").classList.toggle("on", state.particles);
+  document.getElementById("sound-btn").textContent = state.sound ? "🔊" : "🔇";
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+5. SPAWN, MERGE, FEVER, METEOREN, ERFOLGE & DRAG-AND-DROP
+   ═══════════════════════════════════════════════════════════════════════════ */
+function checkProgressAndAchievements(newLevel = null) {
+  let isNew = false;
+  if (newLevel && newLevel > state.highestLevel) {
+    state.highestLevel = newLevel;
+  }
+  if (newLevel && newLevel > state.unlocked) {
+    state.unlocked = newLevel;
+    isNew = true;
+    const info = LEVELS[newLevel - 1];
+    showToast(`Neue Evolution: ${info.name} (Lv. ${newLevel})!`);
+  }
+
+  for (const ach of ACHIEVEMENTS) {
+    const key = `ach_${ach.id}`;
+    if (!state[key] && ach.check(state)) {
+      state[key] = true;
+      showToast(`Erfolg freigeschaltet: ${ach.name}`, "achievement");
+      playTone(880, "sine", 0.25, 0.1);
+    }
+  }
+  return isNew;
+}
+
+function removeActiveMeteor() {
+  if (activeMeteor && activeMeteor.el && activeMeteor.el.parentNode) {
+    activeMeteor.el.parentNode.removeChild(activeMeteor.el);
+  }
+  activeMeteor = null;
+}
+
+function spawnCosmicMeteor() {
+  if (activeMeteor) return;
+  const arena = document.getElementById("arena-frame");
+  if (!arena) return;
+
+  const rewardType = Math.random() < 0.55 ? "coins" : "fever";
+  const xPct = 18 + Math.random() * 64;
+  const yPct = 18 + Math.random() * 64;
+
+  const el = document.createElement("button");
+  el.type = "button";
+  el.className = `cosmic-meteor ${rewardType === "fever" ? "fever-meteor" : ""}`.trim();
+  el.style.left = `${xPct}%`;
+  el.style.top = `${yPct}%`;
+  el.title = rewardType === "fever"
+    ? "Kosmischer Meteor: +8s Cosmic Fever"
+    : "Kosmischer Meteor: Bonus-Münzen";
+
+  const icon = document.createElement("span");
+  icon.className = "meteor-icon";
+  icon.textContent = rewardType === "fever" ? "🔥" : "☄️";
+
+  const badge = document.createElement("span");
+  badge.className = "meteor-badge";
+  badge.textContent = rewardType === "fever" ? "+8s FEVER" : "🪙 BONUS";
+
+  el.appendChild(icon);
+  el.appendChild(badge);
+
+  const handleMeteorHit = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!activeMeteor) return;
+
+    const rect = el.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const type = activeMeteor.rewardType;
+
+    removeActiveMeteor();
+    meteorSpawnCountdown = randomMeteorSpawnDelay();
+    state.meteorsCollected += 1;
+
+    if (type === "fever") {
+      state.feverActiveSec = Math.min(FEVER_DURATION_SEC, state.feverActiveSec + METEOR_FEVER_BONUS_SEC);
+      state.feverCooldownSec = Math.max(state.feverCooldownSec, state.feverActiveSec + 10);
+      spawnShockwave(cx, cy, "#e879f9", 130, 3.8);
+      spawnParticles(cx, cy, "#f5d0fe", 28, 1.35);
+      spawnFloatingText(cx, cy - 10, `🔥 +${METEOR_FEVER_BONUS_SEC}s FEVER!`, "#f5d0fe", 1.2, -1.6);
+      playMergeChord(20, 1.3, true);
+      showToast(`Meteor getroffen: +${METEOR_FEVER_BONUS_SEC}s Cosmic Fever!`, "achievement");
+    } else {
+      const bonus = getMeteorCoinsReward();
+      state.coins += bonus;
+      spawnShockwave(cx, cy, "#fbbf24", 125, 3.8);
+      spawnParticles(cx, cy, "#fde047", 28, 1.35);
+      spawnFloatingText(cx, cy - 10, `☄️ +${formatNumber(bonus)} 🪙`, "#fde047", 1.22, -1.6);
+      playTone(740, "triangle", 0.16, 0.09);
+      playTone(988, "sine", 0.22, 0.08, 0.06);
+      showToast(`Meteor getroffen: +${formatNumber(bonus)} Münzen!`);
+    }
+
+    checkProgressAndAchievements();
+    if (document.getElementById("index-modal").classList.contains("open") && activeDexTab === "achievements") {
+      renderIndexModal();
+    }
+
+    updateHUD();
+    saveState();
+  };
+
+  el.addEventListener("pointerdown", handleMeteorHit);
+  el.addEventListener("click", handleMeteorHit);
+
+  arena.appendChild(el);
+  activeMeteor = {
+    el,
+    xPct,
+    yPct,
+    rewardType,
+    ttl: METEOR_LIFETIME_SEC
+  };
+
+  const arenaRect = arena.getBoundingClientRect();
+  const spawnX = arenaRect.left + (arenaRect.width * xPct) / 100;
+  const spawnY = arenaRect.top + (arenaRect.height * yPct) / 100;
+  spawnShockwave(spawnX, spawnY, rewardType === "fever" ? "#e879f9" : "#fbbf24", 68, 2.5);
+  playTone(460, "sine", 0.12, 0.06);
+  showToast("☄️ Ein Kosmischer Meteor ist eingeschlagen!");
+}
+
+function spawnCreature(level = state.spawnLevel, countAsCrate = true) {
+  const emptyIndices = [];
+  for (let i = 0; i < GRID_SIZE; i++) {
+    if (state.grid[i] === null) emptyIndices.push(i);
+  }
+  if (emptyIndices.length === 0) return false;
+
+  const idx = emptyIndices[Math.floor(Math.random() * emptyIndices.length)];
+  const safeLvl = Math.min(MAX_LVL, Math.max(1, level));
+  state.grid[idx] = safeLvl;
+  if (countAsCrate) state.crates += 1;
+
+  checkProgressAndAchievements(safeLvl);
+  renderGrid(idx, "anim-spawn");
+
+  const rect = tileElements[idx].getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  spawnShockwave(cx, cy, LEVELS[safeLvl - 1].color, 52, 2.2);
+  spawnParticles(cx, cy, LEVELS[safeLvl - 1].color, 14, 0.9);
+  playTone(320 + safeLvl * 8, "sine", 0.09, 0.06);
+  return true;
+}
+
+function performMerge(fromIdx, toIdx) {
+  const lvlA = state.grid[fromIdx];
+  const lvlB = state.grid[toIdx];
+  if (!lvlA || lvlA !== lvlB || lvlA >= MAX_LVL) return false;
+
+  const nextLvl = lvlA + 1;
+  state.grid[fromIdx] = null;
+  state.grid[toIdx] = nextLvl;
+  state.merges += 1;
+  state.combo = Math.min(10.0, +(state.combo + 0.1).toFixed(1));
+  state.comboTimer = 4.5;
+
+  const bonusCoins = Math.floor(LEVELS[nextLvl - 1].income * 3 * state.combo * getFeverMultiplier());
+  state.coins += bonusCoins;
+
+  const isNew = checkProgressAndAchievements(nextLvl);
+  renderGrid(toIdx, "anim-merge");
+
+  const arena = document.getElementById("arena-frame");
+  arena.classList.remove("shake");
+  void arena.offsetWidth;
+  arena.classList.add("shake");
+
+  const rect = tileElements[toIdx].getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  const unitColor = LEVELS[nextLvl - 1].color;
+
+  spawnShockwave(cx, cy, unitColor, isNew ? 125 : 88, isNew ? 4 : 3);
+  spawnParticles(cx, cy, unitColor, isNew ? 34 : 24, isNew ? 1.5 : 1.25);
+  spawnFloatingText(cx, cy - 12, `+${formatNumber(bonusCoins)} 🪙`, "#fbbf24", isNew ? 1.22 : 1.05, -1.6);
+  if (state.combo >= 1.2) {
+    spawnFloatingText(cx, cy - 30, `${state.combo.toFixed(1)}x COMBO`, "#f472b6", 0.92, -1.35);
+  }
+
+  playMergeChord(nextLvl, state.combo, isNew);
+  return true;
+}
+
+function tryAutoMerge() {
+  const pair = findMergeablePair();
+  if (!pair) return false;
+  return performMerge(pair[0], pair[1]);
+}
+
+function activateCosmicFever() {
+  if (state.feverActiveSec > 0 || state.feverCooldownSec > 0) return;
+  state.feverActiveSec = FEVER_DURATION_SEC;
+  state.feverCooldownSec = FEVER_COOLDOWN_SEC;
+
+  const arena = document.getElementById("arena-frame");
+  const rect = arena.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  spawnShockwave(cx, cy, "#fbbf24", 150, 4.2);
+  spawnParticles(cx, cy, "#f472b6", 36, 1.5);
+  spawnFloatingText(cx, cy, "🔥 2x COSMIC FEVER!", "#fde047", 1.3, -1.7);
+
+  playMergeChord(22, 1.4, true);
+  showToast(`Cosmic Fever aktiv! 2x Einkommen für ${FEVER_DURATION_SEC}s`, "achievement");
+  updateHUD();
+  saveState();
+}
+
+let dragSourceIdx = null;
+let dragHoverIdx = null;
+const dragGhost = document.getElementById("drag-ghost");
+
+function clearTileHighlights() {
+  for (const t of tileElements) {
+    t.classList.remove("target-swap", "target-merge");
+  }
+}
+
+function updateDragGhost(clientX, clientY) {
+  dragGhost.style.left = `${clientX}px`;
+  dragGhost.style.top = `${clientY}px`;
+}
+
+function getTileIndexAtPoint(clientX, clientY) {
+  for (let i = 0; i < tileElements.length; i++) {
+    const r = tileElements[i].getBoundingClientRect();
+    if (clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom) {
+      return i;
+    }
+  }
+  return null;
+}
+
+function attachDragListeners(unitEl, idx) {
+  unitEl.addEventListener("pointerdown", (e) => {
+    if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+    e.preventDefault();
+
+    dragSourceIdx = idx;
+    dragHoverIdx = null;
+    unitEl.classList.add("dragging");
+
+    dragGhost.innerHTML = "";
+    const ghostUnit = createUnitElement(state.grid[idx]);
+    dragGhost.appendChild(ghostUnit);
+    dragGhost.style.display = "block";
+    updateDragGhost(e.clientX, e.clientY);
+    playTone(280, "sine", 0.05, 0.05);
+  });
+}
+
+window.addEventListener("pointermove", (e) => {
+  if (dragSourceIdx === null) return;
+  updateDragGhost(e.clientX, e.clientY);
+
+  const targetIdx = getTileIndexAtPoint(e.clientX, e.clientY);
+  clearTileHighlights();
+  dragHoverIdx = targetIdx;
+
+  if (targetIdx !== null && targetIdx !== dragSourceIdx) {
+    const srcLvl = state.grid[dragSourceIdx];
+    const dstLvl = state.grid[targetIdx];
+    if (dstLvl === srcLvl && srcLvl < MAX_LVL) {
+      tileElements[targetIdx].classList.add("target-merge");
+    } else {
+      tileElements[targetIdx].classList.add("target-swap");
+    }
+  }
+});
+
+function finishDrag() {
+  if (dragSourceIdx === null) return;
+  const fromIdx = dragSourceIdx;
+  const toIdx = dragHoverIdx;
+
+  dragSourceIdx = null;
+  dragHoverIdx = null;
+  dragGhost.style.display = "none";
+  dragGhost.innerHTML = "";
+  clearTileHighlights();
+
+  if (toIdx !== null && toIdx !== fromIdx) {
+    const srcLvl = state.grid[fromIdx];
+    const dstLvl = state.grid[toIdx];
+
+    if (dstLvl === null) {
+      state.grid[toIdx] = srcLvl;
+      state.grid[fromIdx] = null;
+      renderGrid(toIdx, "anim-spawn");
+      playTone(360, "sine", 0.08, 0.06);
+    } else if (dstLvl === srcLvl && srcLvl < MAX_LVL) {
+      performMerge(fromIdx, toIdx);
+    } else {
+      state.grid[toIdx] = srcLvl;
+      state.grid[fromIdx] = dstLvl;
+      renderGrid();
+      playTone(310, "sine", 0.07, 0.05);
+    }
+  } else {
+    renderGrid();
+  }
+}
+
+window.addEventListener("pointerup", finishDrag);
+window.addEventListener("pointercancel", finishDrag);
+
+/* ═══════════════════════════════════════════════════════════════════════════
+6. SHOP, PRESTIGE, LEXIKON, EINSTELLUNGEN & ADMIN
+   ═══════════════════════════════════════════════════════════════════════════ */
+document.getElementById("fever-trigger-btn").addEventListener("click", activateCosmicFever);
+
+document.getElementById("buy-creature-btn").addEventListener("click", () => {
+  const cost = getCreatureCost();
+  if (state.coins < cost) return;
+  if (!spawnCreature(state.spawnLevel, true)) {
+    showToast("Spielfeld voll!");
+    return;
+  }
+  state.coins -= cost;
+  if (state.crates % 4 === 0 && state.spawnLevel < MAX_LVL) {
+    state.spawnLevel += 1;
+  }
+  updateHUD();
+  saveState();
+});
+
+document.getElementById("instant-merge-btn").addEventListener("click", () => {
+  const pair = findMergeablePair();
+  if (!pair) {
+    showToast("Kein passendes Paar auf dem Feld!");
+    return;
+  }
+  const cost = getInstantMergeCost(pair[2]);
+  if (state.coins < cost) return;
+  state.coins -= cost;
+  performMerge(pair[0], pair[1]);
+  updateHUD();
+  saveState();
+});
+
+document.getElementById("upgrade-spawn-btn").addEventListener("click", () => {
+  const cost = getSpawnTurboCost();
+  if (state.coins < cost || getSpawnInterval() <= 0.5) return;
+  state.coins -= cost;
+  state.spawnTurboLvl += 1;
+  playTone(540, "triangle", 0.14, 0.08);
+  showToast(`Spawn-Turbo Lv. ${state.spawnTurboLvl}!`);
+  updateHUD();
+  saveState();
+});
+
+document.getElementById("do-prestige-btn").addEventListener("click", () => {
+  const gained = getPendingPrestigePoints();
+  if (gained <= 0) {
+    showToast("Noch keine Prestige-Punkte verfügbar!");
+    return;
+  }
+  removeActiveMeteor();
+  meteorSpawnCountdown = randomMeteorSpawnDelay();
+  state.prestigePoints += gained;
+  state.prestiges += 1;
+  state.coins = 100;
+  state.spawnLevel = 1;
+  state.spawnTurboLvl = 1;
+  state.spawnTimer = 0;
+  state.combo = 1.0;
+  state.feverActiveSec = 0;
+  state.feverCooldownSec = 0;
+  state.grid = Array(GRID_SIZE).fill(null);
+  state.grid[0] = 1;
+  checkProgressAndAchievements(1);
+  renderGrid(0, "anim-merge");
+  updateHUD();
+  saveState();
+  showToast(`+${gained} Prestige-Punkte erhalten!`, "achievement");
+  playMergeChord(25, 1.5, true);
+});
+
+document.getElementById("buy-autospawn").addEventListener("click", () => {
+  if (state.upgrades.autoSpawn || state.prestigePoints < 1) return;
+  state.prestigePoints -= 1;
+  state.upgrades.autoSpawn = true;
+  updateHUD();
+  saveState();
+});
+
+document.getElementById("buy-automerge").addEventListener("click", () => {
+  if (state.upgrades.autoMerge || state.prestigePoints < 3) return;
+  state.prestigePoints -= 3;
+  state.upgrades.autoMerge = true;
+  updateHUD();
+  saveState();
+});
+
+document.getElementById("buy-autobuy").addEventListener("click", () => {
+  if (state.upgrades.autoBuy || state.prestigePoints < 5) return;
+  state.prestigePoints -= 5;
+  state.upgrades.autoBuy = true;
+  updateHUD();
+  saveState();
+});
+
+function setSaveFormat(fmt) {
+  activeSaveFormat = fmt;
+  document.getElementById("format-json-btn").classList.toggle("active", fmt === "json");
+  document.getElementById("format-base64-btn").classList.toggle("active", fmt === "base64");
+}
+
+document.getElementById("format-json-btn").addEventListener("click", () => {
+  setSaveFormat("json");
+  document.getElementById("save-transfer-io").value = serializeSave("json");
+});
+
+document.getElementById("format-base64-btn").addEventListener("click", () => {
+  setSaveFormat("base64");
+  document.getElementById("save-transfer-io").value = serializeSave("base64");
+});
+
+document.getElementById("export-save-btn").addEventListener("click", () => {
+  const payload = serializeSave(activeSaveFormat);
+  const io = document.getElementById("save-transfer-io");
+  io.value = payload;
+  io.focus();
+  io.select();
+  playTone(580, "triangle", 0.12, 0.07);
+  showToast(`Spielstand als ${activeSaveFormat.toUpperCase()} exportiert!`);
+});
+
+document.getElementById("copy-save-btn").addEventListener("click", async () => {
+  const io = document.getElementById("save-transfer-io");
+  const text = io.value.trim() || serializeSave(activeSaveFormat);
+  io.value = text;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      io.select();
+      document.execCommand("copy");
+    }
+    playTone(660, "sine", 0.1, 0.07);
+    showToast("In Zwischenablage kopiert!");
+  } catch {
+    io.select();
+    showToast("Text markiert – bitte manuell kopieren");
+  }
+});
+
+document.getElementById("import-save-btn").addEventListener("click", () => {
+  const io = document.getElementById("save-transfer-io");
+  try {
+    const imported = parseSavePayload(io.value);
+    applyImportedState(imported, "Spielstand");
+  } catch {
+    playTone(210, "sawtooth", 0.18, 0.08);
+    showToast("Ungültiger JSON- oder Base64-Spielstand!", "admin");
+  }
+});
+
+document.getElementById("download-save-btn").addEventListener("click", () => {
+  downloadSaveFile(activeSaveFormat);
+});
+
+const saveFileInput = document.getElementById("save-file-input");
+document.getElementById("upload-save-btn").addEventListener("click", () => {
+  saveFileInput.value = "";
+  saveFileInput.click();
+});
+
+saveFileInput.addEventListener("change", async (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  try {
+    const text = await file.text();
+    document.getElementById("save-transfer-io").value = text;
+    const imported = parseSavePayload(text);
+    applyImportedState(imported, `Datei (${file.name})`);
+  } catch {
+    playTone(210, "sawtooth", 0.18, 0.08);
+    showToast("Datei konnte nicht als gültiger Spielstand geladen werden!", "admin");
+  }
+});
+
+function renderIndexModal() {
+  document.getElementById("stat-merges").textContent = formatNumber(state.merges);
+  document.getElementById("stat-crates").textContent = formatNumber(state.crates);
+  document.getElementById("stat-progress").textContent = `${state.unlocked}/${MAX_LVL}`;
+
+  const listEl = document.getElementById("index-list");
+  listEl.innerHTML = "";
+
+  if (activeDexTab === "evolutions") {
+    for (const item of LEVELS) {
+      const unlocked = item.level <= state.unlocked;
       const card = document.createElement("div");
-      card.className = "dex-card" + (unlocked ? "" : " locked");
-      
-      const av = document.createElement("div");
-      av.className = "dex-avatar";
-      if (unlocked) {
-        av.style = getUnitStyle(info.level);
-        av.style.width = "40px"; av.style.height = "40px";
-        av.textContent = info.level;
-      } else {
-        av.textContent = "?"; av.style.background = "#1e293b"; av.style.borderRadius = "50%"; av.style.borderColor = "#333";
-      }
+      card.className = `dex-card ${unlocked ? "" : "locked"}`.trim();
+
+      const avatar = document.createElement("div");
+      avatar.className = "dex-avatar";
+      avatar.style.background = unlocked ? item.color : "#1e293b";
+      avatar.style.borderColor = unlocked ? item.rarityColor : "#475569";
+      avatar.textContent = unlocked ? String(item.level) : "?";
 
       const meta = document.createElement("div");
       meta.className = "dex-meta";
-      meta.innerHTML = `
-        <span class="dex-rarity" style="color:${unlocked ? info.rarityColor : "#94a3b8"}">${unlocked ? info.rarity : "???"}</span>
-        <h3>${unlocked ? info.name : `Stufe ${info.level}: ???`}</h3>
-        <p>${unlocked ? info.desc : "Verschmelze Einheiten, um diese Stufe zu enthüllen."}</p>`;
-      
-      card.appendChild(av); card.appendChild(meta);
-      list.appendChild(card);
-    });
+
+      const top = document.createElement("div");
+      top.className = "dex-meta-top";
+
+      const h3 = document.createElement("h3");
+      h3.textContent = unlocked ? item.name : `Unbekannte Stufe ${item.level}`;
+
+      const rar = document.createElement("span");
+      rar.className = "dex-rarity";
+      rar.style.color = item.rarityColor;
+      rar.textContent = item.rarity;
+
+      const p = document.createElement("p");
+      p.textContent = unlocked ? item.desc : "Verschmelze Einheiten, um diese Stufe zu entdecken.";
+
+      top.appendChild(h3);
+      top.appendChild(rar);
+      meta.appendChild(top);
+      meta.appendChild(p);
+      card.appendChild(avatar);
+      card.appendChild(meta);
+      listEl.appendChild(card);
+    }
   } else {
-    ACHIEVEMENTS.forEach(ach => {
-      const unlocked = state.unlockedAchievements.includes(ach.id);
+    for (const ach of ACHIEVEMENTS) {
+      const done = Boolean(state[`ach_${ach.id}`]);
       const card = document.createElement("div");
-      card.className = "dex-card" + (unlocked ? "" : " locked");
-      card.innerHTML = `
-        <div class="dex-avatar" style="background:rgba(0,0,0,0.5); border-radius:12px; border-color:#334155; font-size:1.2rem;">${ach.icon}</div>
-        <div class="dex-meta">
-          <h3>${ach.name}</h3>
-          <p>${ach.desc}</p>
-        </div>
-        <span style="font-size:1.2rem; opacity:${unlocked ? 1 : 0.2};">${unlocked ? "✅" : "🔒"}</span>`;
-      list.appendChild(card);
-    });
+      card.className = `dex-card ${done ? "" : "locked"}`.trim();
+
+      const avatar = document.createElement("div");
+      avatar.className = "dex-avatar";
+      avatar.style.background = done ? "rgba(16, 185, 129, 0.22)" : "#1e293b";
+      avatar.style.borderColor = done ? "#10b981" : "#475569";
+      avatar.textContent = ach.icon;
+
+      const meta = document.createElement("div");
+      meta.className = "dex-meta";
+
+      const top = document.createElement("div");
+      top.className = "dex-meta-top";
+
+      const h3 = document.createElement("h3");
+      h3.textContent = ach.name;
+
+      const rar = document.createElement("span");
+      rar.className = "dex-rarity";
+      rar.style.color = done ? "#10b981" : "#94a3b8";
+      rar.textContent = done ? "Erledigt" : "Offen";
+
+      const p = document.createElement("p");
+      const progressSuffix = ach.id.startsWith("mt")
+        ? ` (${Math.min(state.meteorsCollected, ach.id === "mt1" ? 1 : ach.id === "mt10" ? 10 : 35)}/${ach.id === "mt1" ? 1 : ach.id === "mt10" ? 10 : 35})`
+        : "";
+      p.textContent = `${ach.desc}${progressSuffix}`;
+
+      top.appendChild(h3);
+      top.appendChild(rar);
+      meta.appendChild(top);
+      meta.appendChild(p);
+      card.appendChild(avatar);
+      card.appendChild(meta);
+      listEl.appendChild(card);
+    }
   }
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   14. ADMIN, PRESTIGE & SETTINGS
-   ═══════════════════════════════════════════════════════════════════════════ */
-let adminTapCount = 0, adminTapTimer = null;
-$("admin-trigger").addEventListener("pointerdown", e => {
-  e.preventDefault(); adminTapCount++; clearTimeout(adminTapTimer);
-  if (adminTapCount >= 5) {
-    adminTapCount = 0; $("admin-modal").classList.add("open");
-    $("admin-login").style.display = "block"; $("admin-controls").style.display = "none";
-    $("admin-pass").value = "";
-  } else {
-    adminTapTimer = setTimeout(() => { adminTapCount = 0; }, 1000);
-  }
-});
-
-$("admin-login-btn").addEventListener("pointerdown", e => {
-  e.preventDefault();
-  if ($("admin-pass").value.trim() === "admin123") {
-    $("admin-login").style.display = "none"; $("admin-controls").style.display = "block";
-    showToast("Admin-Zugriff gewährt", "admin");
-  } else {
-    showToast("Falscher Code!", "admin");
-  }
-});
-
-$("admin-money").addEventListener("pointerdown", e => {
-  e.preventDefault(); state.coins += 1000000000; state.totalCoins += 1000000000;
-  updateUI(); save(); showToast("+1 Milliarde Münzen", "admin");
-});
-
-$("admin-max").addEventListener("pointerdown", e => {
-  e.preventDefault(); state.unlocked = MAX_LVL; state.speedLvl = 20; state.coins += 1000000;
-  for (let i = 0; i < GRID_SIZE; i++) if (state.board[i]) state.board[i].level = MAX_LVL;
-  buildBoard(); updateUI(); save(); showToast("Alles maximiert!", "admin");
-});
-
-$("admin-prestige").addEventListener("pointerdown", e => {
-  e.preventDefault(); state.prestigePoints += 10; updateUI(); save(); showToast("+10 Prestige Punkte", "admin");
-});
-
-$("admin-close").addEventListener("pointerdown", e => { e.preventDefault(); $("admin-modal").classList.remove("open"); });
-$("close-admin-btn").addEventListener("pointerdown", e => { e.preventDefault(); $("admin-modal").classList.remove("open"); });
-
-$("open-index-btn").addEventListener("pointerdown", e => {
-  e.preventDefault(); currentTab = "evolutions"; 
-  document.querySelectorAll(".dex-tab").forEach(t => t.classList.toggle("active", t.dataset.tab === "evolutions"));
-  renderDex(); $("index-modal").classList.add("open");
-});
-$("close-index-btn").addEventListener("pointerdown", e => { e.preventDefault(); $("index-modal").classList.remove("open"); });
 document.querySelectorAll(".dex-tab").forEach(tab => {
-  tab.addEventListener("pointerdown", e => {
-    e.preventDefault(); currentTab = tab.dataset.tab;
-    document.querySelectorAll(".dex-tab").forEach(t => t.classList.toggle("active", t.dataset.tab === currentTab));
-    renderDex();
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".dex-tab").forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    activeDexTab = tab.dataset.tab || "evolutions";
+    renderIndexModal();
   });
 });
 
-$("open-settings-btn").addEventListener("pointerdown", e => {
-  e.preventDefault();
-  $("toggle-sound").classList.toggle("on", state.sound);
-  $("toggle-particles").classList.toggle("on", state.particles);
-  updateUI();
-  $("settings-modal").classList.add("open");
+document.getElementById("open-index-btn").addEventListener("click", () => {
+  renderIndexModal();
+  document.getElementById("index-modal").classList.add("open");
 });
-$("close-settings-btn").addEventListener("pointerdown", e => { e.preventDefault(); $("settings-modal").classList.remove("open"); });
+document.getElementById("close-index-btn").addEventListener("click", () => {
+  document.getElementById("index-modal").classList.remove("open");
+});
 
-$("toggle-sound").addEventListener("pointerdown", e => { e.preventDefault(); state.sound = !state.sound; $("toggle-sound").classList.toggle("on", state.sound); if(state.sound) Audio.buy(); save(); });
-$("toggle-particles").addEventListener("pointerdown", e => { e.preventDefault(); state.particles = !state.particles; $("toggle-particles").classList.toggle("on", state.particles); save(); });
+document.getElementById("open-settings-btn").addEventListener("click", () => {
+  updateHUD();
+  document.getElementById("save-transfer-io").value = serializeSave(activeSaveFormat);
+  document.getElementById("settings-modal").classList.add("open");
+});
+document.getElementById("close-settings-btn").addEventListener("click", () => {
+  document.getElementById("settings-modal").classList.remove("open");
+});
 
-$("sound-btn").addEventListener("pointerdown", e => { e.preventDefault(); state.sound = !state.sound; if(state.sound) Audio.buy(); updateUI(); save(); });
-$("reset-btn").addEventListener("click", () => { if (confirm("Alles löschen?")) { localStorage.removeItem(STORAGE_KEY); location.reload(); } });
-$("claim-offline-btn").addEventListener("pointerdown", e => { e.preventDefault(); $("offline-modal").classList.remove("open"); save(); });
+document.getElementById("sound-btn").addEventListener("click", () => {
+  state.sound = !state.sound;
+  updateHUD();
+  saveState();
+});
+document.getElementById("toggle-sound").addEventListener("click", () => {
+  state.sound = !state.sound;
+  updateHUD();
+  saveState();
+});
+document.getElementById("toggle-particles").addEventListener("click", () => {
+  state.particles = !state.particles;
+  updateHUD();
+  saveState();
+});
 
-// Prestige Upgrades Kaufen
-$("buy-autospawn").addEventListener("pointerdown", e => {
-  e.preventDefault();
-  if (state.prestigePoints >= 1 && !state.autoSpawn) {
-    state.prestigePoints -= 1; state.autoSpawn = true;
-    Audio.achievement(); updateUI(); save(); showToast("Auto-Spawn freigeschaltet!", "achievement");
+document.getElementById("reset-btn").addEventListener("click", () => {
+  localStorage.removeItem(STORAGE_KEY);
+  removeActiveMeteor();
+  meteorSpawnCountdown = randomMeteorSpawnDelay();
+  state = createDefaultState();
+  state.grid[0] = 1;
+  renderGrid(0, "anim-spawn");
+  updateHUD();
+  saveState();
+  document.getElementById("save-transfer-io").value = serializeSave(activeSaveFormat);
+  document.getElementById("settings-modal").classList.remove("open");
+  showToast("Spielstand zurückgesetzt!");
+});
+
+let adminClicks = 0;
+document.getElementById("admin-trigger").addEventListener("click", () => {
+  adminClicks += 1;
+  if (adminClicks >= 5) {
+    adminClicks = 0;
+    document.getElementById("admin-modal").classList.add("open");
   }
 });
-$("buy-automerge").addEventListener("pointerdown", e => {
-  e.preventDefault();
-  if (state.prestigePoints >= 3 && !state.autoMerge) {
-    state.prestigePoints -= 3; state.autoMerge = true;
-    Audio.achievement(); updateUI(); save(); showToast("Auto-Merge freigeschaltet!", "achievement");
-  }
+document.getElementById("close-admin-btn").addEventListener("click", () => {
+  document.getElementById("admin-modal").classList.remove("open");
 });
-$("buy-autobuy").addEventListener("pointerdown", e => {
-  e.preventDefault();
-  if (state.prestigePoints >= 5 && !state.autoBuy) {
-    state.prestigePoints -= 5; state.autoBuy = true;
-    Audio.achievement(); updateUI(); save(); showToast("Auto-Buy freigeschaltet!", "achievement");
+document.getElementById("admin-close").addEventListener("click", () => {
+  document.getElementById("admin-modal").classList.remove("open");
+});
+
+document.getElementById("admin-login-btn").addEventListener("click", () => {
+  const code = document.getElementById("admin-pass").value.trim();
+  if (code === "1337" || code === "COSMOS" || code === "TIDAL") {
+    document.getElementById("admin-login").style.display = "none";
+    document.getElementById("admin-controls").style.display = "block";
+    showToast("Admin-Zugriff gewährt", "admin");
+  } else {
+    showToast("Falscher Code", "admin");
   }
 });
 
-$("do-prestige-btn").addEventListener("pointerdown", e => {
-  e.preventDefault(); 
-  if (state.unlocked < 50) { showToast("Du brauchst mind. Stufe 50!", "admin"); return; }
-  state.prestige++; state.prestigePoints += Math.floor(state.unlocked / 10);
-  state.coins = 200; state.board = Array(GRID_SIZE).fill(null);
-  state.unlocked = 1; state.speedLvl = 1; state.buyCount = 0; state.spawnAccum = 0;
-  state.merges = 0; state.crates = 0; state.maxCombo = 1; combo = 1.0;
-  buildBoard(); updateUI(); save(); $("settings-modal").classList.remove("open");
-  showToast(`✨ Prestige x${state.prestige} erreicht!`, "achievement");
+document.getElementById("admin-money").addEventListener("click", () => {
+  state.coins += 1000000000;
+  updateHUD();
+  saveState();
+  showToast("+1 Milliarde Münzen!", "admin");
+});
+
+document.getElementById("admin-max").addEventListener("click", () => {
+  state.coins += 1e12;
+  state.spawnLevel = Math.min(MAX_LVL, state.spawnLevel + 10);
+  state.spawnTurboLvl = Math.min(20, state.spawnTurboLvl + 5);
+  state.unlocked = MAX_LVL;
+  state.highestLevel = MAX_LVL;
+  for (let i = 0; i < 6; i++) {
+    spawnCreature(Math.min(MAX_LVL, state.spawnLevel), false);
+  }
+  checkProgressAndAchievements(MAX_LVL);
+  updateHUD();
+  saveState();
+  showToast("Fortschritt maximiert!", "admin");
+});
+
+document.getElementById("admin-prestige").addEventListener("click", () => {
+  state.prestigePoints += 10;
+  updateHUD();
+  saveState();
+  showToast("+10 Prestige Punkte!", "admin");
+});
+
+function checkOfflineProgress() {
+  const now = Date.now();
+  const elapsedSec = Math.max(0, (now - (state.lastSave || now)) / 1000);
+  if (elapsedSec >= 10) {
+    const cappedSec = Math.min(elapsedSec, 28800); // max. 8 Stunden
+    const earned = Math.floor(getIncomePerSecond() * cappedSec * 0.5);
+    if (earned > 0) {
+      pendingOfflineCoins = earned;
+      document.getElementById("offline-coins-text").textContent = `+${formatNumber(earned)} 🪙`;
+      document.getElementById("offline-modal").classList.add("open");
+    }
+  }
+}
+
+document.getElementById("claim-offline-btn").addEventListener("click", () => {
+  state.coins += pendingOfflineCoins;
+  pendingOfflineCoins = 0;
+  document.getElementById("offline-modal").classList.remove("open");
+  updateHUD();
+  saveState();
+  playMergeChord(18, 1.2, false);
 });
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   15. GAME LOOP (Ein einziger RAF-Loop für ALLES)
+7. HAUPTSCHLEIFE (GAME LOOP)
    ═══════════════════════════════════════════════════════════════════════════ */
-let lastFrame = performance.now();
-let incomeAcc = 0, textAcc = 0, autosaveAcc = 0, autoMergeAcc = 0;
+buildGridBoard();
+renderGrid();
+updateHUD();
+checkOfflineProgress();
+
+let lastTime = performance.now();
+let autoMergeAccumulator = 0;
+let incomeTickAccumulator = 0;
+let saveAccumulator = 0;
 
 function gameLoop(now) {
-  let dt = Math.min(100, now - lastFrame);
-  lastFrame = now;
+  const dt = Math.min(0.25, (now - lastTime) / 1000);
+  lastTime = now;
 
-  // 1. Partikel zeichnen
-  drawParticles();
-
-  // 2. Auto-Spawn Logik
-  if (hasEmptyTile()) {
-    const interval = spawnInterval();
-    state.spawnAccum += dt;
-    if (state.spawnAccum >= interval) {
-      state.spawnAccum = 0;
-      spawnAutoUnit(); // Spawnt jetzt direkt die Einheit, keine Kisten mehr!
-    }
-    
-    textAcc += dt;
-    if (textAcc >= 100) {
-      textAcc = 0;
-      const rem = Math.max(0, (interval - state.spawnAccum) / 1000).toFixed(1);
-      elTimer.textContent = `${rem}s`;
-      elProgress.style.width = `${Math.min(100, (state.spawnAccum / interval) * 100)}%`;
+  // Kosmische Meteoren Timer
+  if (activeMeteor) {
+    activeMeteor.ttl -= dt;
+    if (activeMeteor.ttl <= 0) {
+      removeActiveMeteor();
+      meteorSpawnCountdown = randomMeteorSpawnDelay();
     }
   } else {
-    elTimer.textContent = "Feld voll!";
-    elProgress.style.width = "100%";
-    state.spawnAccum = 0;
+    meteorSpawnCountdown -= dt;
+    if (meteorSpawnCountdown <= 0) {
+      spawnCosmicMeteor();
+    }
   }
 
-  // 3. Einkommen
-  incomeAcc += dt;
-  if (incomeAcc >= 1000) {
-    incomeAcc -= 1000;
-    let earned = 0;
-    for (let i = 0; i < GRID_SIZE; i++) {
-      const c = state.board[i];
-      if (c && c.type === "creature") {
-        earned += Math.floor((LEVELS[c.level - 1]?.income || 0) * combo * getPrestigeMult());
+  // Cosmic Fever Timer
+  if (state.feverActiveSec > 0) {
+    state.feverActiveSec = Math.max(0, state.feverActiveSec - dt);
+    if (state.feverActiveSec === 0) {
+      showToast("Cosmic Fever beendet – normales Einkommen aktiv.");
+    }
+  } else if (state.feverCooldownSec > 0) {
+    state.feverCooldownSec = Math.max(0, state.feverCooldownSec - dt);
+  }
+
+  // Passives Einkommen & schwebende Einkommens-Anzeige
+  const ips = getIncomePerSecond();
+  if (ips > 0) {
+    state.coins += ips * dt;
+    incomeTickAccumulator += dt;
+    if (incomeTickAccumulator >= 1.5) {
+      incomeTickAccumulator = 0;
+      const tickGain = Math.max(1, Math.floor(ips * 1.5));
+      const incCard = document.getElementById("income-card");
+      if (incCard) {
+        const r = incCard.getBoundingClientRect();
+        spawnFloatingText(
+          r.left + r.width / 2,
+          r.bottom + 6,
+          `+${formatNumber(tickGain)} 🪙`,
+          state.feverActiveSec > 0 ? "#fde047" : "#34d399",
+          state.feverActiveSec > 0 ? 1.0 : 0.88,
+          -1.05
+        );
       }
     }
-    if (earned > 0) {
-      state.coins += earned; state.totalCoins += earned;
-      updateUI();
+  }
+
+  // Combo-Abbau
+  if (state.combo > 1.0) {
+    state.comboTimer -= dt;
+    if (state.comboTimer <= 0) {
+      state.combo = Math.max(1.0, +(state.combo - 0.1).toFixed(1));
+      state.comboTimer = 1.2;
     }
   }
 
-  // 4. Auto-Merge (Throttled für 60 FPS)
-  if (state.autoMerge && autoMergeAcc >= 150) {
-    autoMergeAcc = 0;
-    let merged = false;
-    for (let i = 0; i < GRID_SIZE; i++) {
-      if (!state.board[i] || state.board[i].type !== "creature") continue;
-      const lvl = state.board[i].level;
-      for (let j = i + 1; j < GRID_SIZE; j++) {
-        if (state.board[j] && state.board[j].type === "creature" && state.board[j].level === lvl && lvl < MAX_LVL) {
-          resolveDrop(j, i); merged = true; break;
-        }
-      }
-      if (merged) break;
+  // Spawn-Timer
+  const interval = getSpawnInterval();
+  state.spawnTimer += dt;
+  if (state.spawnTimer >= interval) {
+    state.spawnTimer = 0;
+    if (state.upgrades.autoSpawn) {
+      spawnCreature(state.spawnLevel, true);
     }
   }
-  autoMergeAcc += dt;
 
-  // 5. Auto-Buy (Kisten Turbo)
-  if (state.autoBuy && state.coins >= speedCost() && spawnInterval() > 400) {
-    state.coins -= speedCost(); state.speedLvl++;
-    Audio.buy(); updateUI();
+  // Prestige-Automatisierungen
+  if (state.upgrades.autoBuy) {
+    const tCost = getSpawnTurboCost();
+    if (state.coins >= tCost && getSpawnInterval() > 0.5) {
+      state.coins -= tCost;
+      state.spawnTurboLvl += 1;
+    }
   }
 
-  // 6. Auto-Save
-  autosaveAcc += dt;
-  if (autosaveAcc >= 15000) { autosaveAcc = 0; save(); }
+  if (state.upgrades.autoMerge) {
+    autoMergeAccumulator += dt;
+    if (autoMergeAccumulator >= 0.45) {
+      autoMergeAccumulator = 0;
+      tryAutoMerge();
+    }
+  }
 
+  saveAccumulator += dt;
+  if (saveAccumulator >= 5) {
+    saveAccumulator = 0;
+    saveState();
+  }
+
+  updateHUD();
+  updateAndRenderCanvas();
   requestAnimationFrame(gameLoop);
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   16. HINTERGRUND CANVAS (Sterne)
-   ═══════════════════════════════════════════════════════════════════════════ */
-const bgCanvas = $("bg-canvas");
-const bgCtx = bgCanvas.getContext("2d");
-let bgStars = [], bgShooters = [];
-
-function resizeBg() {
-  bgCanvas.width = window.innerWidth; bgCanvas.height = window.innerHeight;
-  bgStars = Array.from({ length: 60 }, () => ({
-    x: Math.random() * bgCanvas.width, y: Math.random() * bgCanvas.height,
-    r: Math.random() * 1.5 + 0.3, a: Math.random() * 0.8 + 0.2,
-    s: Math.random() * 0.1 + 0.02
-  }));
-}
-window.addEventListener("resize", resizeBg); resizeBg();
-
-function drawBg() {
-  bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
-  for (const s of bgStars) {
-    s.y -= s.s;
-    if (s.y < 0) { s.y = bgCanvas.height; s.x = Math.random() * bgCanvas.width; }
-    bgCtx.beginPath(); bgCtx.arc(s.x, s.y, s.r, 0, 6.28);
-    bgCtx.fillStyle = `rgba(255, 255, 255, ${s.a})`; bgCtx.fill();
-  }
-  
-  if (Math.random() < 0.005 && bgShooters.length < 1) {
-    bgShooters.push({ x: Math.random() * bgCanvas.width, y: 0, len: Math.random() * 80 + 40, s: Math.random() * 10 + 5, a: 1 });
-  }
-  for (let i = bgShooters.length - 1; i >= 0; i--) {
-    const s = bgShooters[i];
-    s.x += s.s; s.y += s.s * 0.6; s.a -= 0.02;
-    if (s.a <= 0) { bgShooters.splice(i, 1); continue; }
-    const grad = bgCtx.createLinearGradient(s.x, s.y, s.x - s.len, s.y - s.len * 0.6);
-    grad.addColorStop(0, `rgba(255, 255, 255, ${s.a})`);
-    grad.addColorStop(1, "rgba(56, 189, 248, 0)");
-    bgCtx.strokeStyle = grad; bgCtx.lineWidth = 2;
-    bgCtx.beginPath(); bgCtx.moveTo(s.x, s.y); bgCtx.lineTo(s.x - s.len, s.y - s.len * 0.6); bgCtx.stroke();
-  }
-  requestAnimationFrame(drawBg);
-}
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   17. INITIALISIERUNG & ANTI-ZOOM
-   ═══════════════════════════════════════════════════════════════════════════ */
-document.addEventListener("gesturestart", e => e.preventDefault());
-document.addEventListener("dblclick", e => e.preventDefault());
-
-load();
-buildBoard();
-updateUI();
 requestAnimationFrame(gameLoop);
-requestAnimationFrame(drawBg);
 </script>
 </body>
 </html>

@@ -6,11 +6,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#02040a">
-<title>Big Bang Evolution – 100 Levels of Cosmic Horror</title>
+<title>Big Bang Evolution – Cosmic Masterpiece</title>
 <style>
-/* ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════════════════
    1. SYSTEM VARIABLEN & RESET
-   ═══════════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════════════════════════ */
 :root {
   --bg-deep: #02040a;
   --bg-panel: rgba(10, 15, 28, 0.75);
@@ -36,7 +36,7 @@
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   
   --glass-blur: blur(16px);
-  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+  --glass-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255,255,255,0.1);
 }
 
 * {
@@ -61,9 +61,9 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════════════════
    2. HINTERGRUND & ANIMATIONEN
-   ═══════════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════════════════════════ */
 #bg-canvas {
   position: fixed;
   inset: 0;
@@ -79,17 +79,17 @@ html, body {
   z-index: 1;
   pointer-events: none;
   background-image: 
-    linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
-  background-size: 40px 40px;
-  transform: perspective(500px) rotateX(60deg);
-  animation: gridMove 10s linear infinite;
-  opacity: 0.5;
+    linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+  transform: perspective(600px) rotateX(60deg);
+  animation: gridMove 8s linear infinite;
+  opacity: 0.6;
 }
 
 @keyframes gridMove {
-  0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
-  100% { transform: perspective(500px) rotateX(60deg) translateY(40px); }
+  0% { transform: perspective(600px) rotateX(60deg) translateY(0); }
+  100% { transform: perspective(600px) rotateX(60deg) translateY(50px); }
 }
 
 .nebula {
@@ -98,15 +98,15 @@ html, body {
   z-index: 1;
   pointer-events: none;
   background:
-    radial-gradient(circle at 10% 10%, rgba(168, 85, 247, 0.15) 0%, transparent 40%),
-    radial-gradient(circle at 90% 20%, rgba(6, 182, 212, 0.15) 0%, transparent 40%),
-    radial-gradient(circle at 50% 90%, rgba(236, 72, 153, 0.15) 0%, transparent 40%);
-  animation: nebulaPulse 8s ease-in-out infinite alternate;
+    radial-gradient(circle at 10% 10%, rgba(168, 85, 247, 0.18) 0%, transparent 40%),
+    radial-gradient(circle at 90% 20%, rgba(6, 182, 212, 0.18) 0%, transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(236, 72, 153, 0.18) 0%, transparent 40%);
+  animation: nebulaPulse 6s ease-in-out infinite alternate;
 }
 
 @keyframes nebulaPulse {
-  0% { opacity: 0.7; transform: scale(1); }
-  100% { opacity: 1; transform: scale(1.05); }
+  0% { opacity: 0.6; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1.08); }
 }
 
 #fx-canvas {
@@ -118,9 +118,9 @@ html, body {
   pointer-events: none;
 }
 
-/* ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════════════════
    3. APP LAYOUT
-   ═══════════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════════════════════════ */
 .app-wrapper {
   position: relative;
   z-index: 2;
@@ -128,26 +128,26 @@ html, body {
   max-width: 480px;
   height: 100dvh;
   margin: 0 auto;
-  padding: max(6px, var(--safe-top)) 10px max(8px, var(--safe-bottom)) 10px;
+  padding: max(8px, var(--safe-top)) 12px max(10px, var(--safe-bottom)) 12px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 @media (min-width: 600px) and (min-height: 700px) {
-  .app-wrapper { max-width: 580px; padding: 16px 20px; gap: 12px; }
+  .app-wrapper { max-width: 600px; padding: 16px 20px; gap: 14px; }
 }
 
-/* ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════════════════
    4. HEADER & HUD
-   ═══════════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════════════════════════ */
 .top-header {
   background: var(--bg-panel);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--border-light);
-  border-radius: 16px;
-  padding: 10px 14px;
+  border-radius: 18px;
+  padding: 10px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -156,97 +156,106 @@ html, body {
 
 .logo-block { display: flex; flex-direction: column; cursor: pointer; }
 .logo-title {
-  font-size: 1rem;
+  font-size: 1.1rem;
   font-weight: 900;
-  letter-spacing: 1px;
+  letter-spacing: 1.2px;
   background: linear-gradient(90deg, #38bdf8, #a855f7, #ec4899, #fbbf24);
   background-size: 300% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: titleShimmer 4s linear infinite;
+  animation: titleShimmer 3s linear infinite;
+  text-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
 }
 @keyframes titleShimmer { to { background-position: 300% center; } }
-.logo-sub { font-size: 0.7rem; color: var(--text-dim); font-weight: 800; margin-top: 2px; }
+.logo-sub { font-size: 0.75rem; color: var(--text-dim); font-weight: 800; margin-top: 2px; }
 
 .nav-btns { display: flex; gap: 8px; }
 .icon-btn {
-  background: rgba(30, 41, 59, 0.8);
+  background: rgba(30, 41, 59, 0.9);
   border: 1px solid var(--border-light);
   color: var(--text-main);
   border-radius: 12px;
-  padding: 8px 12px;
-  font-size: 0.8rem;
+  padding: 8px 14px;
+  font-size: 0.85rem;
   font-weight: 900;
   cursor: pointer;
-  transition: transform 0.1s, background 0.2s;
+  transition: transform 0.1s, background 0.2s, box-shadow 0.2s;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
 }
 .icon-btn:active { transform: scale(0.9); }
-.dex-btn { background: linear-gradient(135deg, #2563eb, #7c3aed); border-color: #a78bfa; }
+.dex-btn { background: linear-gradient(135deg, #2563eb, #7c3aed); border-color: #a78bfa; box-shadow: 0 0 15px rgba(124, 58, 237, 0.5); }
 
-.hud-grid { display: grid; grid-template-columns: 1.2fr 1fr 0.8fr 0.8fr; gap: 8px; }
+.hud-grid { display: grid; grid-template-columns: 1.2fr 1fr 0.8fr 0.8fr; gap: 10px; }
 .hud-card {
   background: var(--bg-panel);
   backdrop-filter: var(--glass-blur);
   border: 1px solid var(--border-light);
-  border-radius: 14px;
-  padding: 8px;
+  border-radius: 16px;
+  padding: 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   box-shadow: var(--glass-shadow);
+  position: relative;
+  overflow: hidden;
 }
-.hud-label { font-size: 0.55rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); font-weight: 900; }
-.hud-value { font-size: 1rem; font-weight: 900; margin-top: 2px; font-variant-numeric: tabular-nums; }
-.hud-value.gold { color: var(--gold); text-shadow: 0 0 12px rgba(251, 191, 36, 0.5); }
-.hud-value.green { color: var(--emerald); text-shadow: 0 0 12px rgba(16, 185, 129, 0.5); }
-.hud-value.pink { color: var(--pink); text-shadow: 0 0 12px rgba(236, 72, 153, 0.5); }
-.hud-value.purple { color: var(--purple); text-shadow: 0 0 12px rgba(168, 85, 247, 0.5); }
+.hud-card::before {
+  content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+  opacity: 0.5;
+}
+.hud-label { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 1.2px; color: var(--text-dim); font-weight: 900; }
+.hud-value { font-size: 1.1rem; font-weight: 900; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.hud-value.gold { color: var(--gold); text-shadow: 0 0 15px rgba(251, 191, 36, 0.6); }
+.hud-value.green { color: var(--emerald); text-shadow: 0 0 15px rgba(16, 185, 129, 0.6); }
+.hud-value.pink { color: var(--pink); text-shadow: 0 0 15px rgba(236, 72, 153, 0.6); }
+.hud-value.purple { color: var(--purple); text-shadow: 0 0 15px rgba(168, 85, 247, 0.6); }
 
-/* ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════════════════
    5. PROGRESS BAR
-   ═══════════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════════════════════════ */
 .progress-panel {
   background: var(--bg-panel);
   backdrop-filter: var(--glass-blur);
   border: 1px solid var(--border-light);
-  border-radius: 12px;
-  padding: 8px 12px;
+  border-radius: 14px;
+  padding: 10px 14px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
   box-shadow: var(--glass-shadow);
 }
-.progress-header { display: flex; justify-content: space-between; font-size: 0.7rem; font-weight: 900; color: var(--text-dim); }
-.progress-bar-bg { width: 100%; height: 8px; background: rgba(0, 0, 0, 0.8); border-radius: 99px; overflow: hidden; border: 1px solid var(--border-faint); }
+.progress-header { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 900; color: var(--text-dim); }
+.progress-bar-bg { width: 100%; height: 10px; background: rgba(0, 0, 0, 0.8); border-radius: 99px; overflow: hidden; border: 1px solid var(--border-faint); }
 .progress-bar-fill {
   height: 100%; width: 0%;
   background: linear-gradient(90deg, #38bdf8, #818cf8, #e879f9, #fbbf24);
   background-size: 200% 100%;
   border-radius: 99px;
-  animation: barFlow 2s linear infinite;
+  animation: barFlow 1.5s linear infinite;
   transition: width 0.1s linear;
-  box-shadow: 0 0 10px #38bdf8;
+  box-shadow: 0 0 15px #38bdf8, inset 0 0 5px #fff;
 }
 @keyframes barFlow { to { background-position: 200% 0; } }
 
-/* ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════════════════
    6. ARENA (10x10 Grid)
-   ═══════════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════════════════════════ */
 .arena-frame {
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
   max-height: 48dvh;
   margin: 0 auto;
-  background: linear-gradient(160deg, rgba(15, 23, 42, 0.8), rgba(3, 7, 18, 0.95));
-  border: 2px solid rgba(56, 189, 248, 0.3);
-  border-radius: 20px;
-  padding: 6px;
-  box-shadow: 0 0 40px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(56, 189, 248, 0.1);
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.9), rgba(3, 7, 18, 0.98));
+  border: 2px solid rgba(56, 189, 248, 0.4);
+  border-radius: 24px;
+  padding: 8px;
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.9), inset 0 0 30px rgba(56, 189, 248, 0.15);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -254,10 +263,10 @@ html, body {
 .arena-frame.shake { animation: arenaShake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
 @keyframes arenaShake {
   0%, 100% { transform: translate(0, 0); }
-  20% { transform: translate(-4px, 2px); }
-  40% { transform: translate(4px, -2px); }
-  60% { transform: translate(-2px, -3px); }
-  80% { transform: translate(2px, 3px); }
+  20% { transform: translate(-5px, 3px); }
+  40% { transform: translate(5px, -3px); }
+  60% { transform: translate(-3px, -4px); }
+  80% { transform: translate(3px, 4px); }
 }
 
 .grid-board {
@@ -271,177 +280,195 @@ html, body {
 .tile {
   position: relative;
   background: var(--bg-cell);
-  border-radius: 6px;
+  border-radius: 8px;
   border: 1px solid var(--border-faint);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.7);
   display: flex;
   align-items: center;
   justify-content: center;
   transition: background 0.1s, border-color 0.1s, box-shadow 0.1s, transform 0.1s;
+  will-change: transform, box-shadow;
 }
 .tile.target-swap {
   background: var(--bg-cell-hover);
   border-color: rgba(56, 189, 248, 0.8);
-  box-shadow: inset 0 0 10px rgba(56, 189, 248, 0.6);
+  box-shadow: inset 0 0 15px rgba(56, 189, 248, 0.8);
 }
 .tile.target-merge {
-  background: rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.5);
   border-color: var(--emerald);
-  box-shadow: 0 0 15px rgba(16, 185, 129, 0.8), inset 0 0 10px rgba(16, 185, 129, 0.6);
-  transform: scale(1.1);
-  z-index: 5;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.9), inset 0 0 15px rgba(16, 185, 129, 0.8);
+  transform: scale(1.15);
+  z-index: 10;
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   7. DYNAMISCHE EINHEITEN (Generiert durch JS)
-   ═══════════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════════════════
+   7. DYNAMISCHE EINHEITEN (Das Herzstück)
+   ═══════════════════════════════════════════════════════════════════════════ */
 .unit {
   position: relative;
-  width: 95%; height: 95%;
   display: flex; align-items: center; justify-content: center;
   cursor: grab; touch-action: none;
-  transition: transform 0.15s, opacity 0.15s;
-  /* Der Rest kommt dynamisch aus dem JS! */
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s, filter 0.2s;
+  will-change: transform, opacity, filter;
 }
-.unit.dragging { opacity: 0.2; transform: scale(0.8); }
+.unit.dragging { opacity: 0.2; transform: scale(0.7); filter: grayscale(1); }
+
+.unit-inner {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
 
 .unit-num {
-  font-size: 0.55rem; font-weight: 900; color: #fff;
-  text-shadow: 0 1px 3px #000, 0 0 5px #000;
-  pointer-events: none; z-index: 10;
+  font-size: 0.65rem; font-weight: 900; color: #fff;
+  text-shadow: 0 2px 4px #000, 0 0 8px #000, 0 0 12px rgba(255,255,255,0.8);
+  pointer-events: none; z-index: 20;
   font-family: monospace;
 }
 
-/* ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════════════════
    8. DRAG GHOST
-   ═══════════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════════════════════════ */
 #drag-ghost {
   position: fixed;
-  width: 40px; height: 40px;
+  width: 45px; height: 45px;
   pointer-events: none; z-index: 9999;
   display: none;
-  transform: translate(-50%, -50%) scale(1.3);
-  filter: drop-shadow(0 15px 20px rgba(0, 0, 0, 0.9));
+  transform: translate(-50%, -50%) scale(1.4);
+  filter: drop-shadow(0 20px 25px rgba(0, 0, 0, 0.9));
 }
 #drag-ghost .unit { width: 100% !important; height: 100% !important; }
 
-/* ═══════════════════════════════════════════════════════════════
-   9. SHOP
-   ═══════════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════════════════
+   9. GIGANTISCHER SHOP
+   ═══════════════════════════════════════════════════════════════════════════ */
 .shop-box {
   background: var(--bg-panel);
   backdrop-filter: var(--glass-blur);
   border: 1px solid var(--border-light);
-  border-radius: 16px;
-  padding: 10px;
-  display: flex; flex-direction: column; gap: 8px;
+  border-radius: 20px;
+  padding: 14px;
+  display: flex; flex-direction: column; gap: 12px;
   box-shadow: var(--glass-shadow);
 }
-.shop-head { display: flex; justify-content: space-between; font-size: 0.7rem; font-weight: 900; color: var(--text-dim); text-transform: uppercase; }
-.shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.shop-head { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 900; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; }
+.shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .shop-btn {
-  background: linear-gradient(160deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
-  border: 1px solid rgba(96, 165, 250, 0.3);
-  border-radius: 12px;
-  padding: 10px;
-  display: flex; flex-direction: column; gap: 4px;
+  background: linear-gradient(160deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.98));
+  border: 1px solid rgba(96, 165, 250, 0.4);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex; flex-direction: column; gap: 6px;
   cursor: pointer;
   transition: transform 0.05s, border-color 0.1s, box-shadow 0.2s;
-  touch-action: manipulation; /* Blockiert Zoom bei schnellem Klicken */
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  touch-action: manipulation;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255,255,255,0.1);
 }
-.shop-btn:active { transform: scale(0.95); border-color: var(--gold); box-shadow: 0 0 15px rgba(251, 191, 36, 0.4); }
-.shop-btn.is-disabled { opacity: 0.4; pointer-events: none; border-color: var(--border-faint); }
+.shop-btn:active { transform: scale(0.95); border-color: var(--gold); box-shadow: 0 0 25px rgba(251, 191, 36, 0.6); }
+.shop-btn.is-disabled { opacity: 0.3; pointer-events: none; filter: grayscale(1); }
 .shop-btn-top { display: flex; justify-content: space-between; align-items: center; }
-.shop-btn-title { font-size: 0.8rem; font-weight: 900; }
-.shop-btn-tag { font-size: 0.6rem; font-weight: 900; padding: 2px 6px; border-radius: 4px; background: rgba(56, 189, 248, 0.2); color: var(--cyan); }
-.shop-btn-sub { font-size: 0.65rem; color: var(--text-dim); font-weight: 600; }
-.shop-btn-price { margin-top: 4px; font-size: 0.8rem; font-weight: 900; color: var(--gold); text-shadow: 0 0 10px rgba(251, 191, 36, 0.5); }
+.shop-btn-title { font-size: 0.95rem; font-weight: 900; }
+.shop-btn-tag { font-size: 0.7rem; font-weight: 900; padding: 2px 8px; border-radius: 6px; background: rgba(56, 189, 248, 0.25); color: var(--cyan); }
+.shop-btn-sub { font-size: 0.75rem; color: var(--text-dim); font-weight: 600; }
+.shop-btn-price { margin-top: 6px; font-size: 1rem; font-weight: 900; color: var(--gold); text-shadow: 0 0 12px rgba(251, 191, 36, 0.6); }
 
-/* ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════════════════
    10. MODALS
-   ═══════════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════════════════════════ */
 .modal-backdrop {
   position: fixed; inset: 0;
   background: rgba(2, 4, 10, 0.85);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
   display: none; align-items: center; justify-content: center;
   padding: 20px; z-index: 1000;
 }
 .modal-backdrop.open { display: flex; }
 .modal-card {
-  width: 100%; max-width: 420px; max-height: 85dvh;
+  width: 100%; max-width: 440px; max-height: 85dvh;
   background: var(--bg-panel-heavy);
   border: 1px solid var(--border-light);
-  border-radius: 20px; padding: 20px;
-  display: flex; flex-direction: column; gap: 16px;
+  border-radius: 24px; padding: 24px;
+  display: flex; flex-direction: column; gap: 20px;
   overflow-y: auto;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255,255,255,0.1);
 }
-.modal-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-light); padding-bottom: 10px; }
-.modal-top h2 { font-size: 1.1rem; font-weight: 900; }
+.modal-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-light); padding-bottom: 14px; }
+.modal-top h2 { font-size: 1.2rem; font-weight: 900; }
 
 /* Dex & Achievements */
-.dex-tabs { display: flex; gap: 6px; }
-.dex-tab { flex: 1; padding: 8px; background: rgba(30, 41, 59, 0.8); border: 1px solid var(--border-light); border-radius: 10px; color: var(--text-dim); font-weight: 900; font-size: 0.75rem; cursor: pointer; }
-.dex-tab.active { background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; border-color: #a78bfa; }
-.stats-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: rgba(0, 0, 0, 0.4); border: 1px solid var(--border-faint); border-radius: 12px; padding: 10px; text-align: center; }
-.stats-summary span { display: block; font-size: 0.6rem; color: var(--text-dim); text-transform: uppercase; font-weight: 900; }
-.stats-summary strong { font-size: 0.9rem; color: var(--text-main); }
-.dex-items { display: flex; flex-direction: column; gap: 8px; }
-.dex-card { display: flex; align-items: center; gap: 12px; background: rgba(25, 34, 52, 0.8); border: 1px solid var(--border-light); border-radius: 12px; padding: 10px; }
-.dex-card.locked { opacity: 0.5; }
-.dex-avatar { width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1rem; font-weight: 900; color: #fff; border: 2px solid; }
-.dex-meta h3 { font-size: 0.85rem; font-weight: 900; }
-.dex-meta p { font-size: 0.7rem; color: var(--text-dim); margin-top: 2px; }
-.dex-rarity { font-size: 0.6rem; font-weight: 900; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; background: rgba(255, 255, 255, 0.1); }
+.dex-tabs { display: flex; gap: 8px; }
+.dex-tab { flex: 1; padding: 10px; background: rgba(30, 41, 59, 0.8); border: 1px solid var(--border-light); border-radius: 12px; color: var(--text-dim); font-weight: 900; font-size: 0.8rem; cursor: pointer; transition: all 0.2s; }
+.dex-tab.active { background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; border-color: #a78bfa; box-shadow: 0 0 15px rgba(124, 58, 237, 0.5); }
+.stats-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; background: rgba(0, 0, 0, 0.5); border: 1px solid var(--border-faint); border-radius: 14px; padding: 12px; text-align: center; }
+.stats-summary span { display: block; font-size: 0.65rem; color: var(--text-dim); text-transform: uppercase; font-weight: 900; }
+.stats-summary strong { font-size: 1rem; color: var(--text-main); }
+.dex-items { display: flex; flex-direction: column; gap: 10px; }
+.dex-card { display: flex; align-items: center; gap: 14px; background: rgba(25, 34, 52, 0.9); border: 1px solid var(--border-light); border-radius: 16px; padding: 12px; }
+.dex-card.locked { opacity: 0.4; filter: grayscale(1); }
+.dex-avatar { width: 50px; height: 50px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: 900; color: #fff; border: 2px solid; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+.dex-meta h3 { font-size: 0.95rem; font-weight: 900; }
+.dex-meta p { font-size: 0.75rem; color: var(--text-dim); margin-top: 4px; }
+.dex-rarity { font-size: 0.65rem; font-weight: 900; text-transform: uppercase; padding: 2px 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.1); }
+
+/* Settings & Prestige Tree */
+.setting-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border-faint); }
+.setting-info h3 { font-size: 0.9rem; font-weight: 900; }
+.setting-info p { font-size: 0.75rem; color: var(--text-dim); margin-top: 2px; }
+.toggle-switch { width: 50px; height: 28px; border-radius: 99px; background: rgba(30, 41, 59, 0.9); border: 1px solid var(--border-light); position: relative; cursor: pointer; transition: background 0.2s; flex-shrink: 0; }
+.toggle-switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%; background: #94a3b8; transition: transform 0.2s, background 0.2s; }
+.toggle-switch.on { background: linear-gradient(135deg, #2563eb, #7c3aed); box-shadow: 0 0 10px rgba(124, 58, 237, 0.5); }
+.toggle-switch.on::after { background: #fff; transform: translateX(22px); }
+
+.prestige-box { padding: 20px; background: rgba(168, 85, 247, 0.1); border: 1px solid var(--purple); border-radius: 16px; box-shadow: 0 0 25px rgba(168, 85, 247, 0.2); }
+.prestige-box h3 { color: #d8b4fe; font-size: 1.1rem; margin-bottom: 8px; font-weight: 900; text-align: center; }
+.prestige-box p { font-size: 0.8rem; color: var(--text-dim); margin-bottom: 16px; text-align: center; }
+.prestige-upgrade { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: rgba(0,0,0,0.4); border: 1px solid var(--border-light); border-radius: 10px; margin-bottom: 10px; }
+.prestige-upgrade button { padding: 8px 16px; border-radius: 8px; background: var(--purple); color: #fff; border: none; font-weight: 900; cursor: pointer; }
+.prestige-upgrade button:disabled { background: #333; color: #666; cursor: not-allowed; }
 
 /* Admin */
-#admin-modal .modal-card { border-color: var(--red); box-shadow: 0 0 30px rgba(239, 68, 68, 0.4); }
-.admin-input { width: 100%; padding: 12px; border-radius: 8px; background: rgba(0, 0, 0, 0.6); border: 1px solid var(--red); color: #fff; font-size: 1rem; text-align: center; letter-spacing: 3px; outline: none; margin-bottom: 12px; }
-.admin-btn { width: 100%; padding: 12px; margin-bottom: 10px; background: linear-gradient(135deg, var(--red), #b91c1c); border: none; border-radius: 8px; color: #fff; font-weight: 900; font-size: 0.85rem; cursor: pointer; transition: transform 0.1s; }
+#admin-modal .modal-card { border-color: var(--red); box-shadow: 0 0 40px rgba(239, 68, 68, 0.5); }
+.admin-input { width: 100%; padding: 14px; border-radius: 10px; background: rgba(0, 0, 0, 0.7); border: 1px solid var(--red); color: #fff; font-size: 1.1rem; text-align: center; letter-spacing: 4px; outline: none; margin-bottom: 16px; }
+.admin-btn { width: 100%; padding: 14px; margin-bottom: 12px; background: linear-gradient(135deg, var(--red), #b91c1c); border: none; border-radius: 10px; color: #fff; font-weight: 900; font-size: 0.9rem; cursor: pointer; transition: transform 0.1s; }
 .admin-btn:active { transform: scale(0.95); }
 .admin-btn.green { background: linear-gradient(135deg, var(--emerald), #047857); }
 .admin-btn.blue { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
 
-/* Settings & Prestige */
-.setting-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border-faint); }
-.setting-info h3 { font-size: 0.85rem; font-weight: 900; }
-.setting-info p { font-size: 0.7rem; color: var(--text-dim); }
-.toggle-switch { width: 44px; height: 24px; border-radius: 99px; background: rgba(30, 41, 59, 0.9); border: 1px solid var(--border-light); position: relative; cursor: pointer; transition: background 0.2s; }
-.toggle-switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #94a3b8; transition: transform 0.2s, background 0.2s; }
-.toggle-switch.on { background: linear-gradient(135deg, #2563eb, #7c3aed); }
-.toggle-switch.on::after { background: #fff; transform: translateX(20px); }
-.prestige-box { text-align: center; padding: 15px; background: rgba(168, 85, 247, 0.15); border: 1px solid var(--purple); border-radius: 12px; margin-top: 10px; box-shadow: 0 0 20px rgba(168, 85, 247, 0.2); }
-.prestige-box h3 { color: #d8b4fe; font-size: 1rem; margin-bottom: 5px; font-weight: 900; }
-.prestige-box p { font-size: 0.75rem; color: var(--text-dim); margin-bottom: 12px; }
-
 /* Toast */
 .toast-popup {
-  position: fixed; top: 10px; left: 50%; transform: translateX(-50%) translateY(-120px);
+  position: fixed; top: 15px; left: 50%; transform: translateX(-50%) translateY(-150px);
   background: linear-gradient(135deg, #2563eb, #9333ea, #db2777); color: #fff;
-  padding: 10px 20px; border-radius: 99px; font-size: 0.8rem; font-weight: 900;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8); z-index: 2500; pointer-events: none;
-  white-space: nowrap; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  padding: 12px 24px; border-radius: 99px; font-size: 0.9rem; font-weight: 900;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255,255,255,0.3); z-index: 2500; pointer-events: none;
+  white-space: nowrap; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .toast-popup.show { transform: translateX(-50%) translateY(0); }
 .toast-popup.achievement { background: linear-gradient(135deg, var(--emerald), #047857); }
 .toast-popup.admin { background: linear-gradient(135deg, var(--red), #991b1b); }
 
-/* Animations */
-.anim-spawn { animation: spawnPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+/* ═══════════════════════════════════════════════════════════════════════════
+   11. ANIMATIONEN
+   ═══════════════════════════════════════════════════════════════════════════ */
+.anim-spawn { animation: spawnPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
 @keyframes spawnPop {
-  0% { transform: scale(0) rotate(-45deg); opacity: 0; }
-  70% { transform: scale(1.1) rotate(10deg); opacity: 1; }
-  100% { transform: scale(1) rotate(0); opacity: 1; }
+  0% { transform: scale(0) rotate(-90deg); opacity: 0; filter: brightness(3); }
+  60% { transform: scale(1.2) rotate(15deg); opacity: 1; filter: brightness(2); }
+  100% { transform: scale(1) rotate(0); opacity: 1; filter: brightness(1); }
 }
-.anim-merge { animation: mergeFlash 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.anim-merge { animation: mergeFlash 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
 @keyframes mergeFlash {
-  0% { transform: scale(0.2); filter: brightness(4); }
-  40% { transform: scale(1.4) rotate(15deg); filter: brightness(2); }
-  70% { transform: scale(0.9) rotate(-10deg); filter: brightness(1.5); }
-  100% { transform: scale(1); filter: brightness(1); }
+  0% { transform: scale(0.1); filter: brightness(5) contrast(2); }
+  40% { transform: scale(1.5) rotate(20deg); filter: brightness(3) contrast(1.5); }
+  70% { transform: scale(0.8) rotate(-15deg); filter: brightness(1.5); }
+  100% { transform: scale(1) rotate(0); filter: brightness(1); }
 }
+
+/* Dynamische Keyframes für die Einheiten */
+@keyframes floatUnit { 0% { transform: translateY(0); } 100% { transform: translateY(-4px); } }
+@keyframes spinUnit { 100% { transform: rotate(360deg); } }
+@keyframes pulseUnit { 0% { transform: scale(1); filter: brightness(1); } 100% { transform: scale(1.05); filter: brightness(1.3); } }
+@keyframes megaPulse { 0% { transform: scale(1); filter: brightness(1) drop-shadow(0 0 10px #fff); } 100% { transform: scale(1.15); filter: brightness(2) drop-shadow(0 0 30px #fff); } }
 </style>
 </head>
 <body>
@@ -506,7 +533,7 @@ html, body {
     <div class="grid-board" id="game-grid"></div>
   </main>
 
-  <!-- SHOP -->
+  <!-- GIGANTISCHER SHOP -->
   <section class="shop-box">
     <div class="shop-head">
       <span>🛒 Evolution Shop</span>
@@ -555,13 +582,46 @@ html, body {
   </div>
 </div>
 
-<!-- EINSTELLUNGEN -->
+<!-- EINSTELLUNGEN & PRESTIGE SHOP -->
 <div class="modal-backdrop" id="settings-modal">
   <div class="modal-card">
     <div class="modal-top">
-      <h2>⚙️ Einstellungen</h2>
+      <h2>⚙️ Einstellungen & Prestige</h2>
       <button type="button" class="icon-btn" id="close-settings-btn">✕</button>
     </div>
+    
+    <!-- Prestige Shop -->
+    <div class="prestige-box">
+      <h3>✨ Prestige-Shop</h3>
+      <p>Verfügbare Prestige-Punkte: <strong id="prestige-points-display" style="color:var(--gold); font-size:1.2rem;">0</strong></p>
+      
+      <div class="prestige-upgrade">
+        <div>
+          <h4 style="font-weight:900; font-size:0.85rem;">Auto-Spawn</h4>
+          <p style="font-size:0.65rem; color:var(--text-dim);">Einheiten spawnen automatisch.</p>
+        </div>
+        <button id="buy-autospawn" data-cost="1">Kaufen</button>
+      </div>
+      
+      <div class="prestige-upgrade">
+        <div>
+          <h4 style="font-weight:900; font-size:0.85rem;">Auto-Merge</h4>
+          <p style="font-size:0.65rem; color:var(--text-dim);">Gleiche Einheiten verschmelzen automatisch.</p>
+        </div>
+        <button id="buy-automerge" data-cost="3">Kaufen</button>
+      </div>
+
+      <div class="prestige-upgrade">
+        <div>
+          <h4 style="font-weight:900; font-size:0.85rem;">Auto-Buy</h4>
+          <p style="font-size:0.65rem; color:var(--text-dim);">Kauft Spawn-Turbo automatisch.</p>
+        </div>
+        <button id="buy-autobuy" data-cost="5">Kaufen</button>
+      </div>
+
+      <button class="icon-btn dex-btn" id="do-prestige-btn" style="width:100%; padding:14px; font-size:1rem; margin-top:10px;">Jetzt Prestige ausführen</button>
+    </div>
+
     <div class="setting-row">
       <div class="setting-info"><h3>🔊 Sound</h3><p>Effekte beim Spielen</p></div>
       <div class="toggle-switch on" id="toggle-sound"></div>
@@ -570,17 +630,7 @@ html, body {
       <div class="setting-info"><h3>✨ Partikel</h3><p>Glanz-Effekte</p></div>
       <div class="toggle-switch on" id="toggle-particles"></div>
     </div>
-    <div class="setting-row">
-      <div class="setting-info"><h3>🎬 Reduzierte Animation</h3><p>Akku schonen</p></div>
-      <div class="toggle-switch" id="toggle-motion"></div>
-    </div>
     
-    <div class="prestige-box" id="prestige-box" style="display:none;">
-      <h3>✨ Prestige verfügbar!</h3>
-      <p>Du hast Stufe 100 erreicht. Setze zurück für einen permanenten Einkommens-Bonus.</p>
-      <button class="icon-btn dex-btn" id="do-prestige-btn" style="width:100%; padding:12px; font-size:0.9rem;">Prestige jetzt ausführen</button>
-    </div>
-
     <div class="setting-row" style="margin-top:10px; border-top:1px solid var(--border-light); padding-top:10px;">
       <div class="setting-info"><h3>🗑️ Reset</h3><p>Alles löschen</p></div>
       <button class="icon-btn" id="reset-btn" style="background:var(--red); border-color:#b91c1c;">Reset</button>
@@ -604,7 +654,7 @@ html, body {
       <p style="font-size:0.75rem; color:var(--emerald); margin-bottom:15px; text-align:center;">Zugriff gewährt.</p>
       <button class="admin-btn green" id="admin-money">+1 Milliarde Münzen</button>
       <button class="admin-btn blue" id="admin-max">Alles maximieren</button>
-      <button class="admin-btn" id="admin-prestige">+10 Prestige Level</button>
+      <button class="admin-btn" id="admin-prestige">+10 Prestige Punkte</button>
       <button class="admin-btn" style="background:#333;" id="admin-close">Schließen</button>
     </div>
   </div>
@@ -615,18 +665,18 @@ html, body {
   <div class="modal-card" style="text-align:center">
     <div class="modal-top" style="justify-content:center"><h2>⚡ Willkommen zurück!</h2></div>
     <p style="font-size:0.85rem; color:var(--text-dim); margin:10px 0;">Deine Einheiten haben weitergearbeitet:</p>
-    <div style="font-size:1.6rem; font-weight:900; color:var(--gold); margin-bottom:15px;" id="offline-coins-text">+0 🪙</div>
-    <button type="button" class="icon-btn dex-btn" id="claim-offline-btn" style="width:100%; padding:12px;">Einsammeln</button>
+    <div style="font-size:1.8rem; font-weight:900; color:var(--gold); margin-bottom:15px;" id="offline-coins-text">+0 🪙</div>
+    <button type="button" class="icon-btn dex-btn" id="claim-offline-btn" style="width:100%; padding:14px; font-size:1rem;">Einsammeln</button>
   </div>
 </div>
 
 <script>
-/* ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════════════════
    1. DATEN & KONSTANTEN (100 Einzigartige Stufen)
-   ═══════════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════════════════════════ */
 const MAX_LVL = 100;
 const GRID_SIZE = 100;
-const STORAGE_KEY = "bbe_cosmic_10x10_v2";
+const STORAGE_KEY = "bbe_cosmic_10x10_v3";
 
 const NAMES = [
   "Der Anfang","Erste Schritte","Locken & Style","Hype-Modus","Energie-Boost","Shadow Hoodie","Neon-Puls","Sternenkind","Plasma-Kern","Überladung",
@@ -657,7 +707,7 @@ const RARITIES = [
 const LEVELS = NAMES.map((name, i) => {
   const lvl = i + 1;
   const tier = RARITIES.find(r => lvl <= r.max);
-  const hue = (i * 137.5) % 360; // Goldener Winkel für maximale Farbtrennung
+  const hue = (i * 137.5) % 360; // Goldener Winkel
   const income = Math.floor(Math.pow(1.6, lvl - 1));
   return {
     level: lvl, name, rarity: tier.name, rarityColor: tier.color, hue, income,
@@ -671,7 +721,7 @@ const ACHIEVEMENTS = [
   { id: "m50", icon: "🔬", name: "Forscher", desc: "50 Merges", check: s => s.merges >= 50 },
   { id: "m500", icon: "⚗️", name: "Labor-Meister", desc: "500 Merges", check: s => s.merges >= 500 },
   { id: "m2000", icon: "🧪", name: "Fusions-Legende", desc: "2.000 Merges", check: s => s.merges >= 2000 },
-  { id: "c10", icon: "📦", name: "Sammler", desc: "10 Spaß-Einheiten", check: s => s.crates >= 10 },
+  { id: "c10", icon: "📦", name: "Sammler", desc: "10 Einheiten", check: s => s.crates >= 10 },
   { id: "c200", icon: "🎁", name: "Jäger", desc: "200 Einheiten", check: s => s.crates >= 200 },
   { id: "l10", icon: "⭐", name: "Aufsteiger", desc: "Stufe 10", check: s => s.unlocked >= 10 },
   { id: "l30", icon: "🌟", name: "Sternenkrieger", desc: "Stufe 30", check: s => s.unlocked >= 30 },
@@ -681,13 +731,14 @@ const ACHIEVEMENTS = [
   { id: "p1", icon: "✨", name: "Wiedergeburt", desc: "1x Prestige", check: s => s.prestige >= 1 },
 ];
 
-/* ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════════════════
    2. STATE & INITIALISIERUNG
-   ═══════════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════════════════════════ */
 const defaultState = {
   coins: 200, board: Array(GRID_SIZE).fill(null), unlocked: 1,
   speedLvl: 1, buyCount: 0, spawnAccum: 0, merges: 0, crates: 0,
-  totalCoins: 0, maxCombo: 1, prestige: 0, autoMerge: false,
+  totalCoins: 0, maxCombo: 1, prestige: 0, prestigePoints: 0,
+  autoSpawn: false, autoMerge: false, autoBuy: false,
   sound: true, particles: true, reducedMotion: false,
   unlockedAchievements: [], startTime: Date.now(), lastSave: Date.now()
 };
@@ -703,17 +754,14 @@ function boostCombo() {
   comboTimer = setTimeout(() => { combo = 1.0; updateUI(); }, 4000);
 }
 
-/* ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════════════════
    3. FORMELN & LOGIK
-   ═══════════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════════════════════════ */
 function getPrestigeMult() { return 1 + (state.prestige * 0.5); }
 function spawnInterval() { return Math.max(400, 5000 - (state.speedLvl - 1) * 250); }
 function speedCost() { return Math.floor(200 * Math.pow(3, state.speedLvl - 1)); }
 
-// Auto-Spawn Level: 5 Stufen unter dem Maximum
 function autoSpawnLvl() { return Math.max(1, state.unlocked - 5); }
-
-// Kaufbares Level: 5 Stufen unter dem Maximum
 function buyableLvl() { return Math.max(1, state.unlocked - 5); }
 
 function buyCost() {
@@ -738,15 +786,15 @@ function randomEmptyTile() {
   return empty.length ? empty[Math.floor(Math.random() * empty.length)] : -1;
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   4. DYNAMISCHE CSS-GENERIERUNG FÜR EINHEITEN
-   ═══════════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════════════════
+   4. DYNAMISCHE CSS-GENERIERUNG FÜR EINHEITEN (100% Einzigartig)
+   ═══════════════════════════════════════════════════════════════════════════ */
 function getUnitStyle(lvl) {
   const info = LEVELS[lvl - 1];
   const hue = info.hue;
   
-  // 1. Form (Border-Radius / Clip-Path)
-  let shape = "50%"; // Standard: Kreis
+  // 1. Grundform bestimmen (Modulo 10 für Abwechslung)
+  let shape = "50%"; 
   let clip = "none";
   const mod = lvl % 10;
   
@@ -761,13 +809,13 @@ function getUnitStyle(lvl) {
   else if (mod === 8) { shape = "40% 60% 70% 30% / 40% 50% 60% 50%"; } // Blob 3
   else { shape = "50%"; } // Kreis
 
-  // 2. Farbverlauf (Background)
+  // 2. Farbverlauf (Background) - Wird mit steigendem Level krasser
   let bg = `radial-gradient(circle at 30% 30%, hsl(${hue}, 100%, 80%), hsl(${hue}, 90%, 40%) 60%, hsl(${hue}, 80%, 15%))`;
   if (lvl > 20) bg = `linear-gradient(135deg, hsl(${hue}, 100%, 75%), hsl(${(hue + 60) % 360}, 90%, 50%), hsl(${hue}, 80%, 20%))`;
   if (lvl > 50) bg = `conic-gradient(from 0deg at 50% 50%, hsl(${hue}, 100%, 70%), hsl(${(hue + 120) % 360}, 100%, 70%), hsl(${(hue + 240) % 360}, 100%, 70%), hsl(${hue}, 100%, 70%))`;
   if (lvl > 80) bg = `radial-gradient(circle at 50% 50%, #fff 0%, hsl(${hue}, 100%, 60%) 30%, #000 80%)`;
 
-  // 3. Rahmen & Schatten
+  // 3. Rahmen & Schatten (Aura)
   let border = `1.5px solid hsl(${hue}, 90%, 70%)`;
   let shadow = `0 0 8px hsla(${hue}, 90%, 60%, 0.6), inset 0 2px 4px rgba(255,255,255,0.4), inset 0 -2px 4px rgba(0,0,0,0.6)`;
   
@@ -776,7 +824,7 @@ function getUnitStyle(lvl) {
   if (lvl > 60) shadow = `0 0 20px #fff, 0 0 40px hsl(${hue}, 100%, 50%), inset 0 0 15px hsl(${hue}, 100%, 70%)`;
   if (lvl > 90) shadow = `0 0 30px #fff, 0 0 60px hsl(${hue}, 100%, 50%), inset 0 0 20px #fff`;
 
-  // 4. Animationen (Pulse, Spin, Float)
+  // 4. Animationen
   let anim = "none";
   let size = "95%";
   if (lvl > 15) anim = `pulseUnit 2s ease-in-out infinite alternate`;
@@ -784,7 +832,7 @@ function getUnitStyle(lvl) {
   if (lvl > 65) anim = `spinUnit 4s linear infinite, pulseUnit 1s infinite`;
   if (lvl > 85) {
     anim = `spinUnit 2s linear infinite, megaPulse 0.5s infinite`;
-    size = "105%"; // Überschreitet die Kachel leicht
+    size = "105%"; // Sprengt die Kachel optisch leicht
   }
 
   return `
@@ -796,7 +844,6 @@ function getUnitStyle(lvl) {
     box-shadow: ${shadow};
     animation: ${anim};
     z-index: 10;
-    display: flex; align-items: center; justify-content: center;
   `;
 }
 
@@ -804,13 +851,15 @@ function unitHTML(level, ghostMode = false) {
   const style = getUnitStyle(level);
   return `
     <div class="unit" style="${style}">
-      <span class="unit-num" style="font-size:${level > 99 ? '0.6rem' : '0.55rem'}">${level}</span>
+      <div class="unit-inner">
+        <span class="unit-num" style="font-size:${level > 99 ? '0.65rem' : '0.6rem'}">${level}</span>
+      </div>
     </div>`;
 }
 
-/* ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════════════════
    5. DOM-REFERENZEN
-   ═══════════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════════════════════════ */
 const $ = id => document.getElementById(id);
 const arenaFrame = $("arena-frame");
 const gridEl = $("game-grid");
@@ -836,9 +885,9 @@ const elSpeedTag = $("upgrade-spawn-tag");
 const elSpeedDesc = $("upgrade-spawn-desc");
 const elSpeedCost = $("upgrade-spawn-cost");
 
-/* ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════════════════
    6. HELPER & SOUND
-   ═══════════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════════════════════════ */
 const UNITS = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc"];
 function fmt(n) {
   if (n < 1000) return Math.floor(n).toString();
@@ -867,9 +916,9 @@ const Audio = {
   achievement() { [660, 880, 1100].forEach((n, i) => setTimeout(() => this.tone(n, "triangle", 0.15, 0.1), i * 80)); }
 };
 
-/* ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════════════════
    7. SAVE / LOAD
-   ═══════════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════════════════════════ */
 function save() { state.lastSave = Date.now(); try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
 function load() {
   try {
@@ -894,9 +943,9 @@ function load() {
   } catch (e) {}
 }
 
-/* ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════════════════
    8. CANVAS PARTIKEL ENGINE (Extrem Performant)
-   ═══════════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════════════════════════ */
 const fxCanvas = $("fx-canvas");
 const fxCtx = fxCanvas.getContext("2d");
 let particles = [];
@@ -908,11 +957,11 @@ function spawnParticles(x, y, color, count = 10, isBig = false) {
   if (!state.particles) return;
   for (let i = 0; i < count; i++) {
     const angle = Math.random() * Math.PI * 2;
-    const speed = isBig ? Math.random() * 8 + 4 : Math.random() * 4 + 2;
+    const speed = isBig ? Math.random() * 12 + 6 : Math.random() * 5 + 2;
     particles.push({
       x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
-      life: 1.0, decay: Math.random() * 0.03 + 0.02,
-      size: isBig ? Math.random() * 4 + 2 : Math.random() * 2 + 1,
+      life: 1.0, decay: Math.random() * 0.02 + 0.02,
+      size: isBig ? Math.random() * 5 + 3 : Math.random() * 3 + 1,
       color: color
     });
   }
@@ -923,7 +972,7 @@ function drawParticles() {
   for (let i = particles.length - 1; i >= 0; i--) {
     const p = particles[i];
     p.x += p.vx; p.y += p.vy;
-    p.vy += 0.1; // Schwerkraft
+    p.vy += 0.15; // Schwerkraft
     p.life -= p.decay;
     if (p.life <= 0) { particles.splice(i, 1); continue; }
     
@@ -951,16 +1000,29 @@ function showToast(text, type = "normal") {
   toastTimer = setTimeout(() => elToast.classList.remove("show"), 2500);
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   9. RENDERING & BOARD UPDATE
-   ═══════════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════════════════
+   9. RENDERING & BOARD UPDATE (Optimiert für 60 FPS)
+   ═══════════════════════════════════════════════════════════════════════════ */
 function updateTile(idx) {
   const tile = gridEl.children[idx];
   if (!tile) return;
-  while (tile.firstChild) tile.removeChild(tile.firstChild);
   const d = state.board[idx];
-  if (d && d.type === "creature") {
-    tile.insertAdjacentHTML("beforeend", unitHTML(d.level));
+  
+  if (!d) {
+    tile.innerHTML = ""; return;
+  }
+
+  // Wenn bereits ein Element da ist, aktualisieren wir nur die Styles
+  // Anstatt das DOM komplett neu zu bauen (was zu Rucklern führt)
+  let unit = tile.querySelector(".unit");
+  
+  if (!unit) {
+    tile.innerHTML = unitHTML(d.level);
+  } else {
+    // Nur die Styles und den Text ändern, nicht das DOM zerstören!
+    unit.style.cssText = getUnitStyle(d.level);
+    const num = unit.querySelector(".unit-num");
+    if (num) num.textContent = d.level;
   }
 }
 
@@ -997,11 +1059,21 @@ function updateUI() {
   elSpeedCost.textContent = maxed ? "MAX" : `🪙 ${fmt(sc)}`;
   elSpeedDesc.textContent = maxed ? "Maximum!" : "-0.25s Spawnzeit";
   elSpeedBtn.classList.toggle("is-disabled", !canSpeed);
+
+  // Prestige Shop Update
+  $("prestige-points-display").textContent = state.prestigePoints;
+  $("buy-autospawn").disabled = state.autoSpawn || state.prestigePoints < 1;
+  $("buy-automerge").disabled = state.autoMerge || state.prestigePoints < 3;
+  $("buy-autobuy").disabled = state.autoBuy || state.prestigePoints < 5;
+  
+  $("buy-autospawn").textContent = state.autoSpawn ? "Gekauft" : "1 Punkt";
+  $("buy-automerge").textContent = state.autoMerge ? "Gekauft" : "3 Punkte";
+  $("buy-autobuy").textContent = state.autoBuy ? "Gekauft" : "5 Punkte";
 }
 
-/* ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════════════════
    10. SPIEL LOGIK (Auto Spawn / Merge)
-   ═══════════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════════════════════════ */
 function spawnAutoUnit() {
   const idx = randomEmptyTile();
   if (idx === -1) return;
@@ -1062,9 +1134,9 @@ function resolveDrop(from, to) {
   updateTile(from); updateTile(to); save();
 }
 
-/* ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════════════════
    11. TOUCH / DRAG & DROP
-   ═══════════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════════════════════════ */
 let dragSrc = null, dragTgt = null, dragMoved = false;
 let startX = 0, startY = 0;
 
@@ -1139,9 +1211,9 @@ function onDragEnd() {
   dragSrc = null; dragTgt = null; dragMoved = false;
 }
 
-/* ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════════════════
    12. EVENT LISTENER & SHOP
-   ═══════════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════════════════════════ */
 gridEl.addEventListener("pointerdown", e => {
   const tile = e.target.closest(".tile");
   if (!tile) return;
@@ -1179,9 +1251,9 @@ bindRapidButton(elSpeedBtn, () => {
   Audio.buy(); updateUI(); save();
 });
 
-/* ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════════════════
    13. ACHIEVEMENTS & DEX
-   ═══════════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════════════════════════ */
 function checkAchievements() {
   for (const ach of ACHIEVEMENTS) {
     if (state.unlockedAchievements.includes(ach.id)) continue;
@@ -1243,9 +1315,9 @@ function renderDex() {
   }
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   14. ADMIN PANEL & SETTINGS
-   ═══════════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════════════════
+   14. ADMIN, PRESTIGE & SETTINGS
+   ═══════════════════════════════════════════════════════════════════════════ */
 let adminTapCount = 0, adminTapTimer = null;
 $("admin-trigger").addEventListener("pointerdown", e => {
   e.preventDefault(); adminTapCount++; clearTimeout(adminTapTimer);
@@ -1280,15 +1352,11 @@ $("admin-max").addEventListener("pointerdown", e => {
 });
 
 $("admin-prestige").addEventListener("pointerdown", e => {
-  e.preventDefault(); state.prestige += 10; updateUI(); save(); showToast("+10 Prestige Level", "admin");
+  e.preventDefault(); state.prestigePoints += 10; updateUI(); save(); showToast("+10 Prestige Punkte", "admin");
 });
 
-$("admin-close").addEventListener("pointerdown", e => {
-  e.preventDefault(); $("admin-modal").classList.remove("open");
-});
-$("close-admin-btn").addEventListener("pointerdown", e => {
-  e.preventDefault(); $("admin-modal").classList.remove("open");
-});
+$("admin-close").addEventListener("pointerdown", e => { e.preventDefault(); $("admin-modal").classList.remove("open"); });
+$("close-admin-btn").addEventListener("pointerdown", e => { e.preventDefault(); $("admin-modal").classList.remove("open"); });
 
 $("open-index-btn").addEventListener("pointerdown", e => {
   e.preventDefault(); currentTab = "evolutions"; 
@@ -1308,33 +1376,57 @@ $("open-settings-btn").addEventListener("pointerdown", e => {
   e.preventDefault();
   $("toggle-sound").classList.toggle("on", state.sound);
   $("toggle-particles").classList.toggle("on", state.particles);
-  $("toggle-motion").classList.toggle("on", state.reducedMotion);
-  $("prestige-box").style.display = state.unlocked >= MAX_LVL ? "block" : "none";
+  updateUI();
   $("settings-modal").classList.add("open");
 });
 $("close-settings-btn").addEventListener("pointerdown", e => { e.preventDefault(); $("settings-modal").classList.remove("open"); });
 
 $("toggle-sound").addEventListener("pointerdown", e => { e.preventDefault(); state.sound = !state.sound; $("toggle-sound").classList.toggle("on", state.sound); if(state.sound) Audio.buy(); save(); });
 $("toggle-particles").addEventListener("pointerdown", e => { e.preventDefault(); state.particles = !state.particles; $("toggle-particles").classList.toggle("on", state.particles); save(); });
-$("toggle-motion").addEventListener("pointerdown", e => { e.preventDefault(); state.reducedMotion = !state.reducedMotion; $("toggle-motion").classList.toggle("on", state.reducedMotion); document.body.style.setProperty('--reduced-motion', state.reducedMotion ? 'none' : ''); save(); });
 
 $("sound-btn").addEventListener("pointerdown", e => { e.preventDefault(); state.sound = !state.sound; if(state.sound) Audio.buy(); updateUI(); save(); });
 $("reset-btn").addEventListener("click", () => { if (confirm("Alles löschen?")) { localStorage.removeItem(STORAGE_KEY); location.reload(); } });
 $("claim-offline-btn").addEventListener("pointerdown", e => { e.preventDefault(); $("offline-modal").classList.remove("open"); save(); });
 
+// Prestige Upgrades Kaufen
+$("buy-autospawn").addEventListener("pointerdown", e => {
+  e.preventDefault();
+  if (state.prestigePoints >= 1 && !state.autoSpawn) {
+    state.prestigePoints -= 1; state.autoSpawn = true;
+    Audio.achievement(); updateUI(); save(); showToast("Auto-Spawn freigeschaltet!", "achievement");
+  }
+});
+$("buy-automerge").addEventListener("pointerdown", e => {
+  e.preventDefault();
+  if (state.prestigePoints >= 3 && !state.autoMerge) {
+    state.prestigePoints -= 3; state.autoMerge = true;
+    Audio.achievement(); updateUI(); save(); showToast("Auto-Merge freigeschaltet!", "achievement");
+  }
+});
+$("buy-autobuy").addEventListener("pointerdown", e => {
+  e.preventDefault();
+  if (state.prestigePoints >= 5 && !state.autoBuy) {
+    state.prestigePoints -= 5; state.autoBuy = true;
+    Audio.achievement(); updateUI(); save(); showToast("Auto-Buy freigeschaltet!", "achievement");
+  }
+});
+
 $("do-prestige-btn").addEventListener("pointerdown", e => {
-  e.preventDefault(); state.prestige++; state.coins = 200; state.board = Array(GRID_SIZE).fill(null);
+  e.preventDefault(); 
+  if (state.unlocked < 50) { showToast("Du brauchst mind. Stufe 50!", "admin"); return; }
+  state.prestige++; state.prestigePoints += Math.floor(state.unlocked / 10);
+  state.coins = 200; state.board = Array(GRID_SIZE).fill(null);
   state.unlocked = 1; state.speedLvl = 1; state.buyCount = 0; state.spawnAccum = 0;
   state.merges = 0; state.crates = 0; state.maxCombo = 1; combo = 1.0;
   buildBoard(); updateUI(); save(); $("settings-modal").classList.remove("open");
   showToast(`✨ Prestige x${state.prestige} erreicht!`, "achievement");
 });
 
-/* ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════════════════
    15. GAME LOOP (Ein einziger RAF-Loop für ALLES)
-   ═══════════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════════════════════════ */
 let lastFrame = performance.now();
-let incomeAcc = 0, textAcc = 0, autosaveAcc = 0;
+let incomeAcc = 0, textAcc = 0, autosaveAcc = 0, autoMergeAcc = 0;
 
 function gameLoop(now) {
   let dt = Math.min(100, now - lastFrame);
@@ -1349,7 +1441,7 @@ function gameLoop(now) {
     state.spawnAccum += dt;
     if (state.spawnAccum >= interval) {
       state.spawnAccum = 0;
-      spawnAutoUnit();
+      spawnAutoUnit(); // Spawnt jetzt direkt die Einheit, keine Kisten mehr!
     }
     
     textAcc += dt;
@@ -1382,16 +1474,39 @@ function gameLoop(now) {
     }
   }
 
-  // 4. Auto-Save
+  // 4. Auto-Merge (Throttled für 60 FPS)
+  if (state.autoMerge && autoMergeAcc >= 150) {
+    autoMergeAcc = 0;
+    let merged = false;
+    for (let i = 0; i < GRID_SIZE; i++) {
+      if (!state.board[i] || state.board[i].type !== "creature") continue;
+      const lvl = state.board[i].level;
+      for (let j = i + 1; j < GRID_SIZE; j++) {
+        if (state.board[j] && state.board[j].type === "creature" && state.board[j].level === lvl && lvl < MAX_LVL) {
+          resolveDrop(j, i); merged = true; break;
+        }
+      }
+      if (merged) break;
+    }
+  }
+  autoMergeAcc += dt;
+
+  // 5. Auto-Buy (Kisten Turbo)
+  if (state.autoBuy && state.coins >= speedCost() && spawnInterval() > 400) {
+    state.coins -= speedCost(); state.speedLvl++;
+    Audio.buy(); updateUI();
+  }
+
+  // 6. Auto-Save
   autosaveAcc += dt;
   if (autosaveAcc >= 15000) { autosaveAcc = 0; save(); }
 
   requestAnimationFrame(gameLoop);
 }
 
-/* ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════════════════
    16. HINTERGRUND CANVAS (Sterne)
-   ═══════════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════════════════════════ */
 const bgCanvas = $("bg-canvas");
 const bgCtx = bgCanvas.getContext("2d");
 let bgStars = [], bgShooters = [];
@@ -1431,9 +1546,9 @@ function drawBg() {
   requestAnimationFrame(drawBg);
 }
 
-/* ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════════════════
    17. INITIALISIERUNG & ANTI-ZOOM
-   ═══════════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════════════════════════ */
 document.addEventListener("gesturestart", e => e.preventDefault());
 document.addEventListener("dblclick", e => e.preventDefault());
 

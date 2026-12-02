@@ -423,7 +423,7 @@ body.mode-desktop .kbd-hint {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-7. DYNAMISCHE EINHEITEN (Leichtgewichtig für 60 FPS auf Mobile)
+7. DYNAMISCHE EINHEITEN & QUANTEN-AUFWERTUNG FÜR NACHZÜGLER
    ═══════════════════════════════════════════════════════════════════════════ */
 .unit {
   position: relative;
@@ -436,6 +436,27 @@ body.mode-desktop .kbd-hint {
 }
 .unit:active { cursor: grabbing; }
 .unit.dragging { opacity: 0.22; transform: scale(0.75); }
+
+/* Markierung für Nachzügler unter dem aktuellen Spawn-Level (Doppeltipp = +1 Stufe) */
+.unit.can-catchup::after {
+  content: "▲";
+  position: absolute;
+  top: -3px;
+  right: -2px;
+  font-size: 0.44rem;
+  line-height: 1;
+  color: #38bdf8;
+  background: rgba(2, 6, 18, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.85);
+  border-radius: 99px;
+  padding: 1px 2.5px;
+  z-index: 25;
+  pointer-events: none;
+}
+.unit.can-catchup .unit-inner {
+  border-style: dashed;
+  border-color: #7dd3fc;
+}
 
 .unit-inner {
   width: 100%; height: 100%;
@@ -483,9 +504,10 @@ body.mode-desktop .kbd-hint {
   filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.85));
 }
 #drag-ghost .unit { width: 100% !important; height: 100% !important; }
+#drag-ghost .unit::after { display: none; }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-9. SHOP & SOFORT-MERGE (Touch-optimiert)
+9. SHOP, SPAWN-LEVEL-REGLER & KASKADEN-MERGE
    ═══════════════════════════════════════════════════════════════════════════ */
 .shop-box {
   background: var(--bg-panel);
@@ -501,7 +523,28 @@ body.mode-desktop .kbd-hint {
   font-size: 0.72rem; font-weight: 900; color: var(--text-dim);
   text-transform: uppercase; letter-spacing: 0.8px;
 }
-.shop-head span:last-child {
+.spawn-level-stepper {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.stepper-btn {
+  width: 24px;
+  height: 22px;
+  border-radius: 7px;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  background: rgba(30, 41, 59, 0.95);
+  color: var(--gold);
+  font-size: 0.68rem;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.stepper-btn:active:not(:disabled) { transform: scale(0.9); }
+.stepper-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.spawn-lvl-pill {
   color: var(--gold);
   background: rgba(251, 191, 36, 0.14);
   border: 1px solid rgba(251, 191, 36, 0.3);
@@ -533,6 +576,18 @@ body.mode-desktop .kbd-hint {
 }
 .shop-btn.instant-merge-btn .shop-btn-price {
   color: var(--emerald-bright);
+}
+.shop-btn.catchup-mode {
+  border-color: rgba(56, 189, 248, 0.7);
+  background: linear-gradient(160deg, rgba(12, 74, 110, 0.78), rgba(13, 20, 36, 0.98));
+}
+.shop-btn.catchup-mode .shop-btn-tag {
+  background: rgba(56, 189, 248, 0.24);
+  color: #bae6fd;
+  border-color: rgba(56, 189, 248, 0.45);
+}
+.shop-btn.catchup-mode .shop-btn-price {
+  color: #7dd3fc;
 }
 .shop-btn:active:not(.is-disabled) { transform: scale(0.95); border-color: var(--gold); }
 .shop-btn.is-disabled { opacity: 0.38; pointer-events: none; filter: grayscale(0.85); }
@@ -892,7 +947,7 @@ body.mode-desktop .kbd-hint {
   <section class="progress-panel">
     <div class="progress-header">
       <span id="spawn-progress-label">⚡ Auto-Spawn erscheint in</span>
-      <span id="spawn-timer-text">4.0s</span>
+      <span id="spawn-timer-text">3.5s</span>
     </div>
     <div class="progress-bar-bg">
       <div class="progress-bar-fill" id="spawn-progress"></div>
@@ -908,7 +963,11 @@ body.mode-desktop .kbd-hint {
   <section class="shop-box">
     <div class="shop-head">
       <span>🛒 Evolution Shop</span>
-      <span id="spawn-lvl-text">Spawn: Lv. 1</span>
+      <div class="spawn-level-stepper">
+        <button type="button" class="stepper-btn" id="spawn-lvl-down-btn" title="Spawn-Stufe senken">◀</button>
+        <span class="spawn-lvl-pill" id="spawn-lvl-text">Spawn: Lv. 1</span>
+        <button type="button" class="stepper-btn" id="spawn-lvl-up-btn" title="Spawn-Stufe erhöhen">▶</button>
+      </div>
     </div>
     <div class="shop-grid">
       <div class="shop-btn" id="buy-creature-btn">
@@ -921,7 +980,7 @@ body.mode-desktop .kbd-hint {
       </div>
       <div class="shop-btn instant-merge-btn" id="instant-merge-btn">
         <div class="shop-btn-top">
-          <span class="shop-btn-title">Merge <span class="kbd-hint">[M]</span></span>
+          <span class="shop-btn-title" id="instant-merge-title">Merge <span class="kbd-hint">[M]</span></span>
           <span class="shop-btn-tag" id="instant-merge-tag">1x Paar</span>
         </div>
         <span class="shop-btn-sub" id="instant-merge-sub">Sofort fusionieren</span>
@@ -932,8 +991,8 @@ body.mode-desktop .kbd-hint {
           <span class="shop-btn-title">Turbo <span class="kbd-hint">[T]</span></span>
           <span class="shop-btn-tag" id="upgrade-spawn-tag">LV.1</span>
         </div>
-        <span class="shop-btn-sub" id="upgrade-spawn-desc">3.5s → 3.0s</span>
-        <span class="shop-btn-price" id="upgrade-spawn-cost">🪙 200</span>
+        <span class="shop-btn-sub" id="upgrade-spawn-desc">3.5s → 3.1s</span>
+        <span class="shop-btn-price" id="upgrade-spawn-cost">🪙 150</span>
       </div>
     </div>
   </section>
@@ -975,7 +1034,7 @@ body.mode-desktop .kbd-hint {
       <div class="control-mode-grid">
         <button type="button" class="control-choice-btn active" id="mode-touch-btn" data-mode="touch">
           <span>📱 Handy & Tablet</span>
-          <span class="sub">Touch-Drag & Tippen</span>
+          <span class="sub">Touch-Drag & Doppeltipp</span>
         </button>
         <button type="button" class="control-choice-btn" id="mode-desktop-btn" data-mode="desktop">
           <span>🖱️ Maus & Tastatur</span>
@@ -999,8 +1058,8 @@ body.mode-desktop .kbd-hint {
       
       <div class="prestige-upgrade">
         <div>
-          <h4 style="font-weight:900; font-size:0.84rem;">Auto-Merge</h4>
-          <p style="font-size:0.66rem; color:var(--text-dim);">Gleiche Einheiten verschmelzen automatisch.</p>
+          <h4 style="font-weight:900; font-size:0.84rem;">Auto-Merge & Aufhol-Boost</h4>
+          <p style="font-size:0.66rem; color:var(--text-dim);">Fusioniert Paare & wertet Nachzügler auf.</p>
         </div>
         <button type="button" id="buy-automerge" data-cost="3">Kaufen (3)</button>
       </div>
@@ -1174,6 +1233,7 @@ function createDefaultState() {
   return {
     coins: 100,
     spawnLevel: 1,
+    maxSpawnLevel: 1,
     spawnTurboLvl: 1,
     spawnTimer: 0,
     highestLevel: 1,
@@ -1211,11 +1271,18 @@ function sanitizeImportedState(parsed) {
     return Math.min(max, Math.max(min, n));
   };
 
+  const spawnLvl = Math.round(safeNum(parsed.spawnLevel, base.spawnLevel, 1, MAX_LVL));
+  const maxSpawnLvl = Math.max(
+    spawnLvl,
+    Math.round(safeNum(parsed.maxSpawnLevel, spawnLvl, 1, MAX_LVL))
+  );
+
   const merged = {
     ...base,
     ...parsed,
     coins: safeNum(parsed.coins, base.coins, 0, 1e18),
-    spawnLevel: Math.round(safeNum(parsed.spawnLevel, base.spawnLevel, 1, MAX_LVL)),
+    spawnLevel: spawnLvl,
+    maxSpawnLevel: maxSpawnLvl,
     spawnTurboLvl: Math.round(safeNum(parsed.spawnTurboLvl, base.spawnTurboLvl, 1, 50)),
     spawnTimer: safeNum(parsed.spawnTimer, 0, 0, 60),
     highestLevel: Math.round(safeNum(parsed.highestLevel, base.highestLevel, 1, MAX_LVL)),
@@ -1631,6 +1698,11 @@ function getSpawnTurboCost() {
   return Math.floor(150 * Math.pow(1.8, state.spawnTurboLvl - 1));
 }
 
+function getCatchupCost(lvl) {
+  const inc = (LEVELS[Math.max(0, lvl - 1)] || LEVELS[0]).income;
+  return Math.max(15, Math.floor(inc * 2.2));
+}
+
 function findMergeablePair() {
   for (let i = 0; i < GRID_SIZE; i++) {
     const lvlA = state.grid[i];
@@ -1644,10 +1716,32 @@ function findMergeablePair() {
   return null;
 }
 
+/* Findet die niedrigste zurückgebliebene Einheit unter state.spawnLevel */
+function findLowestStraggler() {
+  let bestIdx = -1;
+  let bestLvl = Infinity;
+  for (let i = 0; i < GRID_SIZE; i++) {
+    const lvl = state.grid[i];
+    if (lvl && lvl < state.spawnLevel && lvl < bestLvl) {
+      bestLvl = lvl;
+      bestIdx = i;
+    }
+  }
+  return bestIdx !== -1 ? [bestIdx, bestLvl] : null;
+}
+
 function getInstantMergeCost(pairLevel = null) {
   const pair = findMergeablePair();
-  const lvl = pairLevel || (pair ? pair[2] : state.spawnLevel);
-  const inc = (LEVELS[Math.max(0, lvl - 1)] || LEVELS[0]).income;
+  if (pair) {
+    const lvl = pairLevel || pair[2];
+    const inc = (LEVELS[Math.max(0, lvl - 1)] || LEVELS[0]).income;
+    return Math.max(40, Math.floor(inc * 3.5));
+  }
+  const straggler = findLowestStraggler();
+  if (straggler) {
+    return getCatchupCost(straggler[1]);
+  }
+  const inc = (LEVELS[Math.max(0, state.spawnLevel - 1)] || LEVELS[0]).income;
   return Math.max(40, Math.floor(inc * 3.5));
 }
 
@@ -1682,8 +1776,9 @@ function showToast(msg, variant = "") {
 
 function createUnitElement(level, animClass = "") {
   const info = LEVELS[level - 1] || LEVELS[0];
+  const isStraggler = level < state.spawnLevel;
   const unit = document.createElement("div");
-  unit.className = `unit ${info.tierClass} ${animClass}`.trim();
+  unit.className = `unit ${info.tierClass} ${isStraggler ? "can-catchup" : ""} ${animClass}`.trim();
   unit.style.setProperty("--unit-color", info.color);
   unit.dataset.level = String(level);
 
@@ -1719,10 +1814,11 @@ function buildGridBoard() {
 function renderGrid(highlightIndex = null, animType = "") {
   for (let i = 0; i < GRID_SIZE; i++) {
     const lvl = state.grid[i];
-    if (renderedGridCache[i] === lvl && highlightIndex !== i) {
+    const cacheSig = lvl ? `${lvl}_${lvl < state.spawnLevel ? 1 : 0}` : null;
+    if (renderedGridCache[i] === cacheSig && highlightIndex !== i) {
       continue;
     }
-    renderedGridCache[i] = lvl;
+    renderedGridCache[i] = cacheSig;
     const tile = tileElements[i];
     tile.innerHTML = "";
     if (lvl) {
@@ -1749,9 +1845,13 @@ const dom = {
   spawnTimerText: document.getElementById("spawn-timer-text"),
   spawnProgress: document.getElementById("spawn-progress"),
   spawnLvlText: document.getElementById("spawn-lvl-text"),
+  spawnLvlDownBtn: document.getElementById("spawn-lvl-down-btn"),
+  spawnLvlUpBtn: document.getElementById("spawn-lvl-up-btn"),
   buyTag: document.getElementById("buy-creature-tag"),
   buyCost: document.getElementById("buy-creature-cost"),
+  mergeTitle: document.getElementById("instant-merge-title"),
   mergeTag: document.getElementById("instant-merge-tag"),
+  mergeSub: document.getElementById("instant-merge-sub"),
   mergeCost: document.getElementById("instant-merge-cost"),
   turboTag: document.getElementById("upgrade-spawn-tag"),
   turboDesc: document.getElementById("upgrade-spawn-desc"),
@@ -1793,6 +1893,7 @@ function updateHUD(force = false) {
   const creatureCost = getCreatureCost();
   const turboCost = getSpawnTurboCost();
   const pair = findMergeablePair();
+  const straggler = !pair ? findLowestStraggler() : null;
   const mergeCost = getInstantMergeCost(pair ? pair[2] : null);
   const interval = getSpawnInterval();
   const nextInterval = Math.max(0.4, +(3.5 - state.spawnTurboLvl * 0.35).toFixed(2));
@@ -1826,19 +1927,37 @@ function updateHUD(force = false) {
   }
 
   setTextIfChanged("spawnLvl", dom.spawnLvlText, `Spawn: Lv. ${state.spawnLevel}`);
+  dom.spawnLvlDownBtn.disabled = state.spawnLevel <= 1;
+  dom.spawnLvlUpBtn.disabled = state.spawnLevel >= state.maxSpawnLevel;
+
   setTextIfChanged("buyTag", dom.buyTag, `Lv.${state.spawnLevel}`);
   setTextIfChanged("buyCost", dom.buyCost, `🪙 ${formatNumber(creatureCost)}`);
 
-  setTextIfChanged("mergeTag", dom.mergeTag, pair ? `Lv.${pair[2]}→${pair[2] + 1}` : "Kein Paar");
-  setTextIfChanged("mergeCost", dom.mergeCost, `🪙 ${formatNumber(mergeCost)}`);
+  if (pair) {
+    dom.mergeBtn.classList.remove("catchup-mode");
+    setTextIfChanged("mergeTag", dom.mergeTag, `Lv.${pair[2]}→${pair[2] + 1}`);
+    setTextIfChanged("mergeSub", dom.mergeSub, "Sofort fusionieren");
+    setTextIfChanged("mergeCost", dom.mergeCost, `🪙 ${formatNumber(mergeCost)}`);
+  } else if (straggler) {
+    dom.mergeBtn.classList.add("catchup-mode");
+    setTextIfChanged("mergeTag", dom.mergeTag, `▲ Lv.${straggler[1]}→${straggler[1] + 1}`);
+    setTextIfChanged("mergeSub", dom.mergeSub, "Nachzügler aufwerten");
+    setTextIfChanged("mergeCost", dom.mergeCost, `🪙 ${formatNumber(mergeCost)}`);
+  } else {
+    dom.mergeBtn.classList.remove("catchup-mode");
+    setTextIfChanged("mergeTag", dom.mergeTag, "Kein Paar");
+    setTextIfChanged("mergeSub", dom.mergeSub, "Sofort fusionieren");
+    setTextIfChanged("mergeCost", dom.mergeCost, `🪙 ${formatNumber(mergeCost)}`);
+  }
 
   setTextIfChanged("turboTag", dom.turboTag, interval <= 0.4 ? "MAX" : `LV.${state.spawnTurboLvl}`);
   setTextIfChanged("turboDesc", dom.turboDesc, interval <= 0.4 ? "Max. Tempo (0.4s)" : `${interval.toFixed(1)}s → ${nextInterval.toFixed(1)}s`);
   setTextIfChanged("turboCost", dom.turboCost, interval <= 0.4 ? "MAXIMAL" : `🪙 ${formatNumber(turboCost)}`);
 
   const hasEmpty = state.grid.some(v => v === null);
+  const canMergeOrCatchup = Boolean(pair || straggler);
   dom.buyBtn.classList.toggle("is-disabled", state.coins < creatureCost || !hasEmpty);
-  dom.mergeBtn.classList.toggle("is-disabled", !pair || state.coins < mergeCost);
+  dom.mergeBtn.classList.toggle("is-disabled", !canMergeOrCatchup || state.coins < mergeCost);
   dom.turboBtn.classList.toggle("is-disabled", state.coins < turboCost || interval <= 0.4);
 
   setTextIfChanged("pPoints", dom.prestigePoints, String(state.prestigePoints));
@@ -1858,7 +1977,7 @@ function updateHUD(force = false) {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-5. SPAWN, MERGE, FEVER, METEOREN, ERFOLGE & DRAG-AND-DROP
+5. SPAWN, MERGE, QUANTEN-AUFWERTUNG, FEVER, METEOREN & DRAG-AND-DROP
    ═══════════════════════════════════════════════════════════════════════════ */
 function checkProgressAndAchievements(newLevel = null) {
   let isNew = false;
@@ -1995,6 +2114,43 @@ function spawnCreature(level = state.spawnLevel, countAsCrate = true) {
   return true;
 }
 
+/* Quanten-Aufwertung für zurückgebliebene Einheiten unter state.spawnLevel */
+function promoteStragglerUnit(idx, isFreeAuto = false) {
+  const lvl = state.grid[idx];
+  if (!lvl || lvl >= state.spawnLevel || lvl >= MAX_LVL) return false;
+
+  const cost = getCatchupCost(lvl);
+  if (!isFreeAuto && state.coins < cost) {
+    showToast(`Zu wenig Münzen (${formatNumber(cost)} 🪙 nötig)`);
+    return false;
+  }
+
+  if (!isFreeAuto) {
+    state.coins -= cost;
+  }
+  const nextLvl = lvl + 1;
+  state.grid[idx] = nextLvl;
+  state.merges += 1;
+
+  const isNew = checkProgressAndAchievements(nextLvl);
+  renderGrid(idx, "anim-merge");
+
+  const rect = tileElements[idx].getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  const unitColor = LEVELS[nextLvl - 1].color;
+
+  spawnShockwave(cx, cy, "#38bdf8", 74, 2.5);
+  spawnParticles(cx, cy, unitColor, 14, 1.1);
+  spawnFloatingText(cx, cy - 10, `▲ Lv.${nextLvl}`, "#7dd3fc", 1.05, -1.4);
+  playMergeChord(nextLvl, state.combo, isNew);
+
+  if (!isFreeAuto) {
+    showToast(`Nachzügler auf Lv. ${nextLvl} aufgewertet! (-${formatNumber(cost)} 🪙)`);
+  }
+  return true;
+}
+
 function performMerge(fromIdx, toIdx) {
   const lvlA = state.grid[fromIdx];
   const lvlB = state.grid[toIdx];
@@ -2036,8 +2192,14 @@ function performMerge(fromIdx, toIdx) {
 
 function tryAutoMerge() {
   const pair = findMergeablePair();
-  if (!pair) return false;
-  return performMerge(pair[0], pair[1]);
+  if (pair) {
+    return performMerge(pair[0], pair[1]);
+  }
+  const straggler = findLowestStraggler();
+  if (straggler) {
+    return promoteStragglerUnit(straggler[0], true);
+  }
+  return false;
 }
 
 function activateCosmicFever() {
@@ -2058,10 +2220,15 @@ function activateCosmicFever() {
   saveState();
 }
 
-/* Drag & Drop (Touch- & Maus-optimiert) */
+/* Drag & Drop + Doppeltipp für Quanten-Aufwertung */
 let dragSourceIdx = null;
 let dragHoverIdx = null;
 let activePointerId = null;
+let dragStartX = 0;
+let dragStartY = 0;
+let dragMoved = false;
+let lastTapIdx = null;
+let lastTapTime = 0;
 const dragGhost = document.getElementById("drag-ghost");
 
 function clearTileHighlights() {
@@ -2094,6 +2261,9 @@ function attachDragListeners(unitEl, idx) {
     dragSourceIdx = idx;
     dragHoverIdx = null;
     activePointerId = e.pointerId;
+    dragStartX = e.clientX;
+    dragStartY = e.clientY;
+    dragMoved = false;
     unitEl.classList.add("dragging");
 
     dragGhost.innerHTML = "";
@@ -2108,6 +2278,15 @@ function attachDragListeners(unitEl, idx) {
 window.addEventListener("pointermove", (e) => {
   if (dragSourceIdx === null) return;
   if (activePointerId !== null && e.pointerId !== activePointerId) return;
+
+  if (!dragMoved) {
+    const dx = e.clientX - dragStartX;
+    const dy = e.clientY - dragStartY;
+    if (dx * dx + dy * dy > 36) {
+      dragMoved = true;
+    }
+  }
+
   updateDragGhost(e.clientX, e.clientY);
 
   const targetIdx = getTileIndexAtPoint(e.clientX, e.clientY);
@@ -2133,6 +2312,7 @@ function finishDrag(e) {
 
   const fromIdx = dragSourceIdx;
   const toIdx = dragHoverIdx;
+  const wasTap = !dragMoved && (toIdx === null || toIdx === fromIdx);
 
   dragSourceIdx = null;
   dragHoverIdx = null;
@@ -2144,6 +2324,29 @@ function finishDrag(e) {
   const srcTileUnit = tileElements[fromIdx] && tileElements[fromIdx].querySelector(".unit");
   if (srcTileUnit) srcTileUnit.classList.remove("dragging");
 
+  if (wasTap) {
+    const now = performance.now();
+    const tappedLvl = state.grid[fromIdx];
+    if (tappedLvl && tappedLvl < state.spawnLevel) {
+      if (lastTapIdx === fromIdx && (now - lastTapTime) < 420) {
+        lastTapIdx = null;
+        lastTapTime = 0;
+        if (promoteStragglerUnit(fromIdx, false)) {
+          updateHUD();
+          saveState();
+        }
+        return;
+      } else {
+        lastTapIdx = fromIdx;
+        lastTapTime = now;
+        const cost = getCatchupCost(tappedLvl);
+        showToast(`Doppeltipp zum Aufwerten auf Lv.${tappedLvl + 1} (🪙 ${formatNumber(cost)})`);
+      }
+    }
+    return;
+  }
+
+  lastTapIdx = null;
   if (toIdx !== null && toIdx !== fromIdx) {
     const srcLvl = state.grid[fromIdx];
     const dstLvl = state.grid[toIdx];
@@ -2171,6 +2374,20 @@ window.addEventListener("pointercancel", finishDrag);
 /* ═══════════════════════════════════════════════════════════════════════════
 6. SHOP, PRESTIGE, LEXIKON, EINSTELLUNGEN & ADMIN
    ═══════════════════════════════════════════════════════════════════════════ */
+function adjustSpawnLevel(delta) {
+  const next = Math.min(state.maxSpawnLevel, Math.max(1, state.spawnLevel + delta));
+  if (next === state.spawnLevel) return;
+  state.spawnLevel = next;
+  renderGrid();
+  updateHUD(true);
+  saveState();
+  playTone(420 + delta * 60, "sine", 0.07, 0.05);
+  showToast(`Spawn-Stufe auf Lv. ${state.spawnLevel} eingestellt`);
+}
+
+document.getElementById("spawn-lvl-down-btn").addEventListener("click", () => adjustSpawnLevel(-1));
+document.getElementById("spawn-lvl-up-btn").addEventListener("click", () => adjustSpawnLevel(1));
+
 function buyCreatureAction() {
   const cost = getCreatureCost();
   if (state.coins < cost) return;
@@ -2179,8 +2396,10 @@ function buyCreatureAction() {
     return;
   }
   state.coins -= cost;
-  if (state.crates % 4 === 0 && state.spawnLevel < MAX_LVL) {
-    state.spawnLevel += 1;
+  if (state.crates % 4 === 0 && state.spawnLevel === state.maxSpawnLevel && state.maxSpawnLevel < MAX_LVL) {
+    state.maxSpawnLevel += 1;
+    state.spawnLevel = state.maxSpawnLevel;
+    renderGrid();
   }
   updateHUD();
   saveState();
@@ -2188,16 +2407,26 @@ function buyCreatureAction() {
 
 function instantMergeAction() {
   const pair = findMergeablePair();
-  if (!pair) {
-    showToast("Kein passendes Paar auf dem Feld!");
+  if (pair) {
+    const cost = getInstantMergeCost(pair[2]);
+    if (state.coins < cost) return;
+    state.coins -= cost;
+    performMerge(pair[0], pair[1]);
+    updateHUD();
+    saveState();
     return;
   }
-  const cost = getInstantMergeCost(pair[2]);
-  if (state.coins < cost) return;
-  state.coins -= cost;
-  performMerge(pair[0], pair[1]);
-  updateHUD();
-  saveState();
+
+  const straggler = findLowestStraggler();
+  if (straggler) {
+    if (promoteStragglerUnit(straggler[0], false)) {
+      updateHUD();
+      saveState();
+    }
+    return;
+  }
+
+  showToast("Kein passendes Paar auf dem Feld!");
 }
 
 function upgradeTurboAction() {
@@ -2269,6 +2498,7 @@ document.getElementById("do-prestige-btn").addEventListener("click", () => {
   state.prestiges += 1;
   state.coins = 100;
   state.spawnLevel = 1;
+  state.maxSpawnLevel = 1;
   state.spawnTurboLvl = 1;
   state.spawnTimer = 0;
   state.combo = 1.0;
@@ -2299,7 +2529,7 @@ document.getElementById("buy-automerge").addEventListener("click", () => {
   state.upgrades.autoMerge = true;
   updateHUD(true);
   saveState();
-  showToast("Auto-Merge freigeschaltet!");
+  showToast("Auto-Merge & Aufhol-Boost freigeschaltet!");
 });
 
 document.getElementById("buy-autobuy").addEventListener("click", () => {
@@ -2607,7 +2837,8 @@ document.getElementById("admin-money").addEventListener("click", () => {
 
 document.getElementById("admin-max").addEventListener("click", () => {
   state.coins += 1e12;
-  state.spawnLevel = Math.min(MAX_LVL, state.spawnLevel + 10);
+  state.maxSpawnLevel = Math.min(MAX_LVL, state.maxSpawnLevel + 10);
+  state.spawnLevel = state.maxSpawnLevel;
   state.spawnTurboLvl = Math.min(20, state.spawnTurboLvl + 5);
   state.unlocked = MAX_LVL;
   state.highestLevel = MAX_LVL;
@@ -2615,6 +2846,7 @@ document.getElementById("admin-max").addEventListener("click", () => {
     spawnCreature(Math.min(MAX_LVL, state.spawnLevel), false);
   }
   checkProgressAndAchievements(MAX_LVL);
+  renderGrid();
   updateHUD(true);
   saveState();
   showToast("Fortschritt maximiert!", "admin");
@@ -2723,7 +2955,7 @@ function gameLoop(now) {
     }
   }
 
-  // Auto-Spawn Timer (läuft jetzt immer aktiv, Turbo verkürzt die Zeit direkt!)
+  // Auto-Spawn Timer
   const interval = getSpawnInterval();
   state.spawnTimer += dt;
   if (state.spawnTimer >= interval) {
@@ -2761,7 +2993,6 @@ function gameLoop(now) {
     saveState();
   }
 
-  // Fortschrittsbalken jedes Frame flüssig aktualisieren, HUD-Texte 10x/Sekunde
   updateProgressUI();
   hudSyncAccumulator += dt;
   if (hudSyncAccumulator >= 0.1) {

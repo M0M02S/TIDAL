@@ -2,29 +2,28 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#02040a">
 <title>Big Bang Evolution – Cosmic Masterpiece</title>
 <style>
 /* ═══════════════════════════════════════════════════════════════════════════
-1. SYSTEM VARIABLEN & RESET
+1. SYSTEM VARIABLEN & 0%-ZOOM-SPERRE
    ═══════════════════════════════════════════════════════════════════════════ */
 :root {
   --bg-deep: #02040a;
-  --bg-midnight: #050914;
-  --bg-panel: rgba(11, 17, 34, 0.84);
-  --bg-panel-elevated: rgba(16, 25, 48, 0.92);
-  --bg-panel-heavy: rgba(6, 10, 22, 0.97);
-  --bg-cell: rgba(18, 28, 48, 0.72);
-  --bg-cell-alt: rgba(23, 35, 58, 0.78);
-  --bg-cell-hover: rgba(42, 68, 114, 0.88);
-  
+  --bg-midnight: #060b18;
+  --bg-panel: rgba(10, 17, 36, 0.86);
+  --bg-panel-elevated: rgba(17, 27, 54, 0.94);
+  --bg-panel-heavy: rgba(6, 10, 22, 0.98);
+  --bg-cell: rgba(15, 24, 44, 0.76);
+  --bg-cell-hover: rgba(38, 64, 110, 0.9);
+
   --border-light: rgba(255, 255, 255, 0.16);
-  --border-accent: rgba(56, 189, 248, 0.38);
+  --border-accent: rgba(56, 189, 248, 0.42);
   --border-faint: rgba(255, 255, 255, 0.07);
-  
+
   --gold: #fbbf24;
   --gold-bright: #fef08a;
   --gold-deep: #d97706;
@@ -36,16 +35,16 @@
   --purple-bright: #d8b4fe;
   --pink: #ec4899;
   --red: #ef4444;
-  
+
   --text-main: #f8fafc;
   --text-sub: #cbd5e1;
   --text-dim: #94a3b8;
-  
+
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
-  
+
   --glass-blur: blur(12px);
-  --glass-shadow: 0 10px 30px 0 rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --glass-shadow: 0 12px 32px 0 rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 *, *::before, *::after {
@@ -64,8 +63,10 @@ html, body {
   height: 100%;
   overflow: hidden;
   overscroll-behavior: none;
+  touch-action: none;
   background-color: var(--bg-deep);
-  background-image: radial-gradient(circle at 50% 0%, #0b132b 0%, var(--bg-deep) 72%);
+  background-image:
+    radial-gradient(circle at 50% -10%, #132247 0%, #070d1d 45%, var(--bg-deep) 80%);
   color: var(--text-main);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -88,12 +89,12 @@ html, body {
   inset: -50%;
   z-index: 1;
   pointer-events: none;
-  background-image: 
-    linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(168, 85, 247, 0.04) 1px, transparent 1px);
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168, 85, 247, 0.045) 1px, transparent 1px);
   background-size: 52px 52px;
   transform: perspective(640px) rotateX(60deg);
-  animation: gridMove 10s linear infinite;
+  animation: gridMove 11s linear infinite;
   opacity: 0.55;
   will-change: transform;
 }
@@ -109,8 +110,8 @@ html, body {
   z-index: 1;
   pointer-events: none;
   background:
-    radial-gradient(circle at 15% 15%, rgba(168, 85, 247, 0.2) 0%, transparent 45%),
-    radial-gradient(circle at 85% 22%, rgba(6, 182, 212, 0.2) 0%, transparent 45%),
+    radial-gradient(circle at 15% 15%, rgba(168, 85, 247, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 85% 22%, rgba(6, 182, 212, 0.22) 0%, transparent 45%),
     radial-gradient(circle at 50% 88%, rgba(236, 72, 153, 0.18) 0%, transparent 46%);
 }
 
@@ -144,13 +145,8 @@ html, body {
   .app-wrapper { max-width: 580px; padding: 12px 18px; gap: 10px; }
 }
 
-body.mode-touch .kbd-hint {
-  display: none !important;
-}
-
-body.mode-desktop .kbd-hint {
-  display: inline-block;
-}
+body.mode-touch .kbd-hint { display: none !important; }
+body.mode-desktop .kbd-hint { display: inline-block; }
 
 /* ═══════════════════════════════════════════════════════════════════════════
 4. HEADER, FEVER BANNER & HUD
@@ -202,7 +198,7 @@ body.mode-desktop .kbd-hint {
   font-size: 0.9rem;
   font-weight: 900;
   cursor: pointer;
-  transition: transform 0.1s ease, border-color 0.15s ease;
+  transition: transform 0.08s ease, border-color 0.15s ease;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -214,9 +210,8 @@ body.mode-desktop .kbd-hint {
   border-color: #c4b5fd;
 }
 
-/* Cosmic Fever Event Bar */
 .fever-banner {
-  background: linear-gradient(135deg, rgba(30, 27, 75, 0.9), rgba(88, 28, 135, 0.76));
+  background: linear-gradient(135deg, rgba(26, 23, 68, 0.92), rgba(76, 24, 118, 0.8));
   border: 1px solid rgba(192, 132, 252, 0.45);
   border-radius: 14px;
   padding: 6px 11px;
@@ -240,9 +235,7 @@ body.mode-desktop .kbd-hint {
   font-weight: 900;
   color: #f3e8ff;
 }
-.fever-banner.active .fever-status {
-  color: var(--gold-bright);
-}
+.fever-banner.active .fever-status { color: var(--gold-bright); }
 .fever-trigger-btn {
   padding: 6px 11px;
   min-height: 32px;
@@ -254,7 +247,7 @@ body.mode-desktop .kbd-hint {
   font-weight: 900;
   cursor: pointer;
   white-space: nowrap;
-  transition: transform 0.1s ease, opacity 0.15s ease;
+  transition: transform 0.08s ease, opacity 0.15s ease;
 }
 .fever-trigger-btn:active:not(:disabled) { transform: scale(0.94); }
 .fever-trigger-btn:disabled {
@@ -306,10 +299,10 @@ body.mode-desktop .kbd-hint {
 .progress-header span:last-child { color: var(--sky); font-variant-numeric: tabular-nums; }
 .progress-bar-bg {
   width: 100%; height: 9px;
-  background: rgba(2, 6, 15, 0.9);
+  background: rgba(2, 6, 15, 0.92);
   border-radius: 99px;
   overflow: hidden;
-  border: 1px solid rgba(56, 189, 248, 0.25);
+  border: 1px solid rgba(56, 189, 248, 0.28);
 }
 .progress-bar-fill {
   height: 100%; width: 0%;
@@ -326,11 +319,11 @@ body.mode-desktop .kbd-hint {
   width: min(100%, 46dvh);
   aspect-ratio: 1 / 1;
   margin: 0 auto;
-  background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.08) 0%, rgba(15, 23, 42, 0.94) 68%, rgba(3, 7, 18, 0.99) 100%);
-  border: 2px solid rgba(56, 189, 248, 0.45);
+  background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.09) 0%, rgba(13, 21, 38, 0.95) 68%, rgba(3, 7, 18, 0.99) 100%);
+  border: 2px solid rgba(56, 189, 248, 0.48);
   border-radius: 20px;
   padding: 6px;
-  box-shadow: 0 0 36px rgba(0, 0, 0, 0.85), inset 0 0 24px rgba(56, 189, 248, 0.14);
+  box-shadow: 0 0 38px rgba(0, 0, 0, 0.88), inset 0 0 26px rgba(56, 189, 248, 0.16);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -340,15 +333,15 @@ body.mode-desktop .kbd-hint {
   .arena-frame { width: min(100%, 48dvh); padding: 8px; }
 }
 .arena-frame.fever-mode {
-  border-color: rgba(251, 191, 36, 0.8);
-  box-shadow: 0 0 40px rgba(236, 72, 153, 0.25), 0 0 22px rgba(251, 191, 36, 0.3);
+  border-color: rgba(251, 191, 36, 0.85);
+  box-shadow: 0 0 40px rgba(236, 72, 153, 0.25), 0 0 22px rgba(251, 191, 36, 0.32);
 }
-.arena-frame.shake { animation: arenaShake 0.32s ease-out; }
+.arena-frame.shake { animation: arenaShake 0.3s ease-out; }
 @keyframes arenaShake {
   0%, 100% { transform: translate3d(0, 0, 0); }
-  25% { transform: translate3d(-4px, 2px, 0); }
-  50% { transform: translate3d(4px, -2px, 0); }
-  75% { transform: translate3d(-2px, -3px, 0); }
+  25% { transform: translate3d(-3px, 2px, 0); }
+  50% { transform: translate3d(3px, -2px, 0); }
+  75% { transform: translate3d(-2px, -2px, 0); }
 }
 
 .grid-board {
@@ -378,7 +371,6 @@ body.mode-desktop .kbd-hint {
   background: rgba(16, 185, 129, 0.45);
   border-color: var(--emerald-bright);
   box-shadow: 0 0 16px rgba(16, 185, 129, 0.9);
-  transform: scale(1.1);
   z-index: 10;
 }
 
@@ -404,7 +396,7 @@ body.mode-desktop .kbd-hint {
   border-color: #f5d0fe;
   box-shadow: 0 0 20px rgba(232, 121, 249, 0.9), 0 0 32px rgba(56, 189, 248, 0.55);
 }
-.cosmic-meteor:active { transform: translate(-50%, -50%) scale(0.84); }
+.cosmic-meteor:active { transform: translate(-50%, -50%) scale(0.86); }
 .meteor-icon { font-size: 1.05rem; line-height: 1; }
 .meteor-badge {
   margin-top: 1px;
@@ -418,8 +410,8 @@ body.mode-desktop .kbd-hint {
   white-space: nowrap;
 }
 @keyframes meteorDropAndPulse {
-  0% { transform: translate(-50%, -50%) scale(0.95) rotate(-4deg); }
-  100% { transform: translate(-50%, -50%) scale(1.1) rotate(4deg); }
+  0% { transform: translate(-50%, -50%) scale(0.96) rotate(-3deg); }
+  100% { transform: translate(-50%, -50%) scale(1.08) rotate(3deg); }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -434,12 +426,11 @@ body.mode-desktop .kbd-hint {
   justify-content: center;
   cursor: grab;
   touch-action: none;
-  transition: transform 0.12s ease-out;
+  will-change: transform;
 }
 .unit:active { cursor: grabbing; }
-.unit.dragging { opacity: 0.22; transform: scale(0.75); }
+.unit.dragging { opacity: 0.22; }
 
-/* Markierung für Nachzügler unter dem aktuellen Spawn-Level (Doppeltipp = +1 Stufe) */
 .unit.can-catchup::after {
   content: "▲";
   position: absolute;
@@ -448,7 +439,7 @@ body.mode-desktop .kbd-hint {
   font-size: 0.42rem;
   line-height: 1;
   color: #38bdf8;
-  background: rgba(2, 6, 18, 0.92);
+  background: rgba(2, 6, 18, 0.94);
   border: 1px solid rgba(56, 189, 248, 0.85);
   border-radius: 99px;
   padding: 1px 2px;
@@ -494,7 +485,6 @@ body.mode-desktop .kbd-hint {
   transform: var(--u-counter, none);
 }
 
-/* Dekorative Spezial-Akzente (Kronen, Ringe, Heiligenscheine, Auren) */
 .unit.has-crown .unit-inner::before {
   content: "👑";
   position: absolute;
@@ -519,8 +509,7 @@ body.mode-desktop .kbd-hint {
   outline-offset: 1px;
 }
 
-/* --- INDIVIDUELLE OPTIK FÜR ALLE 50 STUFEN --- */
-/* 1-10: Gewöhnlich (10 komplett verschiedene Formen & Farben) */
+/* 50 individuelle Stufen-Designs */
 .lvl-1  { --u-bg: linear-gradient(135deg, #64748b, #334155); --u-radius: 50%; --u-border: 1.5px solid #cbd5e1; }
 .lvl-2  { --u-bg: linear-gradient(145deg, #0ea5e9, #0369a1); --u-radius: 22%; --u-border: 1.5px solid #bae6fd; }
 .lvl-3  { --u-bg: linear-gradient(135deg, #10b981, #065f46); --u-radius: 50% 18% 50% 18%; --u-border: 1.5px solid #6ee7b7; }
@@ -532,7 +521,6 @@ body.mode-desktop .kbd-hint {
 .lvl-9  { --u-bg: linear-gradient(135deg, #84cc16, #3f6212); --u-radius: 16% 50% 16% 50%; --u-border: 1.5px solid #d9f99d; }
 .lvl-10 { --u-bg: linear-gradient(135deg, #ef4444, #7f1d1d); --u-clip: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%); --u-border: none; --u-shadow: 0 0 10px rgba(239,68,68,0.6); }
 
-/* 11-20: Ungewöhnlich */
 .lvl-11 { --u-bg: linear-gradient(135deg, #a855f7, #4c1d95); --u-radius: 42% 8% 42% 8%; --u-border: 1.5px solid #e9d5ff; }
 .lvl-12 { --u-bg: conic-gradient(from 45deg, #22d3ee, #0284c7, #22d3ee); --u-radius: 50%; --u-border: 2px solid #cffafe; }
 .lvl-13 { --u-bg: linear-gradient(135deg, #f59e0b, #dc2626); --u-clip: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); --u-border: none; }
@@ -544,7 +532,6 @@ body.mode-desktop .kbd-hint {
 .lvl-19 { --u-bg: linear-gradient(135deg, #facc15, #a16207); --u-clip: polygon(50% 0%, 63% 38%, 100% 38%, 69% 59%, 82% 100%, 50% 75%, 18% 100%, 31% 59%, 0% 38%, 37% 38%); --u-border: none; }
 .lvl-20 { --u-bg: linear-gradient(135deg, #38bdf8, #818cf8); --u-radius: 50%; --u-border: 2px solid #e0f2fe; --u-shadow: 0 0 12px rgba(56,189,248,0.7); }
 
-/* 21-30: Selten */
 .lvl-21 { --u-bg: linear-gradient(135deg, #e879f9, #701a75); --u-radius: 12% 48% 12% 48%; --u-border: 1.5px solid #fae8ff; }
 .lvl-22 { --u-bg: linear-gradient(135deg, #2dd4bf, #0f766e); --u-clip: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%); --u-border: none; }
 .lvl-23 { --u-bg: radial-gradient(circle at 35% 25%, #fdba74, #9a3412); --u-radius: 50% 50% 14% 14%; --u-border: 1.5px solid #ffedd5; }
@@ -556,7 +543,6 @@ body.mode-desktop .kbd-hint {
 .lvl-29 { --u-bg: linear-gradient(135deg, #38bdf8, #0e7490); --u-radius: 50%; --u-border: 2px double #bae6fd; }
 .lvl-30 { --u-bg: linear-gradient(135deg, #fbbf24, #b91c1c); --u-clip: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%); --u-border: none; --u-shadow: 0 0 14px rgba(251,191,36,0.75); }
 
-/* 31-40: Episch */
 .lvl-31 { --u-bg: linear-gradient(135deg, #8b5cf6, #3b0764); --u-radius: 50% 15% 50% 15%; --u-border: 2px solid #ddd6fe; }
 .lvl-32 { --u-bg: linear-gradient(135deg, #06b6d4, #1e3a8a); --u-clip: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); --u-border: none; }
 .lvl-33 { --u-bg: radial-gradient(circle at 30% 30%, #f9a8d4, #9d174d); --u-radius: 50%; --u-border: 2px solid #fce7f3; }
@@ -568,7 +554,6 @@ body.mode-desktop .kbd-hint {
 .lvl-39 { --u-bg: linear-gradient(135deg, #d8b4fe, #6b21a8); --u-clip: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%); --u-border: none; }
 .lvl-40 { --u-bg: linear-gradient(135deg, #fde047, #d97706); --u-radius: 50%; --u-border: 2px solid #ffffff; --u-shadow: 0 0 16px rgba(250,204,21,0.85); }
 
-/* 41-50: Legendär / Kosmisch / Finale */
 .lvl-41 { --u-bg: linear-gradient(135deg, #ec4899, #4c1d95); --u-radius: 36% 10% 36% 10%; --u-border: 2px solid #fbcfe8; }
 .lvl-42 { --u-bg: linear-gradient(135deg, #34d399, #0369a1); --u-clip: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%); --u-border: none; }
 .lvl-43 { --u-bg: conic-gradient(from 90deg, #38bdf8, #e879f9, #fbbf24, #38bdf8); --u-radius: 50%; --u-border: 2px solid #ffffff; }
@@ -588,7 +573,7 @@ body.mode-desktop .kbd-hint {
   width: 50px; height: 50px;
   pointer-events: none; z-index: 9999;
   display: none;
-  transform: translate(-50%, -50%) scale(1.3);
+  transform: translate(-50%, -50%) scale(1.24);
   filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.85));
 }
 #drag-ghost .unit { width: 100% !important; height: 100% !important; }
@@ -611,24 +596,13 @@ body.mode-desktop .kbd-hint {
   font-size: 0.72rem; font-weight: 900; color: var(--text-dim);
   text-transform: uppercase; letter-spacing: 0.8px;
 }
-.spawn-level-stepper {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
+.spawn-level-stepper { display: flex; align-items: center; gap: 5px; }
 .stepper-btn {
-  width: 24px;
-  height: 22px;
-  border-radius: 7px;
+  width: 24px; height: 22px; border-radius: 7px;
   border: 1px solid rgba(251, 191, 36, 0.45);
   background: rgba(30, 41, 59, 0.95);
-  color: var(--gold);
-  font-size: 0.68rem;
-  font-weight: 900;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  color: var(--gold); font-size: 0.68rem; font-weight: 900;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
 }
 .stepper-btn:active:not(:disabled) { transform: scale(0.9); }
 .stepper-btn:disabled { opacity: 0.35; cursor: not-allowed; }
@@ -636,9 +610,7 @@ body.mode-desktop .kbd-hint {
   color: var(--gold);
   background: rgba(251, 191, 36, 0.14);
   border: 1px solid rgba(251, 191, 36, 0.3);
-  padding: 2px 8px;
-  border-radius: 99px;
-  font-size: 0.68rem;
+  padding: 2px 8px; border-radius: 99px; font-size: 0.68rem;
 }
 .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .shop-btn {
@@ -650,7 +622,7 @@ body.mode-desktop .kbd-hint {
   display: flex; flex-direction: column; justify-content: space-between; gap: 3px;
   cursor: pointer;
   transition: transform 0.08s ease, border-color 0.15s ease;
-  touch-action: manipulation;
+  touch-action: none;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
 }
 .shop-btn.instant-merge-btn {
@@ -662,9 +634,7 @@ body.mode-desktop .kbd-hint {
   color: var(--emerald-bright);
   border-color: rgba(16, 185, 129, 0.35);
 }
-.shop-btn.instant-merge-btn .shop-btn-price {
-  color: var(--emerald-bright);
-}
+.shop-btn.instant-merge-btn .shop-btn-price { color: var(--emerald-bright); }
 .shop-btn.catchup-mode {
   border-color: rgba(56, 189, 248, 0.7);
   background: linear-gradient(160deg, rgba(12, 74, 110, 0.78), rgba(13, 20, 36, 0.98));
@@ -674,21 +644,15 @@ body.mode-desktop .kbd-hint {
   color: #bae6fd;
   border-color: rgba(56, 189, 248, 0.45);
 }
-.shop-btn.catchup-mode .shop-btn-price {
-  color: #7dd3fc;
-}
+.shop-btn.catchup-mode .shop-btn-price { color: #7dd3fc; }
 .shop-btn:active:not(.is-disabled) { transform: scale(0.95); border-color: var(--gold); }
-.shop-btn.is-disabled { opacity: 0.38; pointer-events: none; filter: grayscale(0.85); }
+.shop-btn.is-disabled { opacity: 0.4; pointer-events: none; filter: grayscale(0.82); }
 .shop-btn-top { display: flex; justify-content: space-between; align-items: center; gap: 3px; }
 .shop-btn-title { font-size: 0.8rem; font-weight: 900; display: flex; align-items: center; gap: 4px; }
 .kbd-hint {
-  font-size: 0.56rem;
-  font-weight: 900;
-  padding: 1px 4px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  color: var(--text-sub);
+  font-size: 0.56rem; font-weight: 900; padding: 1px 4px;
+  border-radius: 4px; background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25); color: var(--text-sub);
 }
 .shop-btn-tag {
   font-size: 0.58rem; font-weight: 900; padding: 2px 5px;
@@ -699,12 +663,11 @@ body.mode-desktop .kbd-hint {
 .shop-btn-sub { font-size: 0.64rem; color: var(--text-dim); font-weight: 600; }
 .shop-btn-price {
   margin-top: 2px; font-size: 0.84rem; font-weight: 900;
-  color: var(--gold);
-  font-variant-numeric: tabular-nums;
+  color: var(--gold); font-variant-numeric: tabular-nums;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-10. MODALS & STEUERUNGSAUSWAHL
+10. MODALS & ERWEITERTER PRESTIGE-SHOP
    ═══════════════════════════════════════════════════════════════════════════ */
 .modal-backdrop {
   position: fixed; inset: 0;
@@ -712,6 +675,7 @@ body.mode-desktop .kbd-hint {
   backdrop-filter: blur(10px);
   display: none; align-items: center; justify-content: center;
   padding: 16px; z-index: 1000;
+  touch-action: none;
 }
 .modal-backdrop.open { display: flex; }
 .modal-card {
@@ -721,69 +685,43 @@ body.mode-desktop .kbd-hint {
   border-radius: 22px; padding: 20px;
   display: flex; flex-direction: column; gap: 16px;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
   box-shadow: 0 24px 55px rgba(0, 0, 0, 0.95);
 }
 .modal-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-light); padding-bottom: 12px; }
 .modal-top h2 { font-size: 1.15rem; font-weight: 900; }
 
-/* Steuerungsmodus Switcher */
 .control-mode-box {
   padding: 14px;
   background: rgba(15, 23, 42, 0.85);
   border: 1px solid rgba(56, 189, 248, 0.35);
   border-radius: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  display: flex; flex-direction: column; gap: 10px;
 }
-.control-mode-box h3 {
-  font-size: 0.92rem;
-  font-weight: 900;
-  color: var(--sky);
-}
-.control-mode-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
+.control-mode-box h3 { font-size: 0.92rem; font-weight: 900; color: var(--sky); }
+.control-mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .control-choice-btn {
-  padding: 11px 10px;
-  border-radius: 12px;
+  padding: 11px 10px; border-radius: 12px;
   border: 1px solid var(--border-light);
   background: rgba(30, 41, 59, 0.9);
-  color: var(--text-sub);
-  font-size: 0.78rem;
-  font-weight: 900;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  text-align: center;
-  transition: all 0.15s ease;
+  color: var(--text-sub); font-size: 0.78rem; font-weight: 900;
+  cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  text-align: center; transition: all 0.15s ease;
 }
-.control-choice-btn span.sub {
-  font-size: 0.64rem;
-  font-weight: 600;
-  color: var(--text-dim);
-}
+.control-choice-btn span.sub { font-size: 0.64rem; font-weight: 600; color: var(--text-dim); }
 .control-choice-btn.active {
   background: linear-gradient(135deg, #0284c7, #2563eb);
-  border-color: #7dd3fc;
-  color: #fff;
+  border-color: #7dd3fc; color: #fff;
   box-shadow: 0 0 14px rgba(56, 189, 248, 0.4);
 }
-.control-choice-btn.active span.sub {
-  color: #e0f2fe;
-}
+.control-choice-btn.active span.sub { color: #e0f2fe; }
 
-/* Dex & Achievements */
 .dex-tabs { display: flex; gap: 8px; }
 .dex-tab {
   flex: 1; padding: 10px; background: rgba(30, 41, 59, 0.85);
   border: 1px solid var(--border-light); border-radius: 12px;
-  color: var(--text-dim); font-weight: 900; font-size: 0.8rem;
-  cursor: pointer;
+  color: var(--text-dim); font-weight: 900; font-size: 0.8rem; cursor: pointer;
 }
 .dex-tab.active {
   background: linear-gradient(135deg, #2563eb, #7c3aed);
@@ -819,11 +757,9 @@ body.mode-desktop .kbd-hint {
 .dex-rarity {
   font-size: 0.62rem; font-weight: 900; text-transform: uppercase;
   padding: 2px 7px; border-radius: 99px;
-  background: rgba(255, 255, 255, 0.08);
-  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.08); white-space: nowrap;
 }
 
-/* Settings & Prestige Tree */
 .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border-faint); }
 .setting-info h3 { font-size: 0.88rem; font-weight: 900; }
 .setting-info p { font-size: 0.72rem; color: var(--text-dim); margin-top: 2px; }
@@ -837,71 +773,42 @@ body.mode-desktop .kbd-hint {
   width: 22px; height: 22px; border-radius: 50%;
   background: #94a3b8; transition: transform 0.18s ease, background 0.18s ease;
 }
-.toggle-switch.on {
-  background: linear-gradient(135deg, #2563eb, #7c3aed);
-}
+.toggle-switch.on { background: linear-gradient(135deg, #2563eb, #7c3aed); }
 .toggle-switch.on::after { background: #fff; transform: translateX(22px); }
 
-/* Save Export / Import */
 .save-transfer-box {
   padding: 14px;
   background: rgba(15, 23, 42, 0.85);
   border: 1px solid rgba(56, 189, 248, 0.35);
   border-radius: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
+  display: flex; flex-direction: column; gap: 9px;
 }
-.save-transfer-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
+.save-transfer-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .save-transfer-top h3 { font-size: 0.9rem; font-weight: 900; color: var(--sky); }
 .save-format-switch { display: flex; gap: 6px; }
 .format-pill {
-  padding: 5px 10px;
-  border-radius: 8px;
-  font-size: 0.7rem;
-  font-weight: 900;
-  background: rgba(30, 41, 59, 0.9);
-  border: 1px solid var(--border-light);
-  color: var(--text-dim);
-  cursor: pointer;
+  padding: 5px 10px; border-radius: 8px; font-size: 0.7rem; font-weight: 900;
+  background: rgba(30, 41, 59, 0.9); border: 1px solid var(--border-light);
+  color: var(--text-dim); cursor: pointer;
 }
 .format-pill.active {
   background: linear-gradient(135deg, #0284c7, #2563eb);
-  border-color: #7dd3fc;
-  color: #fff;
+  border-color: #7dd3fc; color: #fff;
 }
 .save-textarea {
-  width: 100%;
-  min-height: 76px;
-  max-height: 140px;
-  resize: vertical;
-  padding: 9px 11px;
-  border-radius: 12px;
-  background: rgba(2, 6, 16, 0.88);
-  border: 1px solid var(--border-light);
+  width: 100%; min-height: 76px; max-height: 140px; resize: vertical;
+  padding: 9px 11px; border-radius: 12px;
+  background: rgba(2, 6, 16, 0.88); border: 1px solid var(--border-light);
   color: var(--text-main);
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.72rem;
-  user-select: text;
-  -webkit-user-select: text;
-  outline: none;
+  font-size: 0.72rem; user-select: text; -webkit-user-select: text; outline: none;
 }
 .save-action-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
 .save-file-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
 .save-mini-btn {
-  padding: 9px 8px;
-  border-radius: 10px;
-  border: 1px solid var(--border-light);
-  background: rgba(30, 41, 59, 0.92);
-  color: var(--text-main);
-  font-size: 0.74rem;
-  font-weight: 900;
-  cursor: pointer;
+  padding: 9px 8px; border-radius: 10px; border: 1px solid var(--border-light);
+  background: rgba(30, 41, 59, 0.92); color: var(--text-main);
+  font-size: 0.74rem; font-weight: 900; cursor: pointer;
 }
 .save-mini-btn.export { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: #7dd3fc; }
 .save-mini-btn.import { background: linear-gradient(135deg, #059669, #10b981); border-color: #6ee7b7; }
@@ -910,35 +817,33 @@ body.mode-desktop .kbd-hint {
 
 .prestige-box {
   padding: 16px;
-  background: radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.2), rgba(168, 85, 247, 0.06) 75%);
+  background: radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.22), rgba(168, 85, 247, 0.06) 75%);
   border: 1px solid rgba(168, 85, 247, 0.65);
   border-radius: 16px;
 }
 .prestige-box h3 { color: #e9d5ff; font-size: 1.05rem; margin-bottom: 5px; font-weight: 900; text-align: center; }
-.prestige-box p { font-size: 0.78rem; color: var(--text-dim); margin-bottom: 12px; text-align: center; }
+.prestige-box p.prestige-sub { font-size: 0.76rem; color: var(--text-dim); margin-bottom: 12px; text-align: center; }
 .prestige-upgrade {
   display: flex; justify-content: space-between; align-items: center; gap: 10px;
-  padding: 10px; background: rgba(4, 7, 17, 0.6);
+  padding: 10px; background: rgba(4, 7, 17, 0.65);
   border: 1px solid var(--border-light); border-radius: 12px; margin-bottom: 8px;
 }
 .prestige-upgrade button {
   padding: 8px 12px; border-radius: 9px;
   background: linear-gradient(135deg, #9333ea, #7c3aed);
   color: #fff; border: 1px solid rgba(216, 180, 254, 0.4);
-  font-weight: 900; font-size: 0.75rem; cursor: pointer;
+  font-weight: 900; font-size: 0.74rem; cursor: pointer;
   white-space: nowrap;
 }
 .prestige-upgrade button:disabled { background: #273043; border-color: transparent; color: #64748b; cursor: not-allowed; }
 
-/* Admin */
 #admin-modal .modal-card { border-color: var(--red); box-shadow: 0 0 40px rgba(239, 68, 68, 0.45); }
 .admin-input {
   width: 100%; padding: 13px; border-radius: 12px;
   background: rgba(0, 0, 0, 0.8); border: 1px solid var(--red);
   color: #fff; font-size: 1.05rem; text-align: center; letter-spacing: 2px;
   outline: none; margin-bottom: 14px;
-  user-select: text;
-  -webkit-user-select: text;
+  user-select: text; -webkit-user-select: text;
 }
 .admin-btn {
   width: 100%; padding: 13px; margin-bottom: 10px;
@@ -950,7 +855,6 @@ body.mode-desktop .kbd-hint {
 .admin-btn.green { background: linear-gradient(135deg, var(--emerald), #047857); }
 .admin-btn.blue { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
 
-/* Toast */
 .toast-popup {
   position: fixed; top: max(12px, var(--safe-top)); left: 50%;
   transform: translateX(-50%) translateY(-160px);
@@ -959,7 +863,7 @@ body.mode-desktop .kbd-hint {
   border: 1px solid rgba(255, 255, 255, 0.25);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.88);
   z-index: 2500; pointer-events: none;
-  white-space: nowrap; transition: transform 0.3s ease;
+  white-space: nowrap; transition: transform 0.28s ease;
 }
 .toast-popup.show { transform: translateX(-50%) translateY(0); }
 .toast-popup.achievement { background: linear-gradient(135deg, var(--emerald), #047857); }
@@ -968,16 +872,16 @@ body.mode-desktop .kbd-hint {
 /* ═══════════════════════════════════════════════════════════════════════════
 11. ANIMATIONEN
    ═══════════════════════════════════════════════════════════════════════════ */
-.anim-spawn { animation: spawnPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.anim-spawn { animation: spawnPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
 @keyframes spawnPop {
-  0% { transform: scale(0.2); opacity: 0; }
-  70% { transform: scale(1.15); opacity: 1; }
+  0% { transform: scale(0.25); opacity: 0; }
+  70% { transform: scale(1.12); opacity: 1; }
   100% { transform: scale(1); opacity: 1; }
 }
-.anim-merge { animation: mergeFlash 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+.anim-merge { animation: mergeFlash 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
 @keyframes mergeFlash {
-  0% { transform: scale(0.3); filter: brightness(2.5); }
-  50% { transform: scale(1.32); filter: brightness(1.6); }
+  0% { transform: scale(0.35); filter: brightness(2.2); }
+  50% { transform: scale(1.25); filter: brightness(1.5); }
   100% { transform: scale(1); filter: brightness(1); }
 }
 </style>
@@ -1067,7 +971,7 @@ body.mode-desktop .kbd-hint {
           <span class="shop-btn-tag" id="buy-creature-tag">Lv.1</span>
         </div>
         <span class="shop-btn-sub" id="buy-creature-sub">Sofort spawnen</span>
-        <span class="shop-btn-price" id="buy-creature-cost">🪙 25</span>
+        <span class="shop-btn-price" id="buy-creature-cost">🪙 60</span>
       </div>
       <div class="shop-btn instant-merge-btn" id="instant-merge-btn">
         <div class="shop-btn-top">
@@ -1075,7 +979,7 @@ body.mode-desktop .kbd-hint {
           <span class="shop-btn-tag" id="instant-merge-tag">1x Paar</span>
         </div>
         <span class="shop-btn-sub" id="instant-merge-sub">Sofort fusionieren</span>
-        <span class="shop-btn-price" id="instant-merge-cost">🪙 50</span>
+        <span class="shop-btn-price" id="instant-merge-cost">🪙 120</span>
       </div>
       <div class="shop-btn" id="upgrade-spawn-btn">
         <div class="shop-btn-top">
@@ -1083,7 +987,7 @@ body.mode-desktop .kbd-hint {
           <span class="shop-btn-tag" id="upgrade-spawn-tag">LV.1</span>
         </div>
         <span class="shop-btn-sub" id="upgrade-spawn-desc">3.5s → 3.1s</span>
-        <span class="shop-btn-price" id="upgrade-spawn-cost">🪙 150</span>
+        <span class="shop-btn-price" id="upgrade-spawn-cost">🪙 650</span>
       </div>
     </div>
   </section>
@@ -1111,7 +1015,7 @@ body.mode-desktop .kbd-hint {
   </div>
 </div>
 
-<!-- EINSTELLUNGEN & PRESTIGE SHOP -->
+<!-- EINSTELLUNGEN & ERWEITERTER PRESTIGE-SHOP -->
 <div class="modal-backdrop" id="settings-modal">
   <div class="modal-card">
     <div class="modal-top">
@@ -1133,26 +1037,50 @@ body.mode-desktop .kbd-hint {
         </button>
       </div>
     </div>
-    
-    <!-- Prestige Shop -->
+
+    <!-- Erweiterter Prestige-Shop -->
     <div class="prestige-box">
-      <h3>✨ Prestige-Shop</h3>
-      <p>Verfügbare Prestige-Punkte: <strong id="prestige-points-display" style="color:var(--gold); font-size:1.15rem;">0</strong></p>
-      
+      <h3>✨ Prestige-Shop (Max-Stufe 50 = 1 Prestige)</h3>
+      <p class="prestige-sub">Verfügbare Prestige-Punkte: <strong id="prestige-points-display" style="color:var(--gold); font-size:1.15rem;">0</strong></p>
+
+      <div class="prestige-upgrade">
+        <div>
+          <h4 style="font-weight:900; font-size:0.84rem;">Prestige-Seelen</h4>
+          <p style="font-size:0.66rem; color:var(--text-dim);">+1 zusätzlicher Prestige-Punkt pro Prestige.</p>
+        </div>
+        <button type="button" id="buy-prestige-soul">Kaufen (2)</button>
+      </div>
+
+      <div class="prestige-upgrade">
+        <div>
+          <h4 style="font-weight:900; font-size:0.84rem;">Prestige-Macht</h4>
+          <p style="font-size:0.66rem; color:var(--text-dim);">Erhöht den Multiplikator pro Prestige-Punkt (+0,75x).</p>
+        </div>
+        <button type="button" id="buy-prestige-power">Kaufen (2)</button>
+      </div>
+
+      <div class="prestige-upgrade">
+        <div>
+          <h4 style="font-weight:900; font-size:0.84rem;">Einkommens-Kern</h4>
+          <p style="font-size:0.66rem; color:var(--text-dim);">+50 % Basis-Einkommen pro Stufe dauerhaft.</p>
+        </div>
+        <button type="button" id="buy-income-core">Kaufen (3)</button>
+      </div>
+
       <div class="prestige-upgrade">
         <div>
           <h4 style="font-weight:900; font-size:0.84rem;">Doppel-Spawn</h4>
           <p style="font-size:0.66rem; color:var(--text-dim);">Spawnt 2 Einheiten gleichzeitig.</p>
         </div>
-        <button type="button" id="buy-autospawn" data-cost="1">Kaufen (1)</button>
+        <button type="button" id="buy-autospawn">Kaufen (4)</button>
       </div>
-      
+
       <div class="prestige-upgrade">
         <div>
           <h4 style="font-weight:900; font-size:0.84rem;">Auto-Merge & Aufhol-Boost</h4>
           <p style="font-size:0.66rem; color:var(--text-dim);">Fusioniert Paare & wertet Nachzügler auf.</p>
         </div>
-        <button type="button" id="buy-automerge" data-cost="3">Kaufen (3)</button>
+        <button type="button" id="buy-automerge">Kaufen (6)</button>
       </div>
 
       <div class="prestige-upgrade">
@@ -1160,10 +1088,10 @@ body.mode-desktop .kbd-hint {
           <h4 style="font-weight:900; font-size:0.84rem;">Auto-Turbo</h4>
           <p style="font-size:0.66rem; color:var(--text-dim);">Kauft Spawn-Turbo automatisch.</p>
         </div>
-        <button type="button" id="buy-autobuy" data-cost="5">Kaufen (5)</button>
+        <button type="button" id="buy-autobuy">Kaufen (8)</button>
       </div>
 
-      <button type="button" class="icon-btn dex-btn" id="do-prestige-btn" style="width:100%; padding:13px; font-size:0.95rem; margin-top:8px;">Jetzt Prestige ausführen</button>
+      <button type="button" class="icon-btn dex-btn" id="do-prestige-btn" style="width:100%; padding:13px; font-size:0.95rem; margin-top:8px;">Jetzt Prestige ausführen (Lv. 50 nötig)</button>
     </div>
 
     <!-- Spielstand Export & Import -->
@@ -1200,7 +1128,7 @@ body.mode-desktop .kbd-hint {
       <div class="setting-info"><h3>🛡️ Admin-Panel</h3><p>Entwickler-Werkzeuge öffnen</p></div>
       <button type="button" class="icon-btn" id="open-admin-settings-btn" style="border-color:var(--red); color:#fca5a5;">Öffnen</button>
     </div>
-    
+
     <div class="setting-row" style="border-bottom:none;">
       <div class="setting-info"><h3>🗑️ Reset</h3><p>Alles löschen</p></div>
       <button type="button" class="icon-btn" id="reset-btn" style="background:var(--red); border-color:#b91c1c;">Reset</button>
@@ -1242,15 +1170,45 @@ body.mode-desktop .kbd-hint {
 
 <script>
 /* ═══════════════════════════════════════════════════════════════════════════
+0. STRIKTE 0%-ZOOM-SPERRE (Doppeltipp, Pinch, Wheel & Gesture)
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function lockZeroZoom() {
+  let lastTouchEnd = 0;
+  document.addEventListener("touchend", (e) => {
+    const now = Date.now();
+    if (now - lastTouchEnd <= 320 && e.touches.length === 0) {
+      e.preventDefault();
+    }
+    lastTouchEnd = now;
+  }, { passive: false });
+
+  document.addEventListener("touchmove", (e) => {
+    if (e.touches && e.touches.length > 1) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  document.addEventListener("wheel", (e) => {
+    if (e.ctrlKey || e.metaKey) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  ["gesturestart", "gesturechange", "gestureend"].forEach((evt) => {
+    document.addEventListener(evt, (e) => e.preventDefault(), { passive: false });
+  });
+})();
+
+/* ═══════════════════════════════════════════════════════════════════════════
 1. DATEN & KONSTANTEN (Exakt 50 komplett unterschiedliche Stufen)
    ═══════════════════════════════════════════════════════════════════════════ */
 const MAX_LVL = 50;
 const GRID_SIZE = 100;
-const STORAGE_KEY = "bbe_cosmic_10x10_v5_50lvl";
+const STORAGE_KEY = "bbe_cosmic_10x10_v6_balanced50";
 const FEVER_DURATION_SEC = 25;
 const FEVER_COOLDOWN_SEC = 60;
-const METEOR_SPAWN_MIN_SEC = 14;
-const METEOR_SPAWN_MAX_SEC = 24;
+const METEOR_SPAWN_MIN_SEC = 16;
+const METEOR_SPAWN_MAX_SEC = 26;
 const METEOR_LIFETIME_SEC = 8.5;
 const METEOR_FEVER_BONUS_SEC = 8;
 const ADMIN_CODE = "admin123";
@@ -1316,11 +1274,12 @@ const RARITIES = [
   { max: 50, name: "Legendär", color: "#fbbf24" }
 ];
 
+/* Gebremste Basis-Einkommenskurve für spürbaren Fortschritt */
 const LEVELS = LEVEL_SPECS.map((spec, i) => {
   const lvl = i + 1;
   const tier = RARITIES.find(r => lvl <= r.max) || RARITIES[RARITIES.length - 1];
   const hue = (i * 137.5) % 360;
-  const income = Math.floor(Math.pow(1.75, lvl - 1));
+  const income = lvl === 1 ? 1 : Math.floor(Math.pow(1.42, lvl - 1));
   const extraClasses = [
     `lvl-${lvl}`,
     lvl >= 25 ? "has-ring" : "",
@@ -1358,7 +1317,7 @@ const ACHIEVEMENTS = [
   { id: "l30", icon: "💫", name: "Galaxie-Held", desc: "Stufe 30", check: s => s.unlocked >= 30 },
   { id: "l40", icon: "🌌", name: "Kosmos-Architekt", desc: "Stufe 40", check: s => s.unlocked >= 40 },
   { id: "l50", icon: "👑", name: "Big-Bang-Gott", desc: "Stufe 50", check: s => s.unlocked >= 50 },
-  { id: "p1", icon: "✨", name: "Wiedergeburt", desc: "1. Prestige ausführen", check: s => s.prestiges >= 1 }
+  { id: "p1", icon: "✨", name: "Wiedergeburt", desc: "1. Prestige auf Stufe 50", check: s => s.prestiges >= 1 }
 ];
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -1371,7 +1330,7 @@ function detectDefaultControlMode() {
 
 function createDefaultState() {
   return {
-    coins: 100,
+    coins: 40,
     spawnLevel: 1,
     maxSpawnLevel: 1,
     spawnTurboLvl: 1,
@@ -1384,6 +1343,9 @@ function createDefaultState() {
     prestiges: 0,
     prestigePoints: 0,
     upgrades: {
+      prestigeSoulLvl: 0,
+      prestigePowerLvl: 0,
+      incomeCoreLvl: 0,
       autoSpawn: false,
       autoMerge: false,
       autoBuy: false
@@ -1416,6 +1378,7 @@ function sanitizeImportedState(parsed) {
     spawnLvl,
     Math.round(safeNum(parsed.maxSpawnLevel, spawnLvl, 1, MAX_LVL))
   );
+  const upg = parsed.upgrades || {};
 
   const merged = {
     ...base,
@@ -1438,9 +1401,12 @@ function sanitizeImportedState(parsed) {
     feverCooldownSec: safeNum(parsed.feverCooldownSec, 0, 0, FEVER_COOLDOWN_SEC),
     controlMode: parsed.controlMode === "desktop" ? "desktop" : "touch",
     upgrades: {
-      autoSpawn: Boolean(parsed.upgrades && parsed.upgrades.autoSpawn),
-      autoMerge: Boolean(parsed.upgrades && parsed.upgrades.autoMerge),
-      autoBuy: Boolean(parsed.upgrades && parsed.upgrades.autoBuy)
+      prestigeSoulLvl: Math.round(safeNum(upg.prestigeSoulLvl, 0, 0, 50)),
+      prestigePowerLvl: Math.round(safeNum(upg.prestigePowerLvl, 0, 0, 50)),
+      incomeCoreLvl: Math.round(safeNum(upg.incomeCoreLvl, 0, 0, 50)),
+      autoSpawn: Boolean(upg.autoSpawn),
+      autoMerge: Boolean(upg.autoMerge),
+      autoBuy: Boolean(upg.autoBuy)
     },
     grid: Array.isArray(parsed.grid) && parsed.grid.length === GRID_SIZE
       ? parsed.grid.map(v => (typeof v === "number" && v >= 1 ? Math.min(MAX_LVL, Math.round(v)) : null))
@@ -1464,7 +1430,6 @@ let activeSaveFormat = "json";
 let pendingOfflineCoins = 0;
 let audioCtx = null;
 
-/* Kosmische Meteoren Zustand */
 let activeMeteor = null;
 let meteorSpawnCountdown = randomMeteorSpawnDelay();
 
@@ -1643,7 +1608,7 @@ function playMergeChord(level, combo = 1.0, isNewDiscovery = false) {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-3. HINTERGRUND-STERNE & PARTIKEL-ENGINE (60 FPS optimiert)
+3. HINTERGRUND-STERNE & PARTIKEL-ENGINE (60 FPS, strikt gedeckelt)
    ═══════════════════════════════════════════════════════════════════════════ */
 const bgCanvas = document.getElementById("bg-canvas");
 const bgCtx = bgCanvas.getContext("2d");
@@ -1654,7 +1619,7 @@ let stars = [];
 let particles = [];
 let shockwaves = [];
 let floatingTexts = [];
-const MAX_PARTICLES = 90;
+const MAX_PARTICLES = 64;
 
 function resizeCanvases() {
   const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -1667,12 +1632,12 @@ function resizeCanvases() {
   fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
   if (stars.length === 0) {
-    stars = Array.from({ length: 65 }, () => ({
+    stars = Array.from({ length: 55 }, () => ({
       x: Math.random() * window.innerWidth,
       y: Math.random() * window.innerHeight,
-      r: Math.random() * 1.8 + 0.4,
-      a: Math.random() * 0.75 + 0.2,
-      s: Math.random() * 0.45 + 0.1
+      r: Math.random() * 1.7 + 0.4,
+      a: Math.random() * 0.72 + 0.2,
+      s: Math.random() * 0.4 + 0.1
     }));
   }
 }
@@ -1680,50 +1645,34 @@ function resizeCanvases() {
 window.addEventListener("resize", resizeCanvases);
 resizeCanvases();
 
-function spawnShockwave(x, y, color, maxRadius = 80, lineWidth = 3) {
+function spawnShockwave(x, y, color, maxRadius = 72, lineWidth = 2.6) {
   if (!state.particles) return;
-  if (shockwaves.length > 10) shockwaves.shift();
-  shockwaves.push({
-    x, y,
-    radius: 8,
-    maxRadius,
-    lineWidth,
-    life: 1,
-    decay: 0.042,
-    color
-  });
+  if (shockwaves.length > 8) shockwaves.shift();
+  shockwaves.push({ x, y, radius: 7, maxRadius, lineWidth, life: 1, decay: 0.046, color });
 }
 
-function spawnParticles(x, y, color, count = 14, speedScale = 1) {
+function spawnParticles(x, y, color, count = 10, speedScale = 1) {
   if (!state.particles) return;
   const allowed = Math.min(count, MAX_PARTICLES - particles.length);
   for (let i = 0; i < allowed; i++) {
     const angle = (Math.PI * 2 * i) / Math.max(1, allowed) + (Math.random() - 0.5) * 0.4;
-    const speed = (Math.random() * 3.8 + 1.3) * speedScale;
+    const speed = (Math.random() * 3.4 + 1.2) * speedScale;
     particles.push({
       x, y,
       vx: Math.cos(angle) * speed,
       vy: Math.sin(angle) * speed,
       life: 1,
-      decay: Math.random() * 0.028 + 0.022,
-      size: Math.random() * 3.6 + 1.8,
+      decay: Math.random() * 0.03 + 0.024,
+      size: Math.random() * 3.2 + 1.6,
       color
     });
   }
 }
 
-function spawnFloatingText(x, y, text, color = "#fbbf24", scale = 1, vy = -1.4) {
+function spawnFloatingText(x, y, text, color = "#fbbf24", scale = 1, vy = -1.35) {
   if (!state.particles) return;
-  if (floatingTexts.length > 16) floatingTexts.shift();
-  floatingTexts.push({
-    x, y,
-    vy,
-    life: 1,
-    decay: 0.022,
-    text,
-    color,
-    scale
-  });
+  if (floatingTexts.length > 14) floatingTexts.shift();
+  floatingTexts.push({ x, y, vy, life: 1, decay: 0.024, text, color, scale });
 }
 
 function updateAndRenderCanvas() {
@@ -1806,14 +1755,22 @@ function updateAndRenderCanvas() {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-4. ÖKONOMIE, FORMELN & GEZIELTES DOM-UPDATING (Kein Ruckeln mehr!)
+4. ÖKONOMIE, TEURE SHOP-KOSTEN & PRESTIGE-SYSTEM (Max-Stufe 50 = 1 Prestige)
    ═══════════════════════════════════════════════════════════════════════════ */
 function getSpawnInterval() {
-  return Math.max(0.4, +(3.5 - (state.spawnTurboLvl - 1) * 0.35).toFixed(2));
+  return Math.max(0.45, +(3.5 - (state.spawnTurboLvl - 1) * 0.35).toFixed(2));
+}
+
+function getPrestigeStepMultiplier() {
+  return +(0.5 + (state.upgrades.prestigePowerLvl || 0) * 0.75).toFixed(2);
 }
 
 function getPrestigeMultiplier() {
-  return +(1 + state.prestigePoints * 0.5).toFixed(1);
+  return +(1 + state.prestigePoints * getPrestigeStepMultiplier()).toFixed(2);
+}
+
+function getIncomeCoreMultiplier() {
+  return 1 + (state.upgrades.incomeCoreLvl || 0) * 0.5;
 }
 
 function getFeverMultiplier() {
@@ -1822,25 +1779,27 @@ function getFeverMultiplier() {
 
 function getIncomePerSecond() {
   let base = 0;
-  for (const lvl of state.grid) {
+  for (let i = 0; i < GRID_SIZE; i++) {
+    const lvl = state.grid[i];
     if (lvl && LEVELS[lvl - 1]) {
       base += LEVELS[lvl - 1].income;
     }
   }
-  return Math.floor(base * state.combo * getPrestigeMultiplier() * getFeverMultiplier());
+  return Math.floor(base * getIncomeCoreMultiplier() * state.combo * getPrestigeMultiplier() * getFeverMultiplier());
 }
 
+/* Deutlich angehobene Shop-Kosten, damit Münzen langsam & wertvoll bleiben */
 function getCreatureCost() {
-  return Math.floor(25 * Math.pow(1.45, state.spawnLevel - 1));
+  return Math.floor(65 * Math.pow(1.78, state.spawnLevel - 1));
 }
 
 function getSpawnTurboCost() {
-  return Math.floor(150 * Math.pow(1.8, state.spawnTurboLvl - 1));
+  return Math.floor(650 * Math.pow(2.35, state.spawnTurboLvl - 1));
 }
 
 function getCatchupCost(lvl) {
   const inc = (LEVELS[Math.max(0, lvl - 1)] || LEVELS[0]).income;
-  return Math.max(15, Math.floor(inc * 2.2));
+  return Math.max(45, Math.floor(inc * 6.5));
 }
 
 function findMergeablePair() {
@@ -1874,25 +1833,33 @@ function getInstantMergeCost(pairLevel = null) {
   if (pair) {
     const lvl = pairLevel || pair[2];
     const inc = (LEVELS[Math.max(0, lvl - 1)] || LEVELS[0]).income;
-    return Math.max(40, Math.floor(inc * 3.5));
+    return Math.max(120, Math.floor(inc * 9.5));
   }
   const straggler = findLowestStraggler();
   if (straggler) {
     return getCatchupCost(straggler[1]);
   }
   const inc = (LEVELS[Math.max(0, state.spawnLevel - 1)] || LEVELS[0]).income;
-  return Math.max(40, Math.floor(inc * 3.5));
+  return Math.max(120, Math.floor(inc * 9.5));
 }
 
 function getMeteorCoinsReward() {
-  const baseIps = Math.max(15, getIncomePerSecond());
-  return Math.max(120, Math.floor(baseIps * 12));
+  const baseIps = Math.max(4, getIncomePerSecond());
+  return Math.max(35, Math.floor(baseIps * 7));
+}
+
+/* Prestige nur verfügbar, sobald Max-Stufe (Lv. 50) erreicht wurde -> bringt 1 (+ Prestige-Seelen) Prestige-Punkte */
+function canPrestigeNow() {
+  return state.highestLevel >= MAX_LVL;
 }
 
 function getPendingPrestigePoints() {
-  const bonusFromLvl = Math.max(0, Math.floor((state.highestLevel - 5) / 3));
-  const bonusFromCoins = Math.floor(Math.log10(Math.max(1, state.coins)) / 2);
-  return Math.max(0, bonusFromLvl + bonusFromCoins);
+  if (!canPrestigeNow()) return 0;
+  return 1 + (state.upgrades.prestigeSoulLvl || 0);
+}
+
+function getUpgradeCost(baseCost, lvl) {
+  return Math.floor(baseCost * Math.pow(1.6, lvl));
 }
 
 function formatNumber(num) {
@@ -1956,6 +1923,7 @@ function buildGridBoard() {
   }
 }
 
+/* Gezieltes DOM-Update: ändert nur veränderte Zellen, damit 100 Einheiten flüssig bleiben */
 function renderGrid(highlightIndex = null, animType = "") {
   for (let i = 0; i < GRID_SIZE; i++) {
     const lvl = state.grid[i];
@@ -1975,7 +1943,6 @@ function renderGrid(highlightIndex = null, animType = "") {
   }
 }
 
-/* Gecachte DOM-Referenzen für 60 FPS ohne Layout-Thrashing */
 const dom = {
   highestSub: document.getElementById("highest-subtitle"),
   coins: document.getElementById("coins-display"),
@@ -2005,9 +1972,13 @@ const dom = {
   mergeBtn: document.getElementById("instant-merge-btn"),
   turboBtn: document.getElementById("upgrade-spawn-btn"),
   prestigePoints: document.getElementById("prestige-points-display"),
+  prestigeSoulBtn: document.getElementById("buy-prestige-soul"),
+  prestigePowerBtn: document.getElementById("buy-prestige-power"),
+  incomeCoreBtn: document.getElementById("buy-income-core"),
   autoSpawnBtn: document.getElementById("buy-autospawn"),
   autoMergeBtn: document.getElementById("buy-automerge"),
   autoBuyBtn: document.getElementById("buy-autobuy"),
+  doPrestigeBtn: document.getElementById("do-prestige-btn"),
   toggleSound: document.getElementById("toggle-sound"),
   toggleParticles: document.getElementById("toggle-particles"),
   soundBtn: document.getElementById("sound-btn")
@@ -2041,13 +2012,13 @@ function updateHUD(force = false) {
   const straggler = !pair ? findLowestStraggler() : null;
   const mergeCost = getInstantMergeCost(pair ? pair[2] : null);
   const interval = getSpawnInterval();
-  const nextInterval = Math.max(0.4, +(3.5 - state.spawnTurboLvl * 0.35).toFixed(2));
+  const nextInterval = Math.max(0.45, +(3.5 - state.spawnTurboLvl * 0.35).toFixed(2));
 
   setTextIfChanged("highest", dom.highestSub, `Höchste Stufe: Lv. ${state.highestLevel} / ${MAX_LVL}`);
   setTextIfChanged("coins", dom.coins, formatNumber(state.coins));
   setTextIfChanged("income", dom.income, `+${formatNumber(income)}/s`);
   setTextIfChanged("combo", dom.combo, `${state.combo.toFixed(1)}x`);
-  setTextIfChanged("prestige", dom.prestige, `x${getPrestigeMultiplier().toFixed(1)}`);
+  setTextIfChanged("prestige", dom.prestige, `x${getPrestigeMultiplier().toFixed(2)}`);
 
   const feverOn = state.feverActiveSec > 0;
   dom.incomeCard.classList.toggle("fever-boost", feverOn);
@@ -2095,26 +2066,46 @@ function updateHUD(force = false) {
     setTextIfChanged("mergeCost", dom.mergeCost, `🪙 ${formatNumber(mergeCost)}`);
   }
 
-  setTextIfChanged("turboTag", dom.turboTag, interval <= 0.4 ? "MAX" : `LV.${state.spawnTurboLvl}`);
-  setTextIfChanged("turboDesc", dom.turboDesc, interval <= 0.4 ? "Max. Tempo (0.4s)" : `${interval.toFixed(1)}s → ${nextInterval.toFixed(1)}s`);
-  setTextIfChanged("turboCost", dom.turboCost, interval <= 0.4 ? "MAXIMAL" : `🪙 ${formatNumber(turboCost)}`);
+  setTextIfChanged("turboTag", dom.turboTag, interval <= 0.45 ? "MAX" : `LV.${state.spawnTurboLvl}`);
+  setTextIfChanged("turboDesc", dom.turboDesc, interval <= 0.45 ? "Max. Tempo (0.45s)" : `${interval.toFixed(1)}s → ${nextInterval.toFixed(1)}s`);
+  setTextIfChanged("turboCost", dom.turboCost, interval <= 0.45 ? "MAXIMAL" : `🪙 ${formatNumber(turboCost)}`);
 
   const hasEmpty = state.grid.some(v => v === null);
   const canMergeOrCatchup = Boolean(pair || straggler);
   dom.buyBtn.classList.toggle("is-disabled", state.coins < creatureCost || !hasEmpty);
   dom.mergeBtn.classList.toggle("is-disabled", !canMergeOrCatchup || state.coins < mergeCost);
-  dom.turboBtn.classList.toggle("is-disabled", state.coins < turboCost || interval <= 0.4);
+  dom.turboBtn.classList.toggle("is-disabled", state.coins < turboCost || interval <= 0.45);
 
   setTextIfChanged("pPoints", dom.prestigePoints, String(state.prestigePoints));
 
-  dom.autoSpawnBtn.disabled = state.upgrades.autoSpawn || state.prestigePoints < 1;
-  setTextIfChanged("autoSpawnTxt", dom.autoSpawnBtn, state.upgrades.autoSpawn ? "Aktiv" : "Kaufen (1)");
+  const soulCost = getUpgradeCost(2, state.upgrades.prestigeSoulLvl || 0);
+  dom.prestigeSoulBtn.disabled = state.prestigePoints < soulCost;
+  setTextIfChanged("soulTxt", dom.prestigeSoulBtn, `Kaufen (${soulCost}) · +${state.upgrades.prestigeSoulLvl || 0}`);
 
-  dom.autoMergeBtn.disabled = state.upgrades.autoMerge || state.prestigePoints < 3;
-  setTextIfChanged("autoMergeTxt", dom.autoMergeBtn, state.upgrades.autoMerge ? "Aktiv" : "Kaufen (3)");
+  const powerCost = getUpgradeCost(2, state.upgrades.prestigePowerLvl || 0);
+  dom.prestigePowerBtn.disabled = state.prestigePoints < powerCost;
+  setTextIfChanged("powerTxt", dom.prestigePowerBtn, `Kaufen (${powerCost}) · +${getPrestigeStepMultiplier().toFixed(2)}x`);
 
-  dom.autoBuyBtn.disabled = state.upgrades.autoBuy || state.prestigePoints < 5;
-  setTextIfChanged("autoBuyTxt", dom.autoBuyBtn, state.upgrades.autoBuy ? "Aktiv" : "Kaufen (5)");
+  const coreCost = getUpgradeCost(3, state.upgrades.incomeCoreLvl || 0);
+  dom.incomeCoreBtn.disabled = state.prestigePoints < coreCost;
+  setTextIfChanged("coreTxt", dom.incomeCoreBtn, `Kaufen (${coreCost}) · Lv.${state.upgrades.incomeCoreLvl || 0}`);
+
+  dom.autoSpawnBtn.disabled = state.upgrades.autoSpawn || state.prestigePoints < 4;
+  setTextIfChanged("autoSpawnTxt", dom.autoSpawnBtn, state.upgrades.autoSpawn ? "Aktiv" : "Kaufen (4)");
+
+  dom.autoMergeBtn.disabled = state.upgrades.autoMerge || state.prestigePoints < 6;
+  setTextIfChanged("autoMergeTxt", dom.autoMergeBtn, state.upgrades.autoMerge ? "Aktiv" : "Kaufen (6)");
+
+  dom.autoBuyBtn.disabled = state.upgrades.autoBuy || state.prestigePoints < 8;
+  setTextIfChanged("autoBuyTxt", dom.autoBuyBtn, state.upgrades.autoBuy ? "Aktiv" : "Kaufen (8)");
+
+  const readyPrestige = canPrestigeNow();
+  dom.doPrestigeBtn.disabled = !readyPrestige;
+  setTextIfChanged(
+    "doPrestigeTxt",
+    dom.doPrestigeBtn,
+    readyPrestige ? `Jetzt Prestige ausführen (+${getPendingPrestigePoints()} Pkt)` : `Prestige gesperrt (Lv. ${state.highestLevel}/${MAX_LVL})`
+  );
 
   dom.toggleSound.classList.toggle("on", state.sound);
   dom.toggleParticles.classList.toggle("on", state.particles);
@@ -2197,17 +2188,17 @@ function spawnCosmicMeteor() {
     if (type === "fever") {
       state.feverActiveSec = Math.min(FEVER_DURATION_SEC, state.feverActiveSec + METEOR_FEVER_BONUS_SEC);
       state.feverCooldownSec = Math.max(state.feverCooldownSec, state.feverActiveSec + 10);
-      spawnShockwave(cx, cy, "#e879f9", 115, 3.5);
-      spawnParticles(cx, cy, "#f5d0fe", 18, 1.25);
-      spawnFloatingText(cx, cy - 10, `🔥 +${METEOR_FEVER_BONUS_SEC}s FEVER!`, "#f5d0fe", 1.15, -1.5);
+      spawnShockwave(cx, cy, "#e879f9", 105, 3.2);
+      spawnParticles(cx, cy, "#f5d0fe", 14, 1.2);
+      spawnFloatingText(cx, cy - 10, `🔥 +${METEOR_FEVER_BONUS_SEC}s FEVER!`, "#f5d0fe", 1.12, -1.45);
       playMergeChord(20, 1.3, true);
       showToast(`Meteor getroffen: +${METEOR_FEVER_BONUS_SEC}s Cosmic Fever!`, "achievement");
     } else {
       const bonus = getMeteorCoinsReward();
       state.coins += bonus;
-      spawnShockwave(cx, cy, "#fbbf24", 110, 3.5);
-      spawnParticles(cx, cy, "#fde047", 18, 1.25);
-      spawnFloatingText(cx, cy - 10, `☄️ +${formatNumber(bonus)} 🪙`, "#fde047", 1.18, -1.5);
+      spawnShockwave(cx, cy, "#fbbf24", 100, 3.2);
+      spawnParticles(cx, cy, "#fde047", 14, 1.2);
+      spawnFloatingText(cx, cy - 10, `☄️ +${formatNumber(bonus)} 🪙`, "#fde047", 1.15, -1.45);
       playTone(740, "triangle", 0.14, 0.08);
       playTone(988, "sine", 0.18, 0.07, 0.05);
       showToast(`Meteor getroffen: +${formatNumber(bonus)} Münzen!`);
@@ -2230,7 +2221,7 @@ function spawnCosmicMeteor() {
   const arenaRect = arena.getBoundingClientRect();
   const spawnX = arenaRect.left + (arenaRect.width * xPct) / 100;
   const spawnY = arenaRect.top + (arenaRect.height * yPct) / 100;
-  spawnShockwave(spawnX, spawnY, rewardType === "fever" ? "#e879f9" : "#fbbf24", 62, 2.2);
+  spawnShockwave(spawnX, spawnY, rewardType === "fever" ? "#e879f9" : "#fbbf24", 58, 2);
   playTone(460, "sine", 0.1, 0.05);
   showToast("☄️ Kosmischer Meteor erschienen!");
 }
@@ -2253,8 +2244,8 @@ function spawnCreature(level = state.spawnLevel, countAsCrate = true) {
   const rect = tileElements[idx].getBoundingClientRect();
   const cx = rect.left + rect.width / 2;
   const cy = rect.top + rect.height / 2;
-  spawnShockwave(cx, cy, LEVELS[safeLvl - 1].color, 46, 2);
-  spawnParticles(cx, cy, LEVELS[safeLvl - 1].color, 10, 0.85);
+  spawnShockwave(cx, cy, LEVELS[safeLvl - 1].color, 42, 1.8);
+  spawnParticles(cx, cy, LEVELS[safeLvl - 1].color, 8, 0.8);
   playTone(320 + safeLvl * 7, "sine", 0.08, 0.05);
   return true;
 }
@@ -2284,9 +2275,9 @@ function promoteStragglerUnit(idx, isFreeAuto = false) {
   const cy = rect.top + rect.height / 2;
   const unitColor = LEVELS[nextLvl - 1].color;
 
-  spawnShockwave(cx, cy, "#38bdf8", 74, 2.5);
-  spawnParticles(cx, cy, unitColor, 14, 1.1);
-  spawnFloatingText(cx, cy - 10, `▲ Lv.${nextLvl}`, "#7dd3fc", 1.05, -1.4);
+  spawnShockwave(cx, cy, "#38bdf8", 68, 2.2);
+  spawnParticles(cx, cy, unitColor, 10, 1.0);
+  spawnFloatingText(cx, cy - 10, `▲ Lv.${nextLvl}`, "#7dd3fc", 1.02, -1.35);
   playMergeChord(nextLvl, state.combo, isNew);
 
   if (!isFreeAuto) {
@@ -2307,7 +2298,7 @@ function performMerge(fromIdx, toIdx) {
   state.combo = Math.min(10.0, +(state.combo + 0.1).toFixed(1));
   state.comboTimer = 4.5;
 
-  const bonusCoins = Math.floor(LEVELS[nextLvl - 1].income * 3 * state.combo * getFeverMultiplier());
+  const bonusCoins = Math.floor(LEVELS[nextLvl - 1].income * 1.4 * state.combo * getFeverMultiplier());
   state.coins += bonusCoins;
 
   const isNew = checkProgressAndAchievements(nextLvl);
@@ -2323,11 +2314,11 @@ function performMerge(fromIdx, toIdx) {
   const cy = rect.top + rect.height / 2;
   const unitColor = LEVELS[nextLvl - 1].color;
 
-  spawnShockwave(cx, cy, unitColor, isNew ? 105 : 78, isNew ? 3.5 : 2.6);
-  spawnParticles(cx, cy, unitColor, isNew ? 22 : 15, isNew ? 1.35 : 1.15);
-  spawnFloatingText(cx, cy - 10, `+${formatNumber(bonusCoins)} 🪙`, "#fbbf24", isNew ? 1.18 : 1.02, -1.5);
+  spawnShockwave(cx, cy, unitColor, isNew ? 92 : 68, isNew ? 3 : 2.2);
+  spawnParticles(cx, cy, unitColor, isNew ? 16 : 11, isNew ? 1.25 : 1.05);
+  spawnFloatingText(cx, cy - 10, `+${formatNumber(bonusCoins)} 🪙`, "#fbbf24", isNew ? 1.12 : 1.0, -1.4);
   if (state.combo >= 1.2) {
-    spawnFloatingText(cx, cy - 26, `${state.combo.toFixed(1)}x COMBO`, "#f472b6", 0.9, -1.3);
+    spawnFloatingText(cx, cy - 26, `${state.combo.toFixed(1)}x COMBO`, "#f472b6", 0.88, -1.25);
   }
 
   playMergeChord(nextLvl, state.combo, isNew);
@@ -2354,9 +2345,9 @@ function activateCosmicFever() {
   const rect = dom.arenaFrame.getBoundingClientRect();
   const cx = rect.left + rect.width / 2;
   const cy = rect.top + rect.height / 2;
-  spawnShockwave(cx, cy, "#fbbf24", 130, 3.8);
-  spawnParticles(cx, cy, "#f472b6", 24, 1.35);
-  spawnFloatingText(cx, cy, "🔥 2x COSMIC FEVER!", "#fde047", 1.25, -1.6);
+  spawnShockwave(cx, cy, "#fbbf24", 115, 3.2);
+  spawnParticles(cx, cy, "#f472b6", 18, 1.25);
+  spawnFloatingText(cx, cy, "🔥 2x COSMIC FEVER!", "#fde047", 1.2, -1.5);
 
   playMergeChord(22, 1.4, true);
   showToast(`Cosmic Fever aktiv! 2x Einkommen für ${FEVER_DURATION_SEC}s`, "achievement");
@@ -2364,7 +2355,6 @@ function activateCosmicFever() {
   saveState();
 }
 
-/* Drag & Drop + Doppeltipp für Quanten-Aufwertung */
 let dragSourceIdx = null;
 let dragHoverIdx = null;
 let activePointerId = null;
@@ -2540,7 +2530,7 @@ function buyCreatureAction() {
     return;
   }
   state.coins -= cost;
-  if (state.crates % 4 === 0 && state.spawnLevel === state.maxSpawnLevel && state.maxSpawnLevel < MAX_LVL) {
+  if (state.crates % 5 === 0 && state.spawnLevel === state.maxSpawnLevel && state.maxSpawnLevel < MAX_LVL) {
     state.maxSpawnLevel += 1;
     state.spawnLevel = state.maxSpawnLevel;
     renderGrid();
@@ -2576,7 +2566,7 @@ function instantMergeAction() {
 function upgradeTurboAction() {
   const cost = getSpawnTurboCost();
   const interval = getSpawnInterval();
-  if (state.coins < cost || interval <= 0.4) return;
+  if (state.coins < cost || interval <= 0.45) return;
   state.coins -= cost;
   state.spawnTurboLvl += 1;
   const newInterval = getSpawnInterval();
@@ -2630,18 +2620,19 @@ document.getElementById("mode-desktop-btn").addEventListener("click", () => {
 });
 
 document.getElementById("do-prestige-btn").addEventListener("click", () => {
-  const gained = getPendingPrestigePoints();
-  if (gained <= 0) {
-    showToast("Noch keine Prestige-Punkte verfügbar!");
+  if (!canPrestigeNow()) {
+    showToast(`Erst ab Stufe ${MAX_LVL} möglich! (Aktuell: Lv. ${state.highestLevel})`);
     return;
   }
+  const gained = getPendingPrestigePoints();
   removeActiveMeteor();
   meteorSpawnCountdown = randomMeteorSpawnDelay();
   state.prestigePoints += gained;
   state.prestiges += 1;
-  state.coins = 100;
+  state.coins = 40;
   state.spawnLevel = 1;
   state.maxSpawnLevel = 1;
+  state.highestLevel = 1;
   state.spawnTurboLvl = 1;
   state.spawnTimer = 0;
   state.combo = 1.0;
@@ -2653,13 +2644,43 @@ document.getElementById("do-prestige-btn").addEventListener("click", () => {
   renderGrid(0, "anim-merge");
   updateHUD(true);
   saveState();
-  showToast(`+${gained} Prestige-Punkte erhalten!`, "achievement");
+  showToast(`+${gained} Prestige-Punkt${gained === 1 ? "" : "e"} erhalten!`, "achievement");
   playMergeChord(25, 1.5, true);
 });
 
+document.getElementById("buy-prestige-soul").addEventListener("click", () => {
+  const cost = getUpgradeCost(2, state.upgrades.prestigeSoulLvl || 0);
+  if (state.prestigePoints < cost) return;
+  state.prestigePoints -= cost;
+  state.upgrades.prestigeSoulLvl = (state.upgrades.prestigeSoulLvl || 0) + 1;
+  updateHUD(true);
+  saveState();
+  showToast("Prestige-Seelen aufgewertet!");
+});
+
+document.getElementById("buy-prestige-power").addEventListener("click", () => {
+  const cost = getUpgradeCost(2, state.upgrades.prestigePowerLvl || 0);
+  if (state.prestigePoints < cost) return;
+  state.prestigePoints -= cost;
+  state.upgrades.prestigePowerLvl = (state.upgrades.prestigePowerLvl || 0) + 1;
+  updateHUD(true);
+  saveState();
+  showToast("Prestige-Macht erhöht!");
+});
+
+document.getElementById("buy-income-core").addEventListener("click", () => {
+  const cost = getUpgradeCost(3, state.upgrades.incomeCoreLvl || 0);
+  if (state.prestigePoints < cost) return;
+  state.prestigePoints -= cost;
+  state.upgrades.incomeCoreLvl = (state.upgrades.incomeCoreLvl || 0) + 1;
+  updateHUD(true);
+  saveState();
+  showToast("Einkommens-Kern verstärkt!");
+});
+
 document.getElementById("buy-autospawn").addEventListener("click", () => {
-  if (state.upgrades.autoSpawn || state.prestigePoints < 1) return;
-  state.prestigePoints -= 1;
+  if (state.upgrades.autoSpawn || state.prestigePoints < 4) return;
+  state.prestigePoints -= 4;
   state.upgrades.autoSpawn = true;
   updateHUD(true);
   saveState();
@@ -2667,8 +2688,8 @@ document.getElementById("buy-autospawn").addEventListener("click", () => {
 });
 
 document.getElementById("buy-automerge").addEventListener("click", () => {
-  if (state.upgrades.autoMerge || state.prestigePoints < 3) return;
-  state.prestigePoints -= 3;
+  if (state.upgrades.autoMerge || state.prestigePoints < 6) return;
+  state.prestigePoints -= 6;
   state.upgrades.autoMerge = true;
   updateHUD(true);
   saveState();
@@ -2676,8 +2697,8 @@ document.getElementById("buy-automerge").addEventListener("click", () => {
 });
 
 document.getElementById("buy-autobuy").addEventListener("click", () => {
-  if (state.upgrades.autoBuy || state.prestigePoints < 5) return;
-  state.prestigePoints -= 5;
+  if (state.upgrades.autoBuy || state.prestigePoints < 8) return;
+  state.prestigePoints -= 8;
   state.upgrades.autoBuy = true;
   updateHUD(true);
   saveState();
@@ -2917,7 +2938,6 @@ document.getElementById("reset-btn").addEventListener("click", () => {
   showToast("Spielstand zurückgesetzt!");
 });
 
-/* Admin Panel Logik (Code: admin123) */
 function openAdminModal() {
   document.getElementById("admin-pass").value = "";
   document.getElementById("admin-modal").classList.add("open");
@@ -2985,19 +3005,19 @@ document.getElementById("admin-money").addEventListener("click", () => {
 
 document.getElementById("admin-max").addEventListener("click", () => {
   state.coins += 1e12;
-  state.maxSpawnLevel = Math.min(MAX_LVL, state.maxSpawnLevel + 10);
-  state.spawnLevel = state.maxSpawnLevel;
+  state.maxSpawnLevel = MAX_LVL;
+  state.spawnLevel = MAX_LVL;
   state.spawnTurboLvl = Math.min(20, state.spawnTurboLvl + 5);
   state.unlocked = MAX_LVL;
   state.highestLevel = MAX_LVL;
   for (let i = 0; i < 6; i++) {
-    spawnCreature(Math.min(MAX_LVL, state.spawnLevel), false);
+    spawnCreature(MAX_LVL, false);
   }
   checkProgressAndAchievements(MAX_LVL);
   renderGrid();
   updateHUD(true);
   saveState();
-  showToast("Fortschritt maximiert!", "admin");
+  showToast("Fortschritt maximiert (Lv. 50)!", "admin");
 });
 
 document.getElementById("admin-prestige").addEventListener("click", () => {
@@ -3012,7 +3032,7 @@ function checkOfflineProgress() {
   const elapsedSec = Math.max(0, (now - (state.lastSave || now)) / 1000);
   if (elapsedSec >= 10) {
     const cappedSec = Math.min(elapsedSec, 28800);
-    const earned = Math.floor(getIncomePerSecond() * cappedSec * 0.5);
+    const earned = Math.floor(getIncomePerSecond() * cappedSec * 0.35);
     if (earned > 0) {
       pendingOfflineCoins = earned;
       document.getElementById("offline-coins-text").textContent = `+${formatNumber(earned)} 🪙`;
@@ -3031,7 +3051,7 @@ document.getElementById("claim-offline-btn").addEventListener("click", () => {
 });
 
 /* ═══════════════════════════════════════════════════════════════════════════
-7. HAUPTSCHLEIFE (GAME LOOP – Butterweich & ohne DOM-Bremse)
+7. HAUPTSCHLEIFE (GAME LOOP – Flüssig auch bei vollem 10x10-Feld)
    ═══════════════════════════════════════════════════════════════════════════ */
 buildGridBoard();
 applyControlMode(state.controlMode);
@@ -3076,9 +3096,9 @@ function gameLoop(now) {
   if (ips > 0) {
     state.coins += ips * dt;
     incomeTickAccumulator += dt;
-    if (incomeTickAccumulator >= 1.8) {
+    if (incomeTickAccumulator >= 2.0) {
       incomeTickAccumulator = 0;
-      const tickGain = Math.max(1, Math.floor(ips * 1.8));
+      const tickGain = Math.max(1, Math.floor(ips * 2.0));
       const r = dom.incomeCard.getBoundingClientRect();
       spawnFloatingText(
         r.left + r.width / 2,
@@ -3112,7 +3132,7 @@ function gameLoop(now) {
 
   if (state.upgrades.autoBuy) {
     const tCost = getSpawnTurboCost();
-    if (state.coins >= tCost && getSpawnInterval() > 0.4) {
+    if (state.coins >= tCost && getSpawnInterval() > 0.45) {
       state.coins -= tCost;
       state.spawnTurboLvl += 1;
       updateHUD();

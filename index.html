@@ -423,13 +423,15 @@ body.mode-desktop .kbd-hint {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-7. DYNAMISCHE EINHEITEN & QUANTEN-AUFWERTUNG FÜR NACHZÜGLER
+7. 50 KOMPLETT UNTERSCHIEDLICHE STUFEN-DESIGNS (Stufe 1 bis 50)
    ═══════════════════════════════════════════════════════════════════════════ */
 .unit {
   position: relative;
-  width: 90%;
-  height: 90%;
-  display: flex; align-items: center; justify-content: center;
+  width: 92%;
+  height: 92%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: grab;
   touch-action: none;
   transition: transform 0.12s ease-out;
@@ -442,55 +444,141 @@ body.mode-desktop .kbd-hint {
   content: "▲";
   position: absolute;
   top: -3px;
-  right: -2px;
-  font-size: 0.44rem;
+  left: -2px;
+  font-size: 0.42rem;
   line-height: 1;
   color: #38bdf8;
   background: rgba(2, 6, 18, 0.92);
   border: 1px solid rgba(56, 189, 248, 0.85);
   border-radius: 99px;
-  padding: 1px 2.5px;
-  z-index: 25;
+  padding: 1px 2px;
+  z-index: 30;
   pointer-events: none;
-}
-.unit.can-catchup .unit-inner {
-  border-style: dashed;
-  border-color: #7dd3fc;
 }
 
 .unit-inner {
-  width: 100%; height: 100%;
-  display: flex; align-items: center; justify-content: center;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   position: relative;
-  border-radius: 34%;
-  border: 1.5px solid rgba(255, 255, 255, 0.48);
-  background:
-    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.42), transparent 55%),
-    var(--unit-color, #38bdf8);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.55);
+  background: var(--u-bg);
+  border: var(--u-border, 1.5px solid rgba(255, 255, 255, 0.45));
+  border-radius: var(--u-radius, 35%);
+  clip-path: var(--u-clip, none);
+  box-shadow: var(--u-shadow, 0 2px 6px rgba(0, 0, 0, 0.55));
+  transform: var(--u-rot, none);
 }
 
-.unit.tier-uncommon .unit-inner { border-radius: 30%; }
-.unit.tier-rare .unit-inner { border-radius: 50%; }
-.unit.tier-epic .unit-inner { border-radius: 26%; transform: rotate(45deg); }
-.unit.tier-epic .unit-num { transform: rotate(-45deg); }
-.unit.tier-legendary .unit-inner { border-radius: 50%; border-color: var(--gold-bright); }
-.unit.tier-mythic .unit-inner { border-radius: 32%; border-color: #fca5a5; }
-.unit.tier-cosmic .unit-inner { border-radius: 50%; border-color: #f9a8d4; }
-.unit.tier-divine .unit-inner { border-radius: 50%; border-color: var(--gold-bright); }
-.unit.tier-transcendent .unit-inner { border-radius: 28%; border-color: #e9d5ff; }
-.unit.tier-supreme .unit-inner {
-  border-radius: 50%;
-  border: 2px solid #fff;
-  background: conic-gradient(from 0deg, #38bdf8, #a855f7, #ec4899, #fbbf24, #10b981, #38bdf8);
+.unit-glyph {
+  font-size: 0.54rem;
+  line-height: 1;
+  margin-bottom: 1px;
+  pointer-events: none;
+  z-index: 20;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85));
+  transform: var(--u-counter, none);
 }
 
 .unit-num {
-  font-size: 0.64rem; font-weight: 900; color: #fff;
+  font-size: 0.58rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--u-num-color, #ffffff);
   text-shadow: 0 1px 2px #000, 0 0 4px #000;
-  pointer-events: none; z-index: 20;
+  pointer-events: none;
+  z-index: 20;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  transform: var(--u-counter, none);
 }
+
+/* Dekorative Spezial-Akzente (Kronen, Ringe, Heiligenscheine, Auren) */
+.unit.has-crown .unit-inner::before {
+  content: "👑";
+  position: absolute;
+  top: -7px;
+  font-size: 0.52rem;
+  line-height: 1;
+  z-index: 25;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px #000);
+}
+.unit.has-ring .unit-inner::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--u-accent, #fde047);
+  pointer-events: none;
+  z-index: 15;
+}
+.unit.has-halo .unit-inner {
+  outline: 1.5px solid var(--u-accent, #fef08a);
+  outline-offset: 1px;
+}
+
+/* --- INDIVIDUELLE OPTIK FÜR ALLE 50 STUFEN --- */
+/* 1-10: Gewöhnlich (10 komplett verschiedene Formen & Farben) */
+.lvl-1  { --u-bg: linear-gradient(135deg, #64748b, #334155); --u-radius: 50%; --u-border: 1.5px solid #cbd5e1; }
+.lvl-2  { --u-bg: linear-gradient(145deg, #0ea5e9, #0369a1); --u-radius: 22%; --u-border: 1.5px solid #bae6fd; }
+.lvl-3  { --u-bg: linear-gradient(135deg, #10b981, #065f46); --u-radius: 50% 18% 50% 18%; --u-border: 1.5px solid #6ee7b7; }
+.lvl-4  { --u-bg: radial-gradient(circle at 30% 30%, #fbbf24, #b45309); --u-radius: 14%; --u-border: 1.5px solid #fef08a; --u-rot: rotate(12deg); --u-counter: rotate(-12deg); }
+.lvl-5  { --u-bg: linear-gradient(160deg, #f97316, #9a3412); --u-clip: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%); --u-border: none; --u-shadow: 0 0 8px rgba(249,115,22,0.55); }
+.lvl-6  { --u-bg: linear-gradient(135deg, #3b82f6, #1e3a8a); --u-radius: 38% 12% 38% 12%; --u-border: 1.5px solid #93c5fd; }
+.lvl-7  { --u-bg: linear-gradient(135deg, #06b6d4, #155e75); --u-clip: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); --u-border: none; }
+.lvl-8  { --u-bg: radial-gradient(circle at 35% 30%, #f472b6, #831843); --u-radius: 50%; --u-border: 2px dotted #fbcfe8; }
+.lvl-9  { --u-bg: linear-gradient(135deg, #84cc16, #3f6212); --u-radius: 16% 50% 16% 50%; --u-border: 1.5px solid #d9f99d; }
+.lvl-10 { --u-bg: linear-gradient(135deg, #ef4444, #7f1d1d); --u-clip: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%); --u-border: none; --u-shadow: 0 0 10px rgba(239,68,68,0.6); }
+
+/* 11-20: Ungewöhnlich */
+.lvl-11 { --u-bg: linear-gradient(135deg, #a855f7, #4c1d95); --u-radius: 42% 8% 42% 8%; --u-border: 1.5px solid #e9d5ff; }
+.lvl-12 { --u-bg: conic-gradient(from 45deg, #22d3ee, #0284c7, #22d3ee); --u-radius: 50%; --u-border: 2px solid #cffafe; }
+.lvl-13 { --u-bg: linear-gradient(135deg, #f59e0b, #dc2626); --u-clip: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); --u-border: none; }
+.lvl-14 { --u-bg: linear-gradient(135deg, #14b8a6, #115e59); --u-radius: 26% 65% 26% 65%; --u-border: 1.5px solid #99f6e4; }
+.lvl-15 { --u-bg: radial-gradient(circle at 30% 30%, #c084fc, #312e81); --u-radius: 50%; --u-border: 2px double #f3e8ff; }
+.lvl-16 { --u-bg: linear-gradient(150deg, #fb7185, #881337); --u-clip: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%); --u-border: none; }
+.lvl-17 { --u-bg: linear-gradient(135deg, #6366f1, #1e1b4b); --u-radius: 18%; --u-border: 2px solid #a5b4fc; --u-rot: rotate(45deg); --u-counter: rotate(-45deg); }
+.lvl-18 { --u-bg: linear-gradient(135deg, #34d399, #047857); --u-radius: 55% 15% 55% 15%; --u-border: 1.5px solid #a7f3d0; }
+.lvl-19 { --u-bg: linear-gradient(135deg, #facc15, #a16207); --u-clip: polygon(50% 0%, 63% 38%, 100% 38%, 69% 59%, 82% 100%, 50% 75%, 18% 100%, 31% 59%, 0% 38%, 37% 38%); --u-border: none; }
+.lvl-20 { --u-bg: linear-gradient(135deg, #38bdf8, #818cf8); --u-radius: 50%; --u-border: 2px solid #e0f2fe; --u-shadow: 0 0 12px rgba(56,189,248,0.7); }
+
+/* 21-30: Selten */
+.lvl-21 { --u-bg: linear-gradient(135deg, #e879f9, #701a75); --u-radius: 12% 48% 12% 48%; --u-border: 1.5px solid #fae8ff; }
+.lvl-22 { --u-bg: linear-gradient(135deg, #2dd4bf, #0f766e); --u-clip: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%); --u-border: none; }
+.lvl-23 { --u-bg: radial-gradient(circle at 35% 25%, #fdba74, #9a3412); --u-radius: 50% 50% 14% 14%; --u-border: 1.5px solid #ffedd5; }
+.lvl-24 { --u-bg: linear-gradient(135deg, #60a5fa, #1d4ed8); --u-radius: 20%; --u-border: 2px dashed #dbeafe; }
+.lvl-25 { --u-bg: conic-gradient(from 120deg, #ec4899, #8b5cf6, #06b6d4, #ec4899); --u-radius: 50%; --u-border: 2px solid #fdf2f8; }
+.lvl-26 { --u-bg: linear-gradient(135deg, #4ade80, #166534); --u-clip: polygon(50% 0%, 100% 25%, 82% 100%, 18% 100%, 0% 25%); --u-border: none; }
+.lvl-27 { --u-bg: linear-gradient(135deg, #c026d3, #4a044e); --u-radius: 45% 10% 45% 10%; --u-border: 1.5px solid #f5d0fe; }
+.lvl-28 { --u-bg: linear-gradient(135deg, #f43f5e, #881337); --u-radius: 16%; --u-border: 2px solid #ffe4e6; --u-rot: rotate(22deg); --u-counter: rotate(-22deg); }
+.lvl-29 { --u-bg: linear-gradient(135deg, #38bdf8, #0e7490); --u-radius: 50%; --u-border: 2px double #bae6fd; }
+.lvl-30 { --u-bg: linear-gradient(135deg, #fbbf24, #b91c1c); --u-clip: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%); --u-border: none; --u-shadow: 0 0 14px rgba(251,191,36,0.75); }
+
+/* 31-40: Episch */
+.lvl-31 { --u-bg: linear-gradient(135deg, #8b5cf6, #3b0764); --u-radius: 50% 15% 50% 15%; --u-border: 2px solid #ddd6fe; }
+.lvl-32 { --u-bg: linear-gradient(135deg, #06b6d4, #1e3a8a); --u-clip: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); --u-border: none; }
+.lvl-33 { --u-bg: radial-gradient(circle at 30% 30%, #f9a8d4, #9d174d); --u-radius: 50%; --u-border: 2px solid #fce7f3; }
+.lvl-34 { --u-bg: linear-gradient(135deg, #a3e635, #15803d); --u-radius: 24%; --u-border: 2px solid #ecfccb; --u-rot: rotate(45deg); --u-counter: rotate(-45deg); }
+.lvl-35 { --u-bg: conic-gradient(from 0deg, #f59e0b, #ef4444, #a855f7, #3b82f6, #f59e0b); --u-radius: 50%; --u-border: 2px solid #fef9c3; }
+.lvl-36 { --u-bg: linear-gradient(135deg, #22d3ee, #7e22ce); --u-clip: polygon(50% 0%, 63% 38%, 100% 38%, 69% 59%, 82% 100%, 50% 75%, 18% 100%, 31% 59%, 0% 38%, 37% 38%); --u-border: none; }
+.lvl-37 { --u-bg: linear-gradient(135deg, #fb7185, #4c0519); --u-radius: 14% 52% 14% 52%; --u-border: 2px solid #fecdd3; }
+.lvl-38 { --u-bg: linear-gradient(135deg, #67e8f9, #1d4ed8); --u-radius: 50% 50% 12% 12%; --u-border: 2px solid #cffafe; }
+.lvl-39 { --u-bg: linear-gradient(135deg, #d8b4fe, #6b21a8); --u-clip: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%); --u-border: none; }
+.lvl-40 { --u-bg: linear-gradient(135deg, #fde047, #d97706); --u-radius: 50%; --u-border: 2px solid #ffffff; --u-shadow: 0 0 16px rgba(250,204,21,0.85); }
+
+/* 41-50: Legendär / Kosmisch / Finale */
+.lvl-41 { --u-bg: linear-gradient(135deg, #ec4899, #4c1d95); --u-radius: 36% 10% 36% 10%; --u-border: 2px solid #fbcfe8; }
+.lvl-42 { --u-bg: linear-gradient(135deg, #34d399, #0369a1); --u-clip: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%); --u-border: none; }
+.lvl-43 { --u-bg: conic-gradient(from 90deg, #38bdf8, #e879f9, #fbbf24, #38bdf8); --u-radius: 50%; --u-border: 2px solid #ffffff; }
+.lvl-44 { --u-bg: linear-gradient(135deg, #f43f5e, #7c2d12); --u-radius: 22%; --u-border: 2px solid #ffe4e6; --u-rot: rotate(45deg); --u-counter: rotate(-45deg); }
+.lvl-45 { --u-bg: radial-gradient(circle at 30% 30%, #e9d5ff, #581c87); --u-radius: 50%; --u-border: 2px double #f3e8ff; }
+.lvl-46 { --u-bg: linear-gradient(135deg, #2dd4bf, #4338ca); --u-clip: polygon(50% 0%, 63% 38%, 100% 38%, 69% 59%, 82% 100%, 50% 75%, 18% 100%, 31% 59%, 0% 38%, 37% 38%); --u-border: none; }
+.lvl-47 { --u-bg: linear-gradient(135deg, #fbbf24, #be185d); --u-radius: 16% 52% 16% 52%; --u-border: 2px solid #fef08a; }
+.lvl-48 { --u-bg: linear-gradient(135deg, #818cf8, #0f766e); --u-clip: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); --u-border: none; }
+.lvl-49 { --u-bg: conic-gradient(from 180deg, #f472b6, #38bdf8, #a855f7, #fbbf24, #f472b6); --u-radius: 50%; --u-border: 2px solid #fef08a; }
+.lvl-50 { --u-bg: conic-gradient(from 0deg, #fde047, #ec4899, #8b5cf6, #06b6d4, #10b981, #fde047); --u-radius: 50%; --u-border: 2px solid #ffffff; --u-shadow: 0 0 20px rgba(254,240,138,0.95); }
 
 /* ═══════════════════════════════════════════════════════════════════════════
 8. DRAG GHOST
@@ -504,7 +592,7 @@ body.mode-desktop .kbd-hint {
   filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.85));
 }
 #drag-ghost .unit { width: 100% !important; height: 100% !important; }
-#drag-ghost .unit::after { display: none; }
+#drag-ghost .unit.can-catchup::after { display: none; }
 
 /* ═══════════════════════════════════════════════════════════════════════════
 9. SHOP, SPAWN-LEVEL-REGLER & KASKADEN-MERGE
@@ -716,10 +804,13 @@ body.mode-desktop .kbd-hint {
 }
 .dex-card.locked { opacity: 0.45; filter: grayscale(1); }
 .dex-avatar {
-  width: 46px; height: 46px; flex-shrink: 0;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1rem; font-weight: 900; color: #fff;
-  border-radius: 12px; border: 2px solid;
+  width: 48px; height: 48px; flex-shrink: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 0.76rem; font-weight: 900; color: #fff;
+  background: var(--u-bg, #1e293b);
+  border: var(--u-border, 2px solid #475569);
+  border-radius: var(--u-radius, 12px);
+  clip-path: var(--u-clip, none);
 }
 .dex-meta { flex: 1; min-width: 0; }
 .dex-meta-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
@@ -908,7 +999,7 @@ body.mode-desktop .kbd-hint {
   <header class="top-header">
     <div class="logo-block" id="admin-trigger" title="5x tippen für Admin-Panel">
       <div class="logo-title">BIG BANG EVOLUTION</div>
-      <div class="logo-sub" id="highest-subtitle">Höchste Stufe: Lv. 1 / 100</div>
+      <div class="logo-sub" id="highest-subtitle">Höchste Stufe: Lv. 1 / 50</div>
     </div>
     <div class="nav-btns">
       <button type="button" class="icon-btn" id="sound-btn" aria-label="Sound">🔊</button>
@@ -1014,7 +1105,7 @@ body.mode-desktop .kbd-hint {
     <div class="stats-summary">
       <div><span>Merges</span><strong id="stat-merges">0</strong></div>
       <div><span>Spawns</span><strong id="stat-crates">0</strong></div>
-      <div><span>Fortschritt</span><strong id="stat-progress">1/100</strong></div>
+      <div><span>Fortschritt</span><strong id="stat-progress">1/50</strong></div>
     </div>
     <div class="dex-items" id="index-list"></div>
   </div>
@@ -1151,11 +1242,11 @@ body.mode-desktop .kbd-hint {
 
 <script>
 /* ═══════════════════════════════════════════════════════════════════════════
-1. DATEN & KONSTANTEN (100 Einzigartige Stufen)
+1. DATEN & KONSTANTEN (Exakt 50 komplett unterschiedliche Stufen)
    ═══════════════════════════════════════════════════════════════════════════ */
-const MAX_LVL = 100;
+const MAX_LVL = 50;
 const GRID_SIZE = 100;
-const STORAGE_KEY = "bbe_cosmic_10x10_v4";
+const STORAGE_KEY = "bbe_cosmic_10x10_v5_50lvl";
 const FEVER_DURATION_SEC = 25;
 const FEVER_COOLDOWN_SEC = 60;
 const METEOR_SPAWN_MIN_SEC = 14;
@@ -1164,42 +1255,91 @@ const METEOR_LIFETIME_SEC = 8.5;
 const METEOR_FEVER_BONUS_SEC = 8;
 const ADMIN_CODE = "admin123";
 
-const NAMES = [
-  "Der Anfang","Erste Schritte","Locken & Style","Hype-Modus","Energie-Boost","Shadow Hoodie","Neon-Puls","Sternenkind","Plasma-Kern","Überladung",
-  "Nova-Explosion","Quanten-Sprung","Zeit-Riss","Galaxie-Wanderer","Kosmischer Krieger","Pulsar-Meister","Schwarzes Loch","Nebel-Wächter","Supernova","Quasar",
-  "Hyperraum","Dimensions-Reisender","Sternen-Zerstörer","Kosmos-Titan","Universum-Schmied","Multiversum","Void-Lord","Äonen-Wächter","Der Ewige","Unendlichkeit",
-  "Kosmischer Gott","Schöpfer","Big Bang Boss","Singularität","Omega","Alpha","Titan der Zeit","Schicksalsweber","Ewigkeits-Kaiser","Sternen-König",
-  "Galaxien-Herrscher","Kosmos-Kaiser","Urknall-Meister","Dimensions-Gott","Allmächtiger","Omnipotenter","Der Unendliche","Das Absolute","Nullpunkt","∞ Ewige Legende",
-  "Lichtbrecher","Dunkelheits-Fürst","Astral-Wanderer","Geist der Sterne","Materie-Meister","Antimaterie-Kern","Wurmloch-Pilot","Gravitations-Held","Entropie-Bringer","Schicksals-Schmied",
-  "Zeitloser Wächter","Echos des Urknalls","Kosmischer Architekt","Sternen-Staub","Galaxien-Samen","Planeten-Bildner","Lebensfunke","Bewusstseins-Kern","Aufgestiegener","Transzendenter",
-  "Göttlicher Funke","Himmlischer Bote","Erzengel","Seraph","Cherub","Thron-Wächter","Herrschaft","Kraft","Macht","Fürstentum",
-  "Unendliche Weisheit","Ewige Liebe","Kosmisches Bewusstsein","Universum-Seele","Das Eine","Der Ursprung","Der Schöpfer","Die Quelle","Das Nichts","Die Leere",
-  "Urknall","Kosmischer Staub","Sternen-Nebel","Galaxie","Universum","Multiversum","Omniversum","Metaversum","Megaversum","Gigaversum"
+const LEVEL_SPECS = [
+  { name: "Urknall-Funke",     glyph: "✦",  accent: "#e2e8f0" },
+  { name: "Quanten-Tropfen",   glyph: "💧", accent: "#7dd3fc" },
+  { name: "Photonen-Blatt",    glyph: "🍃", accent: "#6ee7b7" },
+  { name: "Gold-Kristall",     glyph: "◆",  accent: "#fef08a" },
+  { name: "Glut-Pyramide",     glyph: "🔺", accent: "#fdba74" },
+  { name: "Magnet-Kapsel",     glyph: "🧲", accent: "#93c5fd" },
+  { name: "Plasma-Sechseck",   glyph: "⬢",  accent: "#a5f3fc" },
+  { name: "Nebel-Perle",       glyph: "🫧", accent: "#fbcfe8" },
+  { name: "Smaragd-Ranke",     glyph: "🌿", accent: "#d9f99d" },
+  { name: "Magma-Schild",      glyph: "🛡️", accent: "#fca5a5" },
+  { name: "Void-Klinge",       glyph: "⚔️", accent: "#e9d5ff" },
+  { name: "Zyklon-Wirbel",     glyph: "🌀", accent: "#cffafe" },
+  { name: "Solar-Diamant",     glyph: "💠", accent: "#fde68a" },
+  { name: "Äther-Tropfen",     glyph: "💎", accent: "#99f6e4" },
+  { name: "Astral-Linse",      glyph: "🔮", accent: "#f3e8ff" },
+  { name: "Kometen-Speer",     glyph: "☄️", accent: "#fecdd3" },
+  { name: "Chrono-Würfel",     glyph: "⏳", accent: "#c7d2fe" },
+  { name: "Bio-Schwinge",      glyph: "🦋", accent: "#a7f3d0" },
+  { name: "Sternen-Zacke",     glyph: "⭐", accent: "#fef08a" },
+  { name: "Aurora-Orb",        glyph: "🌐", accent: "#e0f2fe" },
+  { name: "Hyper-Klaue",       glyph: "⚡", accent: "#fae8ff" },
+  { name: "Kryo-Achteck",      glyph: "❄️", accent: "#ccfbf1" },
+  { name: "Titan-Glocke",      glyph: "🔔", accent: "#ffedd5" },
+  { name: "Pulsar-Rahmen",     glyph: "📡", accent: "#dbeafe" },
+  { name: "Prisma-Rad",        glyph: "🎡", accent: "#fdf2f8" },
+  { name: "Gaia-Kelch",        glyph: "🏆", accent: "#dcfce7" },
+  { name: "Nether-Sichel",     glyph: "🌙", accent: "#f5d0fe" },
+  { name: "Crimson-Raute",     glyph: "❤️‍🔥", accent: "#ffe4e6" },
+  { name: "Tiefen-Linse",      glyph: "🧿", accent: "#bae6fd" },
+  { name: "Sonnen-Krone",      glyph: "👑", accent: "#fef9c3" },
+  { name: "Galaxie-Flügel",    glyph: "🕊️", accent: "#ddd6fe" },
+  { name: "Wurmloch-Kern",     glyph: "🕳️", accent: "#a5f3fc" },
+  { name: "Rosen-Nebel",       glyph: "🌹", accent: "#fce7f3" },
+  { name: "Jade-Kreuz",        glyph: "🍀", accent: "#ecfccb" },
+  { name: "Spektral-Reif",     glyph: "🌈", accent: "#fef08a" },
+  { name: "Supernova-Stern",   glyph: "🌟", accent: "#f5d0fe" },
+  { name: "Rubin-Klinge",      glyph: "🗡️", accent: "#fecdd3" },
+  { name: "Ozean-Kuppel",      glyph: "🔱", accent: "#cffafe" },
+  { name: "Kosmos-Achteck",    glyph: "🪐", accent: "#f3e8ff" },
+  { name: "Aureus-Sphäre",     glyph: "☀️", accent: "#ffffff" },
+  { name: "Schicksals-Klaue",  glyph: "🔮", accent: "#fbcfe8" },
+  { name: "Äonen-Pyramide",    glyph: "🏛️", accent: "#d1fae5" },
+  { name: "Infinity-Rad",      glyph: "♾️", accent: "#ffffff" },
+  { name: "Blutmond-Raute",    glyph: "🩸", accent: "#ffe4e6" },
+  { name: "Astral-Krone",      glyph: "👑", accent: "#f3e8ff" },
+  { name: "Omega-Stern",       glyph: "✴️", accent: "#e0f2fe" },
+  { name: "Schöpfer-Sichel",   glyph: "🌌", accent: "#fef08a" },
+  { name: "Genesis-Sechseck",  glyph: "💠", accent: "#e0e7ff" },
+  { name: "Kosmos-Gottheit",   glyph: "👑", accent: "#fef08a" },
+  { name: "Big-Bang-Krone",    glyph: "👑", accent: "#ffffff" }
 ];
 
 const RARITIES = [
-  { max: 10, name: "Gewöhnlich", color: "#94a3b8", cls: "tier-common" },
-  { max: 20, name: "Ungewöhnlich", color: "#22c55e", cls: "tier-uncommon" },
-  { max: 30, name: "Selten", color: "#3b82f6", cls: "tier-rare" },
-  { max: 40, name: "Episch", color: "#a855f7", cls: "tier-epic" },
-  { max: 50, name: "Legendär", color: "#f59e0b", cls: "tier-legendary" },
-  { max: 60, name: "Mythisch", color: "#ef4444", cls: "tier-mythic" },
-  { max: 70, name: "Kosmisch", color: "#ec4899", cls: "tier-cosmic" },
-  { max: 80, name: "Göttlich", color: "#fbbf24", cls: "tier-divine" },
-  { max: 90, name: "Transzendent", color: "#8b5cf6", cls: "tier-transcendent" },
-  { max: 100, name: "Höchstes Wesen", color: "#fde047", cls: "tier-supreme" }
+  { max: 10, name: "Gewöhnlich", color: "#94a3b8" },
+  { max: 20, name: "Ungewöhnlich", color: "#22c55e" },
+  { max: 30, name: "Selten", color: "#3b82f6" },
+  { max: 40, name: "Episch", color: "#a855f7" },
+  { max: 50, name: "Legendär", color: "#fbbf24" }
 ];
 
-const LEVELS = NAMES.map((name, i) => {
+const LEVELS = LEVEL_SPECS.map((spec, i) => {
   const lvl = i + 1;
-  const tier = RARITIES.find(r => lvl <= r.max);
+  const tier = RARITIES.find(r => lvl <= r.max) || RARITIES[RARITIES.length - 1];
   const hue = (i * 137.5) % 360;
-  const income = Math.floor(Math.pow(1.6, lvl - 1));
+  const income = Math.floor(Math.pow(1.75, lvl - 1));
+  const extraClasses = [
+    `lvl-${lvl}`,
+    lvl >= 25 ? "has-ring" : "",
+    lvl >= 35 ? "has-halo" : "",
+    (lvl === 30 || lvl === 45 || lvl === 49 || lvl === 50) ? "has-crown" : ""
+  ].filter(Boolean).join(" ");
+
   return {
-    level: lvl, name, rarity: tier.name, rarityColor: tier.color, tierClass: tier.cls, hue, income,
+    level: lvl,
+    name: spec.name,
+    glyph: spec.glyph,
+    accent: spec.accent,
+    rarity: tier.name,
+    rarityColor: tier.color,
+    unitClass: extraClasses,
+    hue,
+    income,
     color: `hsl(${hue}, 82%, 58%)`,
-    glow: `hsla(${hue}, 90%, 62%, 0.65)`,
-    desc: `Stufe ${lvl} · +${income.toLocaleString("de-DE")} 🪙/s`
+    desc: `Stufe ${lvl} · ${spec.glyph} · +${income.toLocaleString("de-DE")} 🪙/s`
   };
 });
 
@@ -1214,10 +1354,10 @@ const ACHIEVEMENTS = [
   { id: "mt10", icon: "🌠", name: "Sternschnuppen-Jäger", desc: "10 Meteore einsammeln", check: s => s.meteorsCollected >= 10 },
   { id: "mt35", icon: "🌌", name: "Kosmos-Auffänger", desc: "35 Meteore einsammeln", check: s => s.meteorsCollected >= 35 },
   { id: "l10", icon: "⭐", name: "Aufsteiger", desc: "Stufe 10", check: s => s.unlocked >= 10 },
-  { id: "l30", icon: "🌟", name: "Sternenkrieger", desc: "Stufe 30", check: s => s.unlocked >= 30 },
-  { id: "l50", icon: "💫", name: "Galaxie-Held", desc: "Stufe 50", check: s => s.unlocked >= 50 },
-  { id: "l75", icon: "🌌", name: "Kosmos-Architekt", desc: "Stufe 75", check: s => s.unlocked >= 75 },
-  { id: "l100", icon: "👑", name: "Gigaversum-Gott", desc: "Stufe 100", check: s => s.unlocked >= 100 },
+  { id: "l20", icon: "🌟", name: "Sternenkrieger", desc: "Stufe 20", check: s => s.unlocked >= 20 },
+  { id: "l30", icon: "💫", name: "Galaxie-Held", desc: "Stufe 30", check: s => s.unlocked >= 30 },
+  { id: "l40", icon: "🌌", name: "Kosmos-Architekt", desc: "Stufe 40", check: s => s.unlocked >= 40 },
+  { id: "l50", icon: "👑", name: "Big-Bang-Gott", desc: "Stufe 50", check: s => s.unlocked >= 50 },
   { id: "p1", icon: "✨", name: "Wiedergeburt", desc: "1. Prestige ausführen", check: s => s.prestiges >= 1 }
 ];
 
@@ -1285,8 +1425,8 @@ function sanitizeImportedState(parsed) {
     maxSpawnLevel: maxSpawnLvl,
     spawnTurboLvl: Math.round(safeNum(parsed.spawnTurboLvl, base.spawnTurboLvl, 1, 50)),
     spawnTimer: safeNum(parsed.spawnTimer, 0, 0, 60),
-    highestLevel: Math.round(safeNum(parsed.highestLevel, base.highestLevel, 1, MAX_LVL)),
-    unlocked: Math.round(safeNum(parsed.unlocked, base.unlocked, 1, MAX_LVL)),
+    highestLevel: Math.min(MAX_LVL, Math.round(safeNum(parsed.highestLevel, base.highestLevel, 1, MAX_LVL))),
+    unlocked: Math.min(MAX_LVL, Math.round(safeNum(parsed.unlocked, base.unlocked, 1, MAX_LVL))),
     merges: Math.round(safeNum(parsed.merges, base.merges, 0, 1e15)),
     crates: Math.round(safeNum(parsed.crates, base.crates, 0, 1e15)),
     meteorsCollected: Math.round(safeNum(parsed.meteorsCollected, base.meteorsCollected, 0, 1e15)),
@@ -1303,7 +1443,7 @@ function sanitizeImportedState(parsed) {
       autoBuy: Boolean(parsed.upgrades && parsed.upgrades.autoBuy)
     },
     grid: Array.isArray(parsed.grid) && parsed.grid.length === GRID_SIZE
-      ? parsed.grid.map(v => (typeof v === "number" && v >= 1 && v <= MAX_LVL ? Math.round(v) : null))
+      ? parsed.grid.map(v => (typeof v === "number" && v >= 1 ? Math.min(MAX_LVL, Math.round(v)) : null))
       : base.grid,
     sound: parsed.sound !== undefined ? Boolean(parsed.sound) : true,
     particles: parsed.particles !== undefined ? Boolean(parsed.particles) : true,
@@ -1475,7 +1615,7 @@ function playMergeChord(level, combo = 1.0, isNewDiscovery = false) {
   const ctx = ensureAudioContext();
   if (!ctx) return;
   try {
-    const baseFreq = 220 * Math.pow(1.045, Math.min(level, 60)) * (1 + (combo - 1) * 0.03);
+    const baseFreq = 220 * Math.pow(1.045, Math.min(level, MAX_LVL)) * (1 + (combo - 1) * 0.03);
     const intervals = isNewDiscovery ? [1, 1.25, 1.5, 2] : [1, 1.5, 2];
     const now = ctx.currentTime;
 
@@ -1716,7 +1856,6 @@ function findMergeablePair() {
   return null;
 }
 
-/* Findet die niedrigste zurückgebliebene Einheit unter state.spawnLevel */
 function findLowestStraggler() {
   let bestIdx = -1;
   let bestLvl = Infinity;
@@ -1775,20 +1914,26 @@ function showToast(msg, variant = "") {
 }
 
 function createUnitElement(level, animClass = "") {
-  const info = LEVELS[level - 1] || LEVELS[0];
-  const isStraggler = level < state.spawnLevel;
+  const safeLvl = Math.min(MAX_LVL, Math.max(1, level));
+  const info = LEVELS[safeLvl - 1];
+  const isStraggler = safeLvl < state.spawnLevel;
   const unit = document.createElement("div");
-  unit.className = `unit ${info.tierClass} ${isStraggler ? "can-catchup" : ""} ${animClass}`.trim();
-  unit.style.setProperty("--unit-color", info.color);
-  unit.dataset.level = String(level);
+  unit.className = `unit ${info.unitClass} ${isStraggler ? "can-catchup" : ""} ${animClass}`.trim();
+  unit.style.setProperty("--u-accent", info.accent);
+  unit.dataset.level = String(safeLvl);
 
   const inner = document.createElement("div");
   inner.className = "unit-inner";
 
+  const glyph = document.createElement("span");
+  glyph.className = "unit-glyph";
+  glyph.textContent = info.glyph;
+
   const num = document.createElement("span");
   num.className = "unit-num";
-  num.textContent = String(level);
+  num.textContent = String(safeLvl);
 
+  inner.appendChild(glyph);
   inner.appendChild(num);
   unit.appendChild(inner);
   return unit;
@@ -1982,13 +2127,13 @@ function updateHUD(force = false) {
 function checkProgressAndAchievements(newLevel = null) {
   let isNew = false;
   if (newLevel && newLevel > state.highestLevel) {
-    state.highestLevel = newLevel;
+    state.highestLevel = Math.min(MAX_LVL, newLevel);
   }
   if (newLevel && newLevel > state.unlocked) {
-    state.unlocked = newLevel;
+    state.unlocked = Math.min(MAX_LVL, newLevel);
     isNew = true;
-    const info = LEVELS[newLevel - 1];
-    showToast(`Neue Evolution: ${info.name} (Lv. ${newLevel})!`);
+    const info = LEVELS[state.unlocked - 1];
+    showToast(`Neue Evolution: ${info.name} (Lv. ${state.unlocked})!`);
   }
 
   for (const ach of ACHIEVEMENTS) {
@@ -2114,7 +2259,6 @@ function spawnCreature(level = state.spawnLevel, countAsCrate = true) {
   return true;
 }
 
-/* Quanten-Aufwertung für zurückgebliebene Einheiten unter state.spawnLevel */
 function promoteStragglerUnit(idx, isFreeAuto = false) {
   const lvl = state.grid[idx];
   if (!lvl || lvl >= state.spawnLevel || lvl >= MAX_LVL) return false;
@@ -2128,7 +2272,7 @@ function promoteStragglerUnit(idx, isFreeAuto = false) {
   if (!isFreeAuto) {
     state.coins -= cost;
   }
-  const nextLvl = lvl + 1;
+  const nextLvl = Math.min(MAX_LVL, lvl + 1);
   state.grid[idx] = nextLvl;
   state.merges += 1;
 
@@ -2156,7 +2300,7 @@ function performMerge(fromIdx, toIdx) {
   const lvlB = state.grid[toIdx];
   if (!lvlA || lvlA !== lvlB || lvlA >= MAX_LVL) return false;
 
-  const nextLvl = lvlA + 1;
+  const nextLvl = Math.min(MAX_LVL, lvlA + 1);
   state.grid[fromIdx] = null;
   state.grid[toIdx] = nextLvl;
   state.merges += 1;
@@ -2450,7 +2594,6 @@ document.getElementById("buy-creature-btn").addEventListener("click", buyCreatur
 document.getElementById("instant-merge-btn").addEventListener("click", instantMergeAction);
 document.getElementById("upgrade-spawn-btn").addEventListener("click", upgradeTurboAction);
 
-/* Tastaturkürzel im Maus & Tastatur Modus */
 window.addEventListener("keydown", (e) => {
   if (state.controlMode !== "desktop") return;
   if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
@@ -2636,10 +2779,15 @@ function renderIndexModal() {
       card.className = `dex-card ${unlocked ? "" : "locked"}`.trim();
 
       const avatar = document.createElement("div");
-      avatar.className = "dex-avatar";
-      avatar.style.background = unlocked ? item.color : "#1e293b";
-      avatar.style.borderColor = unlocked ? item.rarityColor : "#475569";
-      avatar.textContent = unlocked ? String(item.level) : "?";
+      avatar.className = `dex-avatar ${unlocked ? item.unitClass : ""}`.trim();
+      avatar.style.setProperty("--u-accent", item.accent);
+      if (!unlocked) {
+        avatar.style.background = "#1e293b";
+        avatar.style.borderColor = "#475569";
+      }
+      avatar.innerHTML = unlocked
+        ? `<span style="font-size:0.75rem;line-height:1;">${item.glyph}</span><span style="font-size:0.65rem;line-height:1;">Lv.${item.level}</span>`
+        : "?";
 
       const meta = document.createElement("div");
       meta.className = "dex-meta";
@@ -2648,7 +2796,7 @@ function renderIndexModal() {
       top.className = "dex-meta-top";
 
       const h3 = document.createElement("h3");
-      h3.textContent = unlocked ? item.name : `Unbekannte Stufe ${item.level}`;
+      h3.textContent = unlocked ? `${item.name} (Lv. ${item.level})` : `Unbekannte Stufe ${item.level}`;
 
       const rar = document.createElement("span");
       rar.className = "dex-rarity";
@@ -2901,7 +3049,6 @@ function gameLoop(now) {
   const dt = Math.min(0.25, (now - lastTime) / 1000);
   lastTime = now;
 
-  // Kosmische Meteoren Timer
   if (activeMeteor) {
     activeMeteor.ttl -= dt;
     if (activeMeteor.ttl <= 0) {
@@ -2915,7 +3062,6 @@ function gameLoop(now) {
     }
   }
 
-  // Cosmic Fever Timer
   if (state.feverActiveSec > 0) {
     state.feverActiveSec = Math.max(0, state.feverActiveSec - dt);
     if (state.feverActiveSec === 0) {
@@ -2926,7 +3072,6 @@ function gameLoop(now) {
     state.feverCooldownSec = Math.max(0, state.feverCooldownSec - dt);
   }
 
-  // Passives Einkommen
   const ips = getIncomePerSecond();
   if (ips > 0) {
     state.coins += ips * dt;
@@ -2946,7 +3091,6 @@ function gameLoop(now) {
     }
   }
 
-  // Combo-Abbau
   if (state.combo > 1.0) {
     state.comboTimer -= dt;
     if (state.comboTimer <= 0) {
@@ -2955,7 +3099,6 @@ function gameLoop(now) {
     }
   }
 
-  // Auto-Spawn Timer
   const interval = getSpawnInterval();
   state.spawnTimer += dt;
   if (state.spawnTimer >= interval) {
@@ -2967,7 +3110,6 @@ function gameLoop(now) {
     updateHUD();
   }
 
-  // Prestige-Automatisierungen
   if (state.upgrades.autoBuy) {
     const tCost = getSpawnTurboCost();
     if (state.coins >= tCost && getSpawnInterval() > 0.4) {

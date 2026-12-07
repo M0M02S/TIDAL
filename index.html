@@ -9,7 +9,7 @@
 <title>Big Bang Evolution – Cosmic Masterpiece</title>
 <style>
 /* ═══════════════════════════════════════════════════════════════════════════
-1. SYSTEM VARIABLEN & 0%-ZOOM-SPERRE
+1. SYSTEM VARIABLEN & STRIKTE 0%-ZOOM-SPERRE
    ═══════════════════════════════════════════════════════════════════════════ */
 :root {
   --bg-deep: #02040a;
@@ -17,12 +17,12 @@
   --bg-panel: rgba(10, 17, 36, 0.86);
   --bg-panel-elevated: rgba(17, 27, 54, 0.94);
   --bg-panel-heavy: rgba(6, 10, 22, 0.98);
-  --bg-cell: rgba(15, 24, 44, 0.76);
-  --bg-cell-hover: rgba(38, 64, 110, 0.9);
+  --bg-cell: rgba(15, 24, 44, 0.78);
+  --bg-cell-hover: rgba(38, 64, 110, 0.92);
 
   --border-light: rgba(255, 255, 255, 0.16);
   --border-accent: rgba(56, 189, 248, 0.42);
-  --border-faint: rgba(255, 255, 255, 0.07);
+  --border-faint: rgba(255, 255, 255, 0.08);
 
   --gold: #fbbf24;
   --gold-bright: #fef08a;
@@ -55,15 +55,19 @@
   -webkit-touch-callout: none;
   user-select: none;
   -webkit-user-select: none;
-  touch-action: manipulation;
+  touch-action: none;
 }
 
 html, body {
+  position: fixed;
+  inset: 0;
   width: 100%;
   height: 100%;
   overflow: hidden;
   overscroll-behavior: none;
   touch-action: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   background-color: var(--bg-deep);
   background-image:
     radial-gradient(circle at 50% -10%, #132247 0%, #070d1d 45%, var(--bg-deep) 80%);
@@ -312,29 +316,46 @@ body.mode-desktop .kbd-hint { display: inline-block; }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-6. ARENA (10x10 Grid) & KOSMISCHE METEOREN
+6. EDLES SPIELFELD (10x10 Grid) & KOSMISCHE METEOREN
    ═══════════════════════════════════════════════════════════════════════════ */
 .arena-frame {
   position: relative;
   width: min(100%, 46dvh);
   aspect-ratio: 1 / 1;
   margin: 0 auto;
-  background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.09) 0%, rgba(13, 21, 38, 0.95) 68%, rgba(3, 7, 18, 0.99) 100%);
-  border: 2px solid rgba(56, 189, 248, 0.48);
-  border-radius: 20px;
-  padding: 6px;
-  box-shadow: 0 0 38px rgba(0, 0, 0, 0.88), inset 0 0 26px rgba(56, 189, 248, 0.16);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.13) 0%, rgba(11, 20, 40, 0.96) 66%, rgba(2, 6, 16, 0.99) 100%);
+  border: 1.5px solid rgba(125, 211, 252, 0.52);
+  border-radius: 22px;
+  padding: 7px;
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.92),
+    0 0 28px rgba(56, 189, 248, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 0 28px rgba(56, 189, 248, 0.14);
   display: flex;
   justify-content: center;
   align-items: center;
   touch-action: none;
 }
+.arena-frame::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 19px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
 @media (min-width: 600px) and (min-height: 700px) {
-  .arena-frame { width: min(100%, 48dvh); padding: 8px; }
+  .arena-frame { width: min(100%, 48dvh); padding: 9px; }
 }
 .arena-frame.fever-mode {
-  border-color: rgba(251, 191, 36, 0.85);
-  box-shadow: 0 0 40px rgba(236, 72, 153, 0.25), 0 0 22px rgba(251, 191, 36, 0.32);
+  border-color: rgba(251, 191, 36, 0.9);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.92),
+    0 0 42px rgba(236, 72, 153, 0.28),
+    0 0 24px rgba(251, 191, 36, 0.36),
+    inset 0 1px 0 rgba(254, 240, 138, 0.35);
 }
 .arena-frame.shake { animation: arenaShake 0.3s ease-out; }
 @keyframes arenaShake {
@@ -354,23 +375,36 @@ body.mode-desktop .kbd-hint { display: inline-block; }
 }
 .tile {
   position: relative;
-  background: var(--bg-cell);
+  background: linear-gradient(160deg, rgba(20, 32, 60, 0.84), rgba(9, 15, 30, 0.92));
   border-radius: 7px;
-  border: 1px solid var(--border-faint);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), inset 0 -2px 4px rgba(0, 0, 0, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
   touch-action: none;
 }
+.tile::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 5px;
+  height: 5px;
+  border-top: 1px solid rgba(125, 211, 252, 0.24);
+  border-left: 1px solid rgba(125, 211, 252, 0.24);
+  border-radius: 2px 0 0 0;
+  pointer-events: none;
+}
 .tile.target-swap {
-  background: var(--bg-cell-hover);
-  border-color: rgba(56, 189, 248, 0.9);
-  box-shadow: inset 0 0 12px rgba(56, 189, 248, 0.7);
+  background: linear-gradient(160deg, rgba(30, 64, 118, 0.94), rgba(14, 33, 66, 0.96));
+  border-color: rgba(125, 211, 252, 0.95);
+  box-shadow: inset 0 0 12px rgba(56, 189, 248, 0.75), 0 0 8px rgba(56, 189, 248, 0.45);
 }
 .tile.target-merge {
-  background: rgba(16, 185, 129, 0.45);
+  background: linear-gradient(160deg, rgba(16, 185, 129, 0.48), rgba(6, 78, 59, 0.85));
   border-color: var(--emerald-bright);
-  box-shadow: 0 0 16px rgba(16, 185, 129, 0.9);
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.92), inset 0 0 10px rgba(110, 231, 183, 0.45);
   z-index: 10;
 }
 
@@ -415,7 +449,7 @@ body.mode-desktop .kbd-hint { display: inline-block; }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-7. 50 KOMPLETT UNTERSCHIEDLICHE STUFEN-DESIGNS (Stufe 1 bis 50)
+7. HOCHWERTIGE STUFEN-KARTEN & 50 INDIVIDUELLE STUFEN-DESIGNS
    ═══════════════════════════════════════════════════════════════════════════ */
 .unit {
   position: relative;
@@ -438,9 +472,9 @@ body.mode-desktop .kbd-hint { display: inline-block; }
   left: -2px;
   font-size: 0.42rem;
   line-height: 1;
-  color: #38bdf8;
-  background: rgba(2, 6, 18, 0.94);
-  border: 1px solid rgba(56, 189, 248, 0.85);
+  color: #7dd3fc;
+  background: rgba(2, 6, 18, 0.95);
+  border: 1px solid rgba(56, 189, 248, 0.9);
   border-radius: 99px;
   padding: 1px 2px;
   z-index: 30;
@@ -455,12 +489,29 @@ body.mode-desktop .kbd-hint { display: inline-block; }
   align-items: center;
   justify-content: center;
   position: relative;
+  overflow: hidden;
   background: var(--u-bg);
-  border: var(--u-border, 1.5px solid rgba(255, 255, 255, 0.45));
+  border: var(--u-border, 1.5px solid rgba(255, 255, 255, 0.52));
   border-radius: var(--u-radius, 35%);
   clip-path: var(--u-clip, none);
-  box-shadow: var(--u-shadow, 0 2px 6px rgba(0, 0, 0, 0.55));
+  box-shadow:
+    var(--u-shadow, 0 4px 10px rgba(0, 0, 0, 0.65)),
+    inset 0 1px 1px rgba(255, 255, 255, 0.42),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.42);
   transform: var(--u-rot, none);
+}
+
+.unit-inner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -15%;
+  width: 130%;
+  height: 48%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.04) 100%);
+  border-radius: 50% 50% 45% 45%;
+  pointer-events: none;
+  z-index: 12;
 }
 
 .unit-glyph {
@@ -469,7 +520,7 @@ body.mode-desktop .kbd-hint { display: inline-block; }
   margin-bottom: 1px;
   pointer-events: none;
   z-index: 20;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85));
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9));
   transform: var(--u-counter, none);
 }
 
@@ -478,14 +529,16 @@ body.mode-desktop .kbd-hint { display: inline-block; }
   font-weight: 900;
   line-height: 1;
   color: var(--u-num-color, #ffffff);
-  text-shadow: 0 1px 2px #000, 0 0 4px #000;
+  text-shadow: 0 1px 2px #000, 0 0 5px rgba(0, 0, 0, 0.95);
   pointer-events: none;
   z-index: 20;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   transform: var(--u-counter, none);
 }
 
-.unit.has-crown .unit-inner::before {
+.unit.has-crown .unit-inner { overflow: visible; }
+.unit.has-crown .unit-inner::before { display: none; }
+.unit.has-crown .unit-inner::after {
   content: "👑";
   position: absolute;
   top: -7px;
@@ -495,14 +548,9 @@ body.mode-desktop .kbd-hint { display: inline-block; }
   pointer-events: none;
   filter: drop-shadow(0 1px 2px #000);
 }
-.unit.has-ring .unit-inner::after {
-  content: "";
-  position: absolute;
-  inset: -3px;
+.unit.has-ring {
+  box-shadow: 0 0 0 1.5px rgba(254, 240, 138, 0.35), 0 0 10px rgba(251, 191, 36, 0.25);
   border-radius: 50%;
-  border: 1.5px dashed var(--u-accent, #fde047);
-  pointer-events: none;
-  z-index: 15;
 }
 .unit.has-halo .unit-inner {
   outline: 1.5px solid var(--u-accent, #fef08a);
@@ -580,7 +628,7 @@ body.mode-desktop .kbd-hint { display: inline-block; }
 #drag-ghost .unit.can-catchup::after { display: none; }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-9. SHOP, SPAWN-LEVEL-REGLER & KASKADEN-MERGE
+9. SHOP, SPAWN-LEVEL-REGLER & SCHNELLFEUER-SPAMMING
    ═══════════════════════════════════════════════════════════════════════════ */
 .shop-box {
   background: var(--bg-panel);
@@ -621,7 +669,7 @@ body.mode-desktop .kbd-hint { display: inline-block; }
   min-height: 68px;
   display: flex; flex-direction: column; justify-content: space-between; gap: 3px;
   cursor: pointer;
-  transition: transform 0.08s ease, border-color 0.15s ease;
+  transition: transform 0.05s ease, border-color 0.1s ease, box-shadow 0.1s ease;
   touch-action: none;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
 }
@@ -645,7 +693,12 @@ body.mode-desktop .kbd-hint { display: inline-block; }
   border-color: rgba(56, 189, 248, 0.45);
 }
 .shop-btn.catchup-mode .shop-btn-price { color: #7dd3fc; }
-.shop-btn:active:not(.is-disabled) { transform: scale(0.95); border-color: var(--gold); }
+.shop-btn:active:not(.is-disabled),
+.shop-btn.is-pressing:not(.is-disabled) {
+  transform: scale(0.94);
+  border-color: var(--gold);
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.45);
+}
 .shop-btn.is-disabled { opacity: 0.4; pointer-events: none; filter: grayscale(0.82); }
 .shop-btn-top { display: flex; justify-content: space-between; align-items: center; gap: 3px; }
 .shop-btn-title { font-size: 0.8rem; font-weight: 900; display: flex; align-items: center; gap: 4px; }
@@ -737,10 +790,12 @@ body.mode-desktop .kbd-hint { display: inline-block; }
 .dex-items { display: flex; flex-direction: column; gap: 9px; }
 .dex-card {
   display: flex; align-items: center; gap: 12px;
-  background: rgba(25, 35, 56, 0.9);
-  border: 1px solid var(--border-light); border-radius: 14px; padding: 10px;
+  background: linear-gradient(155deg, rgba(28, 40, 68, 0.92), rgba(11, 18, 34, 0.96));
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border-radius: 14px; padding: 10px;
 }
-.dex-card.locked { opacity: 0.45; filter: grayscale(1); }
+.dex-card.locked { opacity: 0.45; filter: grayscale(1); box-shadow: none; }
 .dex-avatar {
   width: 48px; height: 48px; flex-shrink: 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -749,6 +804,7 @@ body.mode-desktop .kbd-hint { display: inline-block; }
   border: var(--u-border, 2px solid #475569);
   border-radius: var(--u-radius, 12px);
   clip-path: var(--u-clip, none);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.3);
 }
 .dex-meta { flex: 1; min-width: 0; }
 .dex-meta-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
@@ -801,7 +857,9 @@ body.mode-desktop .kbd-hint { display: inline-block; }
   background: rgba(2, 6, 16, 0.88); border: 1px solid var(--border-light);
   color: var(--text-main);
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.72rem; user-select: text; -webkit-user-select: text; outline: none;
+  font-size: 16px;
+  touch-action: pan-y;
+  user-select: text; -webkit-user-select: text; outline: none;
 }
 .save-action-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
 .save-file-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
@@ -841,7 +899,7 @@ body.mode-desktop .kbd-hint { display: inline-block; }
 .admin-input {
   width: 100%; padding: 13px; border-radius: 12px;
   background: rgba(0, 0, 0, 0.8); border: 1px solid var(--red);
-  color: #fff; font-size: 1.05rem; text-align: center; letter-spacing: 2px;
+  color: #fff; font-size: 16px; text-align: center; letter-spacing: 2px;
   outline: none; margin-bottom: 14px;
   user-select: text; -webkit-user-select: text;
 }
@@ -970,8 +1028,8 @@ body.mode-desktop .kbd-hint { display: inline-block; }
           <span class="shop-btn-title">Kaufen <span class="kbd-hint">[B]</span></span>
           <span class="shop-btn-tag" id="buy-creature-tag">Lv.1</span>
         </div>
-        <span class="shop-btn-sub" id="buy-creature-sub">Sofort spawnen</span>
-        <span class="shop-btn-price" id="buy-creature-cost">🪙 60</span>
+        <span class="shop-btn-sub" id="buy-creature-sub">Tippen/Halten</span>
+        <span class="shop-btn-price" id="buy-creature-cost">🪙 220</span>
       </div>
       <div class="shop-btn instant-merge-btn" id="instant-merge-btn">
         <div class="shop-btn-top">
@@ -979,7 +1037,7 @@ body.mode-desktop .kbd-hint { display: inline-block; }
           <span class="shop-btn-tag" id="instant-merge-tag">1x Paar</span>
         </div>
         <span class="shop-btn-sub" id="instant-merge-sub">Sofort fusionieren</span>
-        <span class="shop-btn-price" id="instant-merge-cost">🪙 120</span>
+        <span class="shop-btn-price" id="instant-merge-cost">🪙 440</span>
       </div>
       <div class="shop-btn" id="upgrade-spawn-btn">
         <div class="shop-btn-top">
@@ -987,7 +1045,7 @@ body.mode-desktop .kbd-hint { display: inline-block; }
           <span class="shop-btn-tag" id="upgrade-spawn-tag">LV.1</span>
         </div>
         <span class="shop-btn-sub" id="upgrade-spawn-desc">3.5s → 3.1s</span>
-        <span class="shop-btn-price" id="upgrade-spawn-cost">🪙 650</span>
+        <span class="shop-btn-price" id="upgrade-spawn-cost">🪙 2.900</span>
       </div>
     </div>
   </section>
@@ -1029,7 +1087,7 @@ body.mode-desktop .kbd-hint { display: inline-block; }
       <div class="control-mode-grid">
         <button type="button" class="control-choice-btn active" id="mode-touch-btn" data-mode="touch">
           <span>📱 Handy & Tablet</span>
-          <span class="sub">Touch-Drag & Doppeltipp</span>
+          <span class="sub">Touch-Drag & Schnell-Spam</span>
         </button>
         <button type="button" class="control-choice-btn" id="mode-desktop-btn" data-mode="desktop">
           <span>🖱️ Maus & Tastatur</span>
@@ -1170,32 +1228,61 @@ body.mode-desktop .kbd-hint { display: inline-block; }
 
 <script>
 /* ═══════════════════════════════════════════════════════════════════════════
-0. STRIKTE 0%-ZOOM-SPERRE (Doppeltipp, Pinch, Wheel & Gesture)
+0. KOMPLETTE 0%-ZOOM-SPERRE (Ohne Blockade für schnelles Spam-Tippen)
    ═══════════════════════════════════════════════════════════════════════════ */
-(function lockZeroZoom() {
-  let lastTouchEnd = 0;
-  document.addEventListener("touchend", (e) => {
-    const now = Date.now();
-    if (now - lastTouchEnd <= 320 && e.touches.length === 0) {
+(function lockZeroZoomCompletely() {
+  let lastTouchStart = 0;
+
+  // Verhindert Pinch-Zoom (2+ Finger) sowie Browser-Double-Tap-Zoom bei schnellem Spammen
+  document.addEventListener("touchstart", (e) => {
+    if (e.touches && e.touches.length > 1) {
+      e.preventDefault();
+      return;
+    }
+    const target = e.target;
+    const isTextField = target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA");
+    if (isTextField) return;
+
+    const now = performance.now();
+    if (now - lastTouchStart < 450) {
+      // Blockiert den nativen Browser-Double-Tap-Zoom; Pointer-Events laufen normal weiter
       e.preventDefault();
     }
-    lastTouchEnd = now;
-  }, { passive: false });
+    lastTouchStart = now;
+  }, { passive: false, capture: true });
 
   document.addEventListener("touchmove", (e) => {
     if (e.touches && e.touches.length > 1) {
       e.preventDefault();
     }
-  }, { passive: false });
+  }, { passive: false, capture: true });
+
+  document.addEventListener("touchend", (e) => {
+    const target = e.target;
+    const isTextField = target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA");
+    if (!isTextField && e.touches.length === 0) {
+      e.preventDefault();
+    }
+  }, { passive: false, capture: true });
+
+  document.addEventListener("dblclick", (e) => {
+    e.preventDefault();
+  }, { passive: false, capture: true });
 
   document.addEventListener("wheel", (e) => {
     if (e.ctrlKey || e.metaKey) {
       e.preventDefault();
     }
-  }, { passive: false });
+  }, { passive: false, capture: true });
+
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && (e.key === "+" || e.key === "-" || e.key === "=" || e.key === "0")) {
+      e.preventDefault();
+    }
+  }, { passive: false, capture: true });
 
   ["gesturestart", "gesturechange", "gestureend"].forEach((evt) => {
-    document.addEventListener(evt, (e) => e.preventDefault(), { passive: false });
+    document.addEventListener(evt, (e) => e.preventDefault(), { passive: false, capture: true });
   });
 })();
 
@@ -1204,7 +1291,7 @@ body.mode-desktop .kbd-hint { display: inline-block; }
    ═══════════════════════════════════════════════════════════════════════════ */
 const MAX_LVL = 50;
 const GRID_SIZE = 100;
-const STORAGE_KEY = "bbe_cosmic_10x10_v6_balanced50";
+const STORAGE_KEY = "bbe_cosmic_10x10_v9_ultra_grind";
 const FEVER_DURATION_SEC = 25;
 const FEVER_COOLDOWN_SEC = 60;
 const METEOR_SPAWN_MIN_SEC = 16;
@@ -1274,12 +1361,11 @@ const RARITIES = [
   { max: 50, name: "Legendär", color: "#fbbf24" }
 ];
 
-/* Gebremste Basis-Einkommenskurve für spürbaren Fortschritt */
 const LEVELS = LEVEL_SPECS.map((spec, i) => {
   const lvl = i + 1;
   const tier = RARITIES.find(r => lvl <= r.max) || RARITIES[RARITIES.length - 1];
   const hue = (i * 137.5) % 360;
-  const income = lvl === 1 ? 1 : Math.floor(Math.pow(1.42, lvl - 1));
+  const income = lvl === 1 ? 1 : Math.max(1, Math.floor(Math.pow(1.19, lvl - 1)));
   const extraClasses = [
     `lvl-${lvl}`,
     lvl >= 25 ? "has-ring" : "",
@@ -1330,7 +1416,7 @@ function detectDefaultControlMode() {
 
 function createDefaultState() {
   return {
-    coins: 40,
+    coins: 50,
     spawnLevel: 1,
     maxSpawnLevel: 1,
     spawnTurboLvl: 1,
@@ -1755,7 +1841,7 @@ function updateAndRenderCanvas() {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-4. ÖKONOMIE, TEURE SHOP-KOSTEN & PRESTIGE-SYSTEM (Max-Stufe 50 = 1 Prestige)
+4. ÖKONOMIE, DOPPELTE SHOP-PREISE & SEHR LANGSAMES EINKOMMEN
    ═══════════════════════════════════════════════════════════════════════════ */
 function getSpawnInterval() {
   return Math.max(0.45, +(3.5 - (state.spawnTurboLvl - 1) * 0.35).toFixed(2));
@@ -1788,18 +1874,17 @@ function getIncomePerSecond() {
   return Math.floor(base * getIncomeCoreMultiplier() * state.combo * getPrestigeMultiplier() * getFeverMultiplier());
 }
 
-/* Deutlich angehobene Shop-Kosten, damit Münzen langsam & wertvoll bleiben */
 function getCreatureCost() {
-  return Math.floor(65 * Math.pow(1.78, state.spawnLevel - 1));
+  return Math.floor(220 * Math.pow(2.15, state.spawnLevel - 1));
 }
 
 function getSpawnTurboCost() {
-  return Math.floor(650 * Math.pow(2.35, state.spawnTurboLvl - 1));
+  return Math.floor(2900 * Math.pow(2.9, state.spawnTurboLvl - 1));
 }
 
 function getCatchupCost(lvl) {
   const inc = (LEVELS[Math.max(0, lvl - 1)] || LEVELS[0]).income;
-  return Math.max(45, Math.floor(inc * 6.5));
+  return Math.max(190, Math.floor(inc * 21));
 }
 
 function findMergeablePair() {
@@ -1833,22 +1918,21 @@ function getInstantMergeCost(pairLevel = null) {
   if (pair) {
     const lvl = pairLevel || pair[2];
     const inc = (LEVELS[Math.max(0, lvl - 1)] || LEVELS[0]).income;
-    return Math.max(120, Math.floor(inc * 9.5));
+    return Math.max(440, Math.floor(inc * 29));
   }
   const straggler = findLowestStraggler();
   if (straggler) {
     return getCatchupCost(straggler[1]);
   }
   const inc = (LEVELS[Math.max(0, state.spawnLevel - 1)] || LEVELS[0]).income;
-  return Math.max(120, Math.floor(inc * 9.5));
+  return Math.max(440, Math.floor(inc * 29));
 }
 
 function getMeteorCoinsReward() {
-  const baseIps = Math.max(4, getIncomePerSecond());
-  return Math.max(35, Math.floor(baseIps * 7));
+  const baseIps = Math.max(2, getIncomePerSecond());
+  return Math.max(35, Math.floor(baseIps * 5));
 }
 
-/* Prestige nur verfügbar, sobald Max-Stufe (Lv. 50) erreicht wurde -> bringt 1 (+ Prestige-Seelen) Prestige-Punkte */
 function canPrestigeNow() {
   return state.highestLevel >= MAX_LVL;
 }
@@ -1923,7 +2007,6 @@ function buildGridBoard() {
   }
 }
 
-/* Gezieltes DOM-Update: ändert nur veränderte Zellen, damit 100 Einheiten flüssig bleiben */
 function renderGrid(highlightIndex = null, animType = "") {
   for (let i = 0; i < GRID_SIZE; i++) {
     const lvl = state.grid[i];
@@ -2298,7 +2381,7 @@ function performMerge(fromIdx, toIdx) {
   state.combo = Math.min(10.0, +(state.combo + 0.1).toFixed(1));
   state.comboTimer = 4.5;
 
-  const bonusCoins = Math.floor(LEVELS[nextLvl - 1].income * 1.4 * state.combo * getFeverMultiplier());
+  const bonusCoins = Math.max(1, Math.floor(LEVELS[nextLvl - 1].income * 0.65 * state.combo * getFeverMultiplier()));
   state.coins += bonusCoins;
 
   const isNew = checkProgressAndAchievements(nextLvl);
@@ -2506,7 +2589,7 @@ window.addEventListener("pointerup", finishDrag);
 window.addEventListener("pointercancel", finishDrag);
 
 /* ═══════════════════════════════════════════════════════════════════════════
-6. SHOP, PRESTIGE, LEXIKON, EINSTELLUNGEN & ADMIN
+6. SHOP (MIT SCHNELLFEUER-SPAM & GEDRÜCKTHALTEN), PRESTIGE, LEXIKON & ADMIN
    ═══════════════════════════════════════════════════════════════════════════ */
 function adjustSpawnLevel(delta) {
   const next = Math.min(state.maxSpawnLevel, Math.max(1, state.spawnLevel + delta));
@@ -2519,15 +2602,21 @@ function adjustSpawnLevel(delta) {
   showToast(`Spawn-Stufe auf Lv. ${state.spawnLevel} eingestellt`);
 }
 
-document.getElementById("spawn-lvl-down-btn").addEventListener("click", () => adjustSpawnLevel(-1));
-document.getElementById("spawn-lvl-up-btn").addEventListener("click", () => adjustSpawnLevel(1));
+document.getElementById("spawn-lvl-down-btn").addEventListener("pointerdown", (e) => {
+  e.preventDefault();
+  adjustSpawnLevel(-1);
+});
+document.getElementById("spawn-lvl-up-btn").addEventListener("pointerdown", (e) => {
+  e.preventDefault();
+  adjustSpawnLevel(1);
+});
 
 function buyCreatureAction() {
   const cost = getCreatureCost();
-  if (state.coins < cost) return;
+  if (state.coins < cost) return false;
   if (!spawnCreature(state.spawnLevel, true)) {
     showToast("Spielfeld voll!");
-    return;
+    return false;
   }
   state.coins -= cost;
   if (state.crates % 5 === 0 && state.spawnLevel === state.maxSpawnLevel && state.maxSpawnLevel < MAX_LVL) {
@@ -2537,18 +2626,19 @@ function buyCreatureAction() {
   }
   updateHUD();
   saveState();
+  return true;
 }
 
 function instantMergeAction() {
   const pair = findMergeablePair();
   if (pair) {
     const cost = getInstantMergeCost(pair[2]);
-    if (state.coins < cost) return;
+    if (state.coins < cost) return false;
     state.coins -= cost;
     performMerge(pair[0], pair[1]);
     updateHUD();
     saveState();
-    return;
+    return true;
   }
 
   const straggler = findLowestStraggler();
@@ -2556,17 +2646,19 @@ function instantMergeAction() {
     if (promoteStragglerUnit(straggler[0], false)) {
       updateHUD();
       saveState();
+      return true;
     }
-    return;
+    return false;
   }
 
   showToast("Kein passendes Paar auf dem Feld!");
+  return false;
 }
 
 function upgradeTurboAction() {
   const cost = getSpawnTurboCost();
   const interval = getSpawnInterval();
-  if (state.coins < cost || interval <= 0.45) return;
+  if (state.coins < cost || interval <= 0.45) return false;
   state.coins -= cost;
   state.spawnTurboLvl += 1;
   const newInterval = getSpawnInterval();
@@ -2577,12 +2669,61 @@ function upgradeTurboAction() {
   showToast(`Spawn-Turbo Lv. ${state.spawnTurboLvl} (${newInterval.toFixed(1)}s)!`);
   updateHUD();
   saveState();
+  return true;
 }
 
-document.getElementById("fever-trigger-btn").addEventListener("click", activateCosmicFever);
-document.getElementById("buy-creature-btn").addEventListener("click", buyCreatureAction);
-document.getElementById("instant-merge-btn").addEventListener("click", instantMergeAction);
-document.getElementById("upgrade-spawn-btn").addEventListener("click", upgradeTurboAction);
+// Schnellfeuer-Spam & Gedrückthalten für alle Shop-Buttons (reagiert direkt auf pointerdown ohne Delay)
+function bindRapidSpamAction(btnEl, actionFn) {
+  let holdDelayTimer = null;
+  let repeatInterval = null;
+  let activeId = null;
+
+  const stopHold = () => {
+    clearTimeout(holdDelayTimer);
+    clearInterval(repeatInterval);
+    holdDelayTimer = null;
+    repeatInterval = null;
+    activeId = null;
+    btnEl.classList.remove("is-pressing");
+  };
+
+  btnEl.addEventListener("pointerdown", (e) => {
+    if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+    e.preventDefault();
+    stopHold();
+
+    activeId = e.pointerId;
+    btnEl.classList.add("is-pressing");
+    const didAct = actionFn();
+
+    if (didAct) {
+      holdDelayTimer = setTimeout(() => {
+        repeatInterval = setInterval(() => {
+          if (!actionFn()) {
+            stopHold();
+          }
+        }, 75);
+      }, 240);
+    }
+  });
+
+  window.addEventListener("pointerup", (e) => {
+    if (activeId !== null && (e.pointerId === undefined || e.pointerId === activeId)) {
+      stopHold();
+    }
+  });
+  window.addEventListener("pointercancel", stopHold);
+  btnEl.addEventListener("pointerleave", stopHold);
+}
+
+bindRapidSpamAction(document.getElementById("buy-creature-btn"), buyCreatureAction);
+bindRapidSpamAction(document.getElementById("instant-merge-btn"), instantMergeAction);
+bindRapidSpamAction(document.getElementById("upgrade-spawn-btn"), upgradeTurboAction);
+
+document.getElementById("fever-trigger-btn").addEventListener("pointerdown", (e) => {
+  e.preventDefault();
+  activateCosmicFever();
+});
 
 window.addEventListener("keydown", (e) => {
   if (state.controlMode !== "desktop") return;
@@ -2629,7 +2770,7 @@ document.getElementById("do-prestige-btn").addEventListener("click", () => {
   meteorSpawnCountdown = randomMeteorSpawnDelay();
   state.prestigePoints += gained;
   state.prestiges += 1;
-  state.coins = 40;
+  state.coins = 50;
   state.spawnLevel = 1;
   state.maxSpawnLevel = 1;
   state.highestLevel = 1;
@@ -2887,7 +3028,8 @@ document.querySelectorAll(".dex-tab").forEach(tab => {
   });
 });
 
-document.getElementById("open-index-btn").addEventListener("click", () => {
+document.getElementById("open-index-btn").addEventListener("pointerdown", (e) => {
+  e.preventDefault();
   renderIndexModal();
   document.getElementById("index-modal").classList.add("open");
 });
@@ -2895,7 +3037,8 @@ document.getElementById("close-index-btn").addEventListener("click", () => {
   document.getElementById("index-modal").classList.remove("open");
 });
 
-document.getElementById("open-settings-btn").addEventListener("click", () => {
+document.getElementById("open-settings-btn").addEventListener("pointerdown", (e) => {
+  e.preventDefault();
   applyControlMode(state.controlMode);
   updateHUD(true);
   document.getElementById("save-transfer-io").value = serializeSave(activeSaveFormat);
@@ -2905,7 +3048,8 @@ document.getElementById("close-settings-btn").addEventListener("click", () => {
   document.getElementById("settings-modal").classList.remove("open");
 });
 
-document.getElementById("sound-btn").addEventListener("click", () => {
+document.getElementById("sound-btn").addEventListener("pointerdown", (e) => {
+  e.preventDefault();
   state.sound = !state.sound;
   updateHUD(true);
   saveState();
@@ -2951,7 +3095,8 @@ function openAdminModal() {
 
 let adminClicks = 0;
 let adminClickResetTimer = null;
-document.getElementById("admin-trigger").addEventListener("click", () => {
+document.getElementById("admin-trigger").addEventListener("pointerdown", (e) => {
+  e.preventDefault();
   adminClicks += 1;
   clearTimeout(adminClickResetTimer);
   adminClickResetTimer = setTimeout(() => {
@@ -3032,7 +3177,7 @@ function checkOfflineProgress() {
   const elapsedSec = Math.max(0, (now - (state.lastSave || now)) / 1000);
   if (elapsedSec >= 10) {
     const cappedSec = Math.min(elapsedSec, 28800);
-    const earned = Math.floor(getIncomePerSecond() * cappedSec * 0.35);
+    const earned = Math.floor(getIncomePerSecond() * cappedSec * 0.2);
     if (earned > 0) {
       pendingOfflineCoins = earned;
       document.getElementById("offline-coins-text").textContent = `+${formatNumber(earned)} 🪙`;

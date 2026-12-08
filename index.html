@@ -9,7 +9,7 @@
 <title>Big Bang Evolution – Cosmic Masterpiece</title>
 <style>
 /* ═══════════════════════════════════════════════════════════════════════════
-1. SYSTEM VARIABLEN & STRIKTE 0%-ZOOM-SPERRE
+1. SYSTEM VARIABLEN & STRIKTE 0%-ZOOM-SPERRE (MIT FREIEM MODAL-SCROLL)
    ═══════════════════════════════════════════════════════════════════════════ */
 :root {
   --bg-deep: #02040a;
@@ -720,7 +720,7 @@ body.mode-desktop .kbd-hint { display: inline-block; }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-10. MODALS & ERWEITERTER PRESTIGE-SHOP
+10. MODALS (VOLL SCROLLBAR & LEICHT SCHLIESSBAR) & PRESTIGE-SHOP
    ═══════════════════════════════════════════════════════════════════════════ */
 .modal-backdrop {
   position: fixed; inset: 0;
@@ -728,22 +728,41 @@ body.mode-desktop .kbd-hint { display: inline-block; }
   backdrop-filter: blur(10px);
   display: none; align-items: center; justify-content: center;
   padding: 16px; z-index: 1000;
-  touch-action: none;
+  touch-action: manipulation;
 }
 .modal-backdrop.open { display: flex; }
 .modal-card {
-  width: 100%; max-width: 440px; max-height: 88dvh;
+  width: 100%; max-width: 440px; max-height: 86dvh;
   background: linear-gradient(175deg, rgba(16, 24, 46, 0.99), rgba(6, 10, 20, 0.99));
   border: 1px solid var(--border-light);
   border-radius: 22px; padding: 20px;
   display: flex; flex-direction: column; gap: 16px;
   overflow-y: auto;
-  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: auto;
   touch-action: pan-y;
   box-shadow: 0 24px 55px rgba(0, 0, 0, 0.95);
 }
-.modal-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-light); padding-bottom: 12px; }
+.modal-card,
+.modal-card * {
+  touch-action: pan-y;
+}
+.modal-card button,
+.modal-card .toggle-switch {
+  touch-action: manipulation;
+}
+.modal-top {
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid var(--border-light); padding-bottom: 12px;
+  position: sticky; top: -20px; z-index: 20;
+  background: linear-gradient(180deg, rgba(16, 24, 46, 0.99) 82%, rgba(16, 24, 46, 0));
+  padding-top: 4px;
+}
 .modal-top h2 { font-size: 1.15rem; font-weight: 900; }
+.modal-top .icon-btn {
+  min-width: 44px; min-height: 44px;
+  font-size: 1.05rem;
+}
 
 .control-mode-box {
   padding: 14px;
@@ -787,7 +806,7 @@ body.mode-desktop .kbd-hint { display: inline-block; }
 }
 .stats-summary span { display: block; font-size: 0.62rem; color: var(--text-dim); text-transform: uppercase; font-weight: 900; }
 .stats-summary strong { font-size: 0.98rem; color: var(--text-main); font-variant-numeric: tabular-nums; }
-.dex-items { display: flex; flex-direction: column; gap: 9px; }
+.dex-items { display: flex; flex-direction: column; gap: 9px; padding-bottom: 8px; }
 .dex-card {
   display: flex; align-items: center; gap: 12px;
   background: linear-gradient(155deg, rgba(28, 40, 68, 0.92), rgba(11, 18, 34, 0.96));
@@ -1058,7 +1077,7 @@ body.mode-desktop .kbd-hint { display: inline-block; }
   <div class="modal-card">
     <div class="modal-top">
       <h2>📖 Lexikon</h2>
-      <button type="button" class="icon-btn" id="close-index-btn">✕</button>
+      <button type="button" class="icon-btn" id="close-index-btn" aria-label="Lexikon schließen">✕</button>
     </div>
     <div class="dex-tabs">
       <button type="button" class="dex-tab active" data-tab="evolutions">🧬 Evolutionen</button>
@@ -1078,7 +1097,7 @@ body.mode-desktop .kbd-hint { display: inline-block; }
   <div class="modal-card">
     <div class="modal-top">
       <h2>⚙️ Einstellungen & Prestige</h2>
-      <button type="button" class="icon-btn" id="close-settings-btn">✕</button>
+      <button type="button" class="icon-btn" id="close-settings-btn" aria-label="Einstellungen schließen">✕</button>
     </div>
 
     <!-- Steuerungsmodus Auswahl -->
@@ -1228,24 +1247,26 @@ body.mode-desktop .kbd-hint { display: inline-block; }
 
 <script>
 /* ═══════════════════════════════════════════════════════════════════════════
-0. KOMPLETTE 0%-ZOOM-SPERRE (Ohne Blockade für schnelles Spam-Tippen)
+0. KOMPLETTE 0%-ZOOM-SPERRE (MIT FREIEM SCROLLEN IN OFFENEN MODALS)
    ═══════════════════════════════════════════════════════════════════════════ */
 (function lockZeroZoomCompletely() {
   let lastTouchStart = 0;
 
-  // Verhindert Pinch-Zoom (2+ Finger) sowie Browser-Double-Tap-Zoom bei schnellem Spammen
+  function isInsideOpenModal(target) {
+    return Boolean(target && target.closest && target.closest(".modal-backdrop.open"));
+  }
+
   document.addEventListener("touchstart", (e) => {
     if (e.touches && e.touches.length > 1) {
       e.preventDefault();
       return;
     }
     const target = e.target;
-    const isTextField = target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA");
-    if (isTextField) return;
+    if (isInsideOpenModal(target)) return;
+    if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) return;
 
     const now = performance.now();
     if (now - lastTouchStart < 450) {
-      // Blockiert den nativen Browser-Double-Tap-Zoom; Pointer-Events laufen normal weiter
       e.preventDefault();
     }
     lastTouchStart = now;
@@ -1259,13 +1280,15 @@ body.mode-desktop .kbd-hint { display: inline-block; }
 
   document.addEventListener("touchend", (e) => {
     const target = e.target;
-    const isTextField = target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA");
-    if (!isTextField && e.touches.length === 0) {
+    if (isInsideOpenModal(target)) return;
+    if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) return;
+    if (e.touches && e.touches.length === 0) {
       e.preventDefault();
     }
   }, { passive: false, capture: true });
 
   document.addEventListener("dblclick", (e) => {
+    if (isInsideOpenModal(e.target)) return;
     e.preventDefault();
   }, { passive: false, capture: true });
 
@@ -2471,6 +2494,7 @@ function getTileIndexAtPoint(clientX, clientY) {
 
 function attachDragListeners(unitEl, idx) {
   unitEl.addEventListener("pointerdown", (e) => {
+    if (document.querySelector(".modal-backdrop.open")) return;
     if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
     if (dragSourceIdx !== null) return;
     e.preventDefault();
@@ -2672,7 +2696,6 @@ function upgradeTurboAction() {
   return true;
 }
 
-// Schnellfeuer-Spam & Gedrückthalten für alle Shop-Buttons (reagiert direkt auf pointerdown ohne Delay)
 function bindRapidSpamAction(btnEl, actionFn) {
   let holdDelayTimer = null;
   let repeatInterval = null;
@@ -3028,28 +3051,45 @@ document.querySelectorAll(".dex-tab").forEach(tab => {
   });
 });
 
-document.getElementById("open-index-btn").addEventListener("pointerdown", (e) => {
-  e.preventDefault();
-  renderIndexModal();
-  document.getElementById("index-modal").classList.add("open");
+function closeAllModals() {
+  document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
+}
+
+document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+  backdrop.addEventListener("click", (e) => {
+    if (e.target === backdrop) {
+      backdrop.classList.remove("open");
+    }
+  });
 });
-document.getElementById("close-index-btn").addEventListener("click", () => {
+
+document.getElementById("open-index-btn").addEventListener("click", () => {
+  renderIndexModal();
+  const modal = document.getElementById("index-modal");
+  modal.classList.add("open");
+  const card = modal.querySelector(".modal-card");
+  if (card) card.scrollTop = 0;
+});
+document.getElementById("close-index-btn").addEventListener("click", (e) => {
+  e.stopPropagation();
   document.getElementById("index-modal").classList.remove("open");
 });
 
-document.getElementById("open-settings-btn").addEventListener("pointerdown", (e) => {
-  e.preventDefault();
+document.getElementById("open-settings-btn").addEventListener("click", () => {
   applyControlMode(state.controlMode);
   updateHUD(true);
   document.getElementById("save-transfer-io").value = serializeSave(activeSaveFormat);
-  document.getElementById("settings-modal").classList.add("open");
+  const modal = document.getElementById("settings-modal");
+  modal.classList.add("open");
+  const card = modal.querySelector(".modal-card");
+  if (card) card.scrollTop = 0;
 });
-document.getElementById("close-settings-btn").addEventListener("click", () => {
+document.getElementById("close-settings-btn").addEventListener("click", (e) => {
+  e.stopPropagation();
   document.getElementById("settings-modal").classList.remove("open");
 });
 
-document.getElementById("sound-btn").addEventListener("pointerdown", (e) => {
-  e.preventDefault();
+document.getElementById("sound-btn").addEventListener("click", () => {
   state.sound = !state.sound;
   updateHUD(true);
   saveState();
@@ -3078,7 +3118,7 @@ document.getElementById("reset-btn").addEventListener("click", () => {
   updateHUD(true);
   saveState();
   document.getElementById("save-transfer-io").value = serializeSave(activeSaveFormat);
-  document.getElementById("settings-modal").classList.remove("open");
+  closeAllModals();
   showToast("Spielstand zurückgesetzt!");
 });
 
@@ -3095,8 +3135,7 @@ function openAdminModal() {
 
 let adminClicks = 0;
 let adminClickResetTimer = null;
-document.getElementById("admin-trigger").addEventListener("pointerdown", (e) => {
-  e.preventDefault();
+document.getElementById("admin-trigger").addEventListener("click", () => {
   adminClicks += 1;
   clearTimeout(adminClickResetTimer);
   adminClickResetTimer = setTimeout(() => {
@@ -3113,10 +3152,12 @@ document.getElementById("open-admin-settings-btn").addEventListener("click", () 
   openAdminModal();
 });
 
-document.getElementById("close-admin-btn").addEventListener("click", () => {
+document.getElementById("close-admin-btn").addEventListener("click", (e) => {
+  e.stopPropagation();
   document.getElementById("admin-modal").classList.remove("open");
 });
-document.getElementById("admin-close").addEventListener("click", () => {
+document.getElementById("admin-close").addEventListener("click", (e) => {
+  e.stopPropagation();
   document.getElementById("admin-modal").classList.remove("open");
 });
 

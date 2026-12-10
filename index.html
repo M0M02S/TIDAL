@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#030612">
-<title>Big Bang Evolution – Cosmic Masterpiece</title>
+<title>Stage Evolution – Cosmic Masterpiece</title>
 <style>
 /* ═══════════════════════════════════════════════════════════════════════════
 1. SYSTEM VARIABLEN & STRIKTE 0%-ZOOM-SPERRE (OHNE CLICK-BLOCKADE!)
@@ -181,9 +181,9 @@ body.mode-desktop .kbd-hint { display: inline-block; }
   padding: 2px 4px;
 }
 .logo-title {
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   font-weight: 900;
-  letter-spacing: 0.9px;
+  letter-spacing: 1px;
   background: linear-gradient(90deg, #7dd3fc, #c084fc, #f472b6, #fde047);
   -webkit-background-clip: text;
   background-clip: text;
@@ -1006,7 +1006,7 @@ body.mode-desktop .kbd-hint { display: inline-block; }
   <!-- HEADER -->
   <header class="top-header">
     <div class="logo-block" id="admin-trigger" title="5x tippen für Admin-Panel">
-      <div class="logo-title">BIG BANG EVOLUTION</div>
+      <div class="logo-title">STAGE EVOLUTION</div>
       <div class="logo-sub" id="highest-subtitle">Höchste Stufe: Lv. 1 / 50</div>
     </div>
     <div class="nav-btns">
@@ -1311,7 +1311,7 @@ body.mode-desktop .kbd-hint { display: inline-block; }
    ═══════════════════════════════════════════════════════════════════════════ */
 const MAX_LVL = 50;
 const GRID_SIZE = 100;
-const STORAGE_KEY = "bbe_cosmic_10x10_v9_ultra_grind";
+const STORAGE_KEY = "stage_evolution_cosmic_10x10_v1";
 const FEVER_DURATION_SEC = 25;
 const FEVER_COOLDOWN_SEC = 60;
 const METEOR_SPAWN_MIN_SEC = 16;
@@ -1321,7 +1321,7 @@ const METEOR_FEVER_BONUS_SEC = 8;
 const ADMIN_CODE = "admin123";
 
 const LEVEL_SPECS = [
-  { name: "Urknall-Funke",     glyph: "✦",  accent: "#e2e8f0" },
+  { name: "Stage-Funke",       glyph: "✦",  accent: "#e2e8f0" },
   { name: "Quanten-Tropfen",   glyph: "💧", accent: "#7dd3fc" },
   { name: "Photonen-Blatt",    glyph: "🍃", accent: "#6ee7b7" },
   { name: "Gold-Kristall",     glyph: "◆",  accent: "#fef08a" },
@@ -1370,7 +1370,7 @@ const LEVEL_SPECS = [
   { name: "Schöpfer-Sichel",   glyph: "🌌", accent: "#fef08a" },
   { name: "Genesis-Sechseck",  glyph: "💠", accent: "#e0e7ff" },
   { name: "Kosmos-Gottheit",   glyph: "👑", accent: "#fef08a" },
-  { name: "Big-Bang-Krone",    glyph: "👑", accent: "#ffffff" }
+  { name: "Stage-Krone",       glyph: "👑", accent: "#ffffff" }
 ];
 
 const RARITIES = [
@@ -1422,7 +1422,7 @@ const ACHIEVEMENTS = [
   { id: "l20", icon: "🌟", name: "Sternenkrieger", desc: "Stufe 20", check: s => s.unlocked >= 20 },
   { id: "l30", icon: "💫", name: "Galaxie-Held", desc: "Stufe 30", check: s => s.unlocked >= 30 },
   { id: "l40", icon: "🌌", name: "Kosmos-Architekt", desc: "Stufe 40", check: s => s.unlocked >= 40 },
-  { id: "l50", icon: "👑", name: "Big-Bang-Gott", desc: "Stufe 50", check: s => s.unlocked >= 50 },
+  { id: "l50", icon: "👑", name: "Stage-Gott", desc: "Stufe 50", check: s => s.unlocked >= 50 },
   { id: "p1", icon: "✨", name: "Wiedergeburt", desc: "1. Prestige auf Stufe 50", check: s => s.prestiges >= 1 }
 ];
 
@@ -1545,7 +1545,7 @@ function randomMeteorSpawnDelay() {
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("bbe_cosmic_10x10_v9_ultra_grind");
     if (!raw) {
       const init = createDefaultState();
       init.grid[0] = 1;
@@ -1630,7 +1630,7 @@ function downloadSaveFile(format = activeSaveFormat) {
   const ext = format === "base64" ? "txt" : "json";
   const mime = format === "base64" ? "text/plain;charset=utf-8" : "application/json;charset=utf-8";
   const stamp = new Date().toISOString().slice(0, 10);
-  const filename = `big-bang-evolution-save-${stamp}.${ext}`;
+  const filename = `stage-evolution-save-${stamp}.${ext}`;
 
   const blob = new Blob([content], { type: mime });
   const url = URL.createObjectURL(blob);
@@ -2216,7 +2216,7 @@ function updateHUD(force = false) {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-5. SPAWN, MERGE, QUANTEN-AUFWERTUNG, FEVER, METEOREN & DRAG-AND-DROP
+5. SPAWN, MERGE, AUFWERTUNG, FEVER, METEOREN & DRAG-AND-DROP
    ═══════════════════════════════════════════════════════════════════════════ */
 function checkProgressAndAchievements(newLevel = null) {
   let isNew = false;

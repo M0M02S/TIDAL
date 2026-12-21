@@ -3,389 +3,490 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0e0818">
-<title>Rust to Riches – Cozy 3D Incremental</title>
+<meta name="theme-color" content="#0a0612">
+<title>Rust to Riches</title>
 <style>
-  /* ═══════════════════════════════════════════════════════════════
-     DESIGN TOKENS
-     ═══════════════════════════════════════════════════════════════ */
-  :root {
-    --bg-deep: #0e0818;
-    --panel: rgba(30, 19, 46, 0.92);
-    --panel-border: rgba(255, 170, 90, 0.28);
-    --accent: #ff9a4a;
-    --accent-warm: #ffc070;
-    --text-main: #f4e8d8;
-    --text-dim: #b8a8c8;
-    --text-faint: #7a6a8a;
-  }
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  background: #0a0612;
+  font-family: 'Segoe UI', 'Helvetica Neue', system-ui, -apple-system, sans-serif;
+  color: #f0e0d0;
+  user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
 
-  html, body {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background: var(--bg-deep);
-    font-family: 'Segoe UI', 'Helvetica Neue', system-ui, -apple-system, sans-serif;
-    color: var(--text-main);
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-tap-highlight-color: transparent;
-  }
+canvas { display: block; touch-action: none; outline: none; }
 
-  canvas {
-    display: block;
-    touch-action: none;
-    outline: none;
-  }
+:root {
+  --panel: rgba(28, 18, 44, 0.94);
+  --panel-border: rgba(255, 160, 80, 0.28);
+  --accent: #ff9a4a;
+  --accent-bright: #ffc070;
+  --text: #f0e0d0;
+  --text-dim: #a898b8;
+  --text-faint: #6a5a7a;
+  --success: #6aff8a;
+  --warning: #ffd060;
+  --danger: #ff6a6a;
+}
 
-  /* ═══════════════════════════════════════════════════════════════
-     LOADING OVERLAY
-     ═══════════════════════════════════════════════════════════════ */
-  #loading {
-    position: fixed;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--bg-deep);
-    color: var(--text-dim);
-    font-size: 1rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    z-index: 200;
-    transition: opacity 0.6s ease;
-  }
-  #loading.hidden {
-    opacity: 0;
-    pointer-events: none;
-  }
+/* ── Loading ─────────────────────────────────────────────── */
+#loading {
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  background: #0a0612; color: var(--text-dim);
+  font-size: 1rem; letter-spacing: 0.14em; text-transform: uppercase;
+  transition: opacity 0.5s ease;
+}
+#loading.hidden { opacity: 0; pointer-events: none; }
 
-  /* ═══════════════════════════════════════════════════════════════
-     VIGNETTE (cinematic overlay above canvas, below UI)
-     ═══════════════════════════════════════════════════════════════ */
-  #vignette {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 5;
-    background: radial-gradient(
-      ellipse at 50% 45%,
-      transparent 52%,
-      rgba(6, 3, 12, 0.55) 100%
-    );
-  }
+/* ── Vignette ────────────────────────────────────────────── */
+#vignette {
+  position: fixed; inset: 0; z-index: 5; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, transparent 50%, rgba(6, 3, 12, 0.5) 100%);
+}
 
-  /* ═══════════════════════════════════════════════════════════════
-     STARTSCREEN
-     ═══════════════════════════════════════════════════════════════ */
-  #startscreen {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    background: radial-gradient(
-      ellipse at 50% 40%,
-      rgba(18, 10, 28, 0.10) 0%,
-      rgba(10, 5, 18, 0.72) 70%,
-      rgba(6, 3, 12, 0.88) 100%
-    );
-    transition: opacity 0.55s ease;
-  }
-  #startscreen.hidden {
-    opacity: 0;
-    pointer-events: none;
-  }
+/* ── Startscreen ─────────────────────────────────────────── */
+#startscreen {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  background: radial-gradient(ellipse at 50% 40%, rgba(18, 10, 28, 0.1) 0%, rgba(10, 5, 18, 0.78) 70%, rgba(6, 3, 12, 0.92) 100%);
+  transition: opacity 0.5s ease;
+}
+#startscreen.hidden { opacity: 0; pointer-events: none; }
 
-  .start-card {
-    width: 100%;
-    max-width: 580px;
-    padding: 44px 52px 36px;
-    border-radius: 28px;
-    text-align: center;
-    background: linear-gradient(165deg, rgba(40, 27, 56, 0.94), rgba(22, 14, 34, 0.96));
-    border: 1px solid var(--panel-border);
-    box-shadow:
-      0 30px 80px rgba(0, 0, 0, 0.65),
-      inset 0 1px 0 rgba(255, 220, 180, 0.10);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    animation: cardIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
+.start-card {
+  width: 100%; max-width: 560px;
+  padding: 44px 52px 36px;
+  border-radius: 28px; text-align: center;
+  background: linear-gradient(165deg, rgba(40, 27, 56, 0.95), rgba(22, 14, 34, 0.97));
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 220, 180, 0.10);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  animation: cardIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
 
-  @keyframes cardIn {
-    from {
-      opacity: 0;
-      transform: translateY(18px) scale(0.97);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-  }
+.start-badge {
+  display: inline-block; padding: 5px 14px; border-radius: 999px;
+  font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--accent-bright);
+  background: rgba(255, 154, 74, 0.12);
+  border: 1px solid rgba(255, 154, 74, 0.25);
+  margin-bottom: 18px;
+}
+.start-title {
+  font-size: 2.8rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05;
+  background: linear-gradient(180deg, #fff0dc 0%, #ffb46a 55%, #e07a3a 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: 0 6px 30px rgba(255, 140, 60, 0.18);
+  margin-bottom: 14px;
+}
+.start-subtitle {
+  font-size: 0.98rem; line-height: 1.55; color: var(--text-dim);
+  max-width: 430px; margin: 0 auto 30px;
+}
+.start-choices { display: flex; gap: 14px; margin-bottom: 22px; }
+.choice-btn {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 18px 12px; border-radius: 18px; cursor: pointer;
+  color: var(--text);
+  background: linear-gradient(170deg, rgba(58, 40, 78, 0.9), rgba(34, 22, 50, 0.9));
+  border: 1px solid rgba(255, 170, 90, 0.18);
+  transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+.choice-btn:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 154, 74, 0.6);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 154, 74, 0.25) inset;
+  background: linear-gradient(170deg, rgba(72, 50, 96, 0.95), rgba(42, 28, 62, 0.95));
+}
+.choice-btn:active { transform: translateY(-1px) scale(0.985); }
+.choice-btn.last-used {
+  border-color: rgba(255, 154, 74, 0.75);
+  box-shadow: 0 0 0 1px rgba(255, 154, 74, 0.35) inset, 0 0 24px rgba(255, 154, 74, 0.14);
+}
+.choice-icon { font-size: 1.7rem; line-height: 1; margin-bottom: 4px; }
+.choice-label { font-size: 0.98rem; font-weight: 700; letter-spacing: 0.02em; }
+.choice-desc { font-size: 0.72rem; color: var(--text-faint); letter-spacing: 0.04em; }
 
-  .start-badge {
-    display: inline-block;
-    padding: 5px 14px;
-    border-radius: 999px;
-    font-size: 0.68rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--accent-warm);
-    background: rgba(255, 154, 74, 0.12);
-    border: 1px solid rgba(255, 154, 74, 0.25);
-    margin-bottom: 18px;
-  }
+/* ── HUD ─────────────────────────────────────────────────── */
+#hud {
+  position: fixed; inset: 0; z-index: 50; pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+#hud.hidden { opacity: 0; pointer-events: none; }
 
-  .start-title {
-    font-size: 2.9rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.05;
-    background: linear-gradient(180deg, #fff0dc 0%, #ffb46a 55%, #e07a3a 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    text-shadow: 0 6px 30px rgba(255, 140, 60, 0.18);
-    margin-bottom: 14px;
-  }
+.hud-topleft {
+  position: absolute; top: 18px; left: 18px;
+  display: flex; flex-direction: column; gap: 8px;
+  padding-top: max(18px, env(safe-area-inset-top));
+  padding-left: max(18px, env(safe-area-inset-left));
+}
+.scrap-display {
+  display: flex; align-items: baseline; gap: 8px;
+  padding: 10px 16px; border-radius: 14px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.scrap-label { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-faint); }
+.scrap-value { font-size: 1.5rem; font-weight: 800; color: var(--accent-bright); font-variant-numeric: tabular-nums; }
 
-  .start-subtitle {
-    font-size: 0.98rem;
-    line-height: 1.55;
-    color: var(--text-dim);
-    max-width: 440px;
-    margin: 0 auto 30px;
-  }
+.bucket-bar {
+  position: relative; width: 220px; height: 26px;
+  border-radius: 13px; overflow: hidden;
+  background: rgba(20, 12, 30, 0.85);
+  border: 1px solid rgba(255, 170, 90, 0.22);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.bucket-fill {
+  position: absolute; inset: 0; width: 0%;
+  background: linear-gradient(90deg, #ff9a4a, #ffc070);
+  transition: width 0.15s ease;
+  box-shadow: 0 0 12px rgba(255, 154, 74, 0.6);
+}
+.bucket-fill.full {
+  background: linear-gradient(90deg, #ff5a5a, #ff8a6a);
+  box-shadow: 0 0 16px rgba(255, 100, 100, 0.8);
+  animation: pulseFull 0.6s ease infinite alternate;
+}
+@keyframes pulseFull {
+  from { filter: brightness(1); }
+  to   { filter: brightness(1.35); }
+}
+.bucket-text {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
+  color: #1a0e06; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+  font-variant-numeric: tabular-nums;
+}
+.zone-info {
+  padding: 6px 12px; border-radius: 10px;
+  font-size: 0.72rem; color: var(--text-dim);
+  background: rgba(20, 12, 30, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  letter-spacing: 0.04em;
+}
 
-  .start-choices {
-    display: flex;
-    gap: 14px;
-    margin-bottom: 26px;
-  }
+.hud-topright {
+  position: absolute; top: 18px; right: 18px;
+  display: flex; gap: 8px;
+  padding-top: max(18px, env(safe-area-inset-top));
+  padding-right: max(18px, env(safe-area-inset-right));
+}
+.hud-btn {
+  width: 46px; height: 46px; border-radius: 13px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.15rem; cursor: pointer; pointer-events: auto;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
+  position: relative;
+}
+.hud-btn:hover:not(:disabled) {
+  background: rgba(58, 38, 80, 0.95);
+  border-color: rgba(255, 154, 74, 0.55);
+}
+.hud-btn:active:not(:disabled) { transform: scale(0.94); }
+.hud-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.hud-btn.has-badge::after {
+  content: attr(data-badge);
+  position: absolute; top: -6px; right: -6px;
+  min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 9px; background: var(--danger);
+  font-size: 0.66rem; font-weight: 800; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+.hud-btn.cooldown { position: relative; }
+.hud-btn.cooldown::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  background: conic-gradient(rgba(255, 154, 74, 0.55) var(--cd, 0%), transparent 0);
+  pointer-events: none;
+}
 
-  .choice-btn {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    padding: 18px 12px;
-    border-radius: 18px;
-    cursor: pointer;
-    color: var(--text-main);
-    background: linear-gradient(170deg, rgba(58, 40, 78, 0.9), rgba(34, 22, 50, 0.9));
-    border: 1px solid rgba(255, 170, 90, 0.18);
-    transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
-  }
-  .choice-btn:hover {
-    transform: translateY(-3px);
-    border-color: rgba(255, 154, 74, 0.6);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 154, 74, 0.25) inset;
-    background: linear-gradient(170deg, rgba(72, 50, 96, 0.95), rgba(42, 28, 62, 0.95));
-  }
-  .choice-btn:active {
-    transform: translateY(-1px) scale(0.985);
-  }
-  .choice-btn.last-used {
-    border-color: rgba(255, 154, 74, 0.75);
-    box-shadow: 0 0 0 1px rgba(255, 154, 74, 0.35) inset, 0 0 24px rgba(255, 154, 74, 0.14);
-  }
+.hud-bottom {
+  position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
+  padding-bottom: max(18px, env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.tool-display {
+  padding: 8px 18px; border-radius: 999px;
+  font-size: 0.84rem; font-weight: 700; letter-spacing: 0.06em;
+  color: var(--accent-bright);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.tool-hint {
+  font-size: 0.68rem; color: var(--text-faint); letter-spacing: 0.08em;
+}
 
-  .choice-icon {
-    font-size: 1.7rem;
-    line-height: 1;
-    margin-bottom: 4px;
-  }
-  .choice-label {
-    font-size: 0.98rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-  }
-  .choice-desc {
-    font-size: 0.72rem;
-    color: var(--text-faint);
-    letter-spacing: 0.04em;
-  }
+.reticle {
+  position: absolute; top: 50%; left: 50%;
+  width: 6px; height: 6px; margin: -3px 0 0 -3px;
+  border-radius: 50%; background: rgba(255, 200, 150, 0.55);
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.reticle.hidden { opacity: 0; }
 
-  .start-footer {
-    display: flex;
-    justify-content: center;
-  }
+/* ── Modals ──────────────────────────────────────────────── */
+.modal {
+  position: fixed; inset: 0; z-index: 80;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  background: rgba(6, 3, 12, 0.72);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transition: opacity 0.3s ease;
+}
+.modal.hidden { opacity: 0; pointer-events: none; }
 
-  .mini-btn {
-    padding: 8px 16px;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    letter-spacing: 0.04em;
-    color: var(--text-dim);
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-  }
-  .mini-btn:hover {
-    background: rgba(255, 154, 74, 0.12);
-    border-color: rgba(255, 154, 74, 0.35);
-    color: var(--text-main);
-  }
+.modal-card {
+  width: 100%; max-width: 720px; max-height: 85vh;
+  display: flex; flex-direction: column;
+  border-radius: 22px;
+  background: linear-gradient(170deg, rgba(40, 27, 56, 0.98), rgba(22, 14, 34, 0.99));
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 220, 180, 0.08);
+  overflow: hidden;
+  animation: modalIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
 
-  /* ═══════════════════════════════════════════════════════════════
-     HUD (skeleton – filled in later etappes)
-     ═══════════════════════════════════════════════════════════════ */
-  #hud {
-    position: fixed;
-    inset: 0;
-    z-index: 50;
-    pointer-events: none;
-    transition: opacity 0.5s ease;
-  }
-  #hud.hidden {
-    opacity: 0;
-    pointer-events: none;
-  }
+.modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(255, 170, 90, 0.14);
+}
+.modal-header h2 {
+  font-size: 1.25rem; font-weight: 800; letter-spacing: 0.02em;
+  color: var(--accent-bright);
+}
+.modal-close {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; cursor: pointer; color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.modal-close:hover { background: rgba(255, 100, 100, 0.18); color: #fff; }
 
-  .hud-top {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 18px 22px;
-    padding-top: max(18px, env(safe-area-inset-top));
-  }
+.modal-body {
+  padding: 18px 24px 24px;
+  overflow-y: auto;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.modal-body::-webkit-scrollbar { width: 8px; }
+.modal-body::-webkit-scrollbar-track { background: transparent; }
+.modal-body::-webkit-scrollbar-thumb { background: rgba(255, 170, 90, 0.28); border-radius: 4px; }
 
-  .hud-brand {
-    font-size: 0.78rem;
-    font-weight: 800;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: rgba(255, 200, 150, 0.85);
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
-  }
+/* ── Shop Item ───────────────────────────────────────────── */
+.shop-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 16px; border-radius: 14px;
+  background: rgba(20, 12, 30, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.shop-item.owned {
+  border-color: rgba(106, 255, 138, 0.35);
+  background: rgba(30, 50, 36, 0.4);
+}
+.shop-item.locked { opacity: 0.55; }
+.shop-item:hover:not(.owned) {
+  border-color: rgba(255, 154, 74, 0.4);
+  background: rgba(30, 20, 45, 0.85);
+}
+.shop-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+  background: rgba(255, 154, 74, 0.1);
+  border: 1px solid rgba(255, 154, 74, 0.2);
+  flex-shrink: 0;
+}
+.shop-info { flex: 1; min-width: 0; }
+.shop-name { font-size: 0.96rem; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.shop-desc { font-size: 0.76rem; color: var(--text-dim); line-height: 1.4; }
+.shop-stats { font-size: 0.72rem; color: var(--accent); margin-top: 4px; letter-spacing: 0.02em; }
+.shop-buy {
+  padding: 10px 18px; border-radius: 10px;
+  font-size: 0.82rem; font-weight: 700; letter-spacing: 0.04em;
+  cursor: pointer; color: #1a0e06; white-space: nowrap;
+  background: linear-gradient(180deg, #ffc070, #ff9a4a);
+  border: none;
+  transition: transform 0.12s ease, filter 0.2s ease;
+  font-variant-numeric: tabular-nums;
+}
+.shop-buy:hover:not(:disabled) { filter: brightness(1.15); }
+.shop-buy:active:not(:disabled) { transform: scale(0.96); }
+.shop-buy:disabled {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-faint);
+  cursor: not-allowed;
+}
+.shop-buy.owned-label {
+  background: rgba(106, 255, 138, 0.14);
+  color: var(--success);
+  cursor: default;
+}
 
-  .hud-actions {
-    display: flex;
-    gap: 10px;
-    pointer-events: auto;
-  }
+/* ── Artifact Grid ───────────────────────────────────────── */
+.artifact-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+.artifact-card {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 14px 10px; border-radius: 14px; text-align: center;
+  background: rgba(20, 12, 30, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.artifact-card.collected {
+  border-color: rgba(255, 200, 100, 0.45);
+  background: linear-gradient(170deg, rgba(60, 40, 80, 0.85), rgba(30, 20, 45, 0.9));
+  box-shadow: 0 0 24px rgba(255, 180, 100, 0.14);
+}
+.artifact-card.collected:hover { transform: translateY(-2px); }
+.artifact-icon {
+  font-size: 1.9rem; margin-bottom: 8px;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+}
+.artifact-card:not(.collected) .artifact-icon { opacity: 0.25; filter: grayscale(1); }
+.artifact-name {
+  font-size: 0.78rem; font-weight: 700; color: var(--text);
+  margin-bottom: 4px; line-height: 1.3;
+}
+.artifact-card:not(.collected) .artifact-name { color: var(--text-faint); }
+.artifact-desc { font-size: 0.68rem; color: var(--text-dim); line-height: 1.35; }
+.artifact-card:not(.collected) .artifact-desc { color: var(--text-faint); font-style: italic; }
+.artifact-progress {
+  margin-top: 10px; padding: 6px 12px; border-radius: 10px;
+  font-size: 0.74rem; color: var(--text-dim); text-align: center;
+  background: rgba(20, 12, 30, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
 
-  .hud-btn {
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.05rem;
-    cursor: pointer;
-    color: var(--text-main);
-    background: rgba(30, 19, 46, 0.82);
-    border: 1px solid rgba(255, 170, 90, 0.22);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    transition: background 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
-  }
-  .hud-btn:hover:not(:disabled) {
-    background: rgba(58, 38, 80, 0.9);
-    border-color: rgba(255, 154, 74, 0.5);
-  }
-  .hud-btn:active:not(:disabled) {
-    transform: scale(0.94);
-  }
-  .hud-btn:disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
-  }
+/* ── Notifications ───────────────────────────────────────── */
+#notification-area {
+  position: fixed; top: 84px; left: 50%; transform: translateX(-50%);
+  z-index: 90; display: flex; flex-direction: column; gap: 8px;
+  align-items: center; pointer-events: none;
+}
+.notification {
+  padding: 10px 20px; border-radius: 12px;
+  font-size: 0.86rem; font-weight: 700; letter-spacing: 0.03em;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  opacity: 0; transform: translateY(-12px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  max-width: 90vw; text-align: center;
+}
+.notification.show { opacity: 1; transform: translateY(0); }
+.notification.success { border-color: rgba(106, 255, 138, 0.5); color: #d8ffe0; }
+.notification.warning { border-color: rgba(255, 208, 96, 0.5); color: #fff0c8; }
+.notification.danger  { border-color: rgba(255, 106, 106, 0.5); color: #ffd8d8; }
+.notification.artifact { border-color: rgba(255, 200, 100, 0.65); color: #fff2d0; box-shadow: 0 0 30px rgba(255, 180, 100, 0.28); }
 
-  .hud-badge {
-    position: absolute;
-    bottom: 18px;
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 6px 16px;
-    border-radius: 999px;
-    font-size: 0.68rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-faint);
-    background: rgba(20, 12, 30, 0.65);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-  }
+/* ── Boss Bar ────────────────────────────────────────────── */
+#boss-bar {
+  position: fixed; top: 120px; left: 50%; transform: translateX(-50%);
+  z-index: 60; width: 280px; pointer-events: none;
+  opacity: 0; transition: opacity 0.3s ease;
+}
+#boss-bar.visible { opacity: 1; }
+.boss-name {
+  text-align: center; font-size: 0.78rem; font-weight: 800;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: #ff8a6a; margin-bottom: 6px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+.boss-track {
+  height: 14px; border-radius: 7px; overflow: hidden;
+  background: rgba(20, 12, 30, 0.85);
+  border: 1px solid rgba(255, 106, 106, 0.4);
+}
+.boss-fill {
+  height: 100%; width: 100%;
+  background: linear-gradient(90deg, #ff6a5a, #ffaa5a);
+  transition: width 0.15s ease;
+  box-shadow: 0 0 12px rgba(255, 100, 80, 0.6);
+}
 
-  /* ═══════════════════════════════════════════════════════════════
-     RESPONSIVE
-     ═══════════════════════════════════════════════════════════════ */
-  @media (max-width: 640px) {
-    .start-card {
-      padding: 32px 24px 26px;
-      border-radius: 22px;
-    }
-    .start-title {
-      font-size: 2.1rem;
-    }
-    .start-subtitle {
-      font-size: 0.88rem;
-    }
-    .start-choices {
-      flex-direction: column;
-      gap: 10px;
-    }
-    .choice-btn {
-      flex-direction: row;
-      justify-content: flex-start;
-      padding: 14px 18px;
-      gap: 12px;
-    }
-    .choice-icon {
-      font-size: 1.4rem;
-      margin-bottom: 0;
-    }
-    .choice-label {
-      font-size: 0.9rem;
-    }
-    .choice-desc {
-      margin-left: auto;
-      font-size: 0.7rem;
-    }
-    .hud-top {
-      padding: 14px 16px;
-    }
-  }
+/* ── Touch Joystick ──────────────────────────────────────── */
+#joystick {
+  position: fixed; z-index: 55; pointer-events: none;
+  width: 120px; height: 120px; border-radius: 50%;
+  border: 2px solid rgba(255, 170, 90, 0.35);
+  background: rgba(30, 20, 45, 0.4);
+  opacity: 0; transition: opacity 0.2s ease;
+  transform: translate(-50%, -50%);
+}
+#joystick.active { opacity: 1; }
+#joystick-knob {
+  position: absolute; top: 50%; left: 50%;
+  width: 50px; height: 50px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffc070, #ff9a4a);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  transform: translate(-50%, -50%);
+  transition: transform 0.05s linear;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .start-card { padding: 30px 22px 24px; border-radius: 22px; }
+  .start-title { font-size: 2.1rem; }
+  .start-subtitle { font-size: 0.86rem; }
+  .start-choices { flex-direction: column; gap: 10px; }
+  .choice-btn { flex-direction: row; justify-content: flex-start; padding: 14px 18px; gap: 12px; }
+  .choice-icon { font-size: 1.4rem; margin-bottom: 0; }
+  .choice-desc { margin-left: auto; font-size: 0.7rem; }
+  .hud-topleft { top: 12px; left: 12px; gap: 6px; }
+  .scrap-display { padding: 8px 12px; }
+  .scrap-value { font-size: 1.2rem; }
+  .bucket-bar { width: 170px; height: 22px; }
+  .hud-topright { top: 12px; right: 12px; gap: 6px; }
+  .hud-btn { width: 40px; height: 40px; font-size: 1rem; }
+  .hud-bottom { bottom: 12px; }
+  .artifact-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+  .modal-card { max-height: 90vh; }
+  .modal-body { padding: 14px 16px 18px; }
+  .shop-item { padding: 10px 12px; gap: 10px; }
+  .shop-icon { width: 40px; height: 40px; font-size: 1.3rem; }
+  .shop-buy { padding: 8px 12px; font-size: 0.74rem; }
+}
 </style>
 </head>
 <body>
 
-<!-- ═══════════════════════════════════════════════════════════════
-     LOADING OVERLAY
-     ═══════════════════════════════════════════════════════════════ -->
 <div id="loading">Lade Maschinenwelt…</div>
-
-<!-- ═══════════════════════════════════════════════════════════════
-     3D CANVAS
-     ═══════════════════════════════════════════════════════════════ -->
 <canvas id="game-canvas"></canvas>
-
-<!-- ═══════════════════════════════════════════════════════════════
-     CINEMATIC VIGNETTE
-     ═══════════════════════════════════════════════════════════════ -->
 <div id="vignette"></div>
 
-<!-- ═══════════════════════════════════════════════════════════════
-     STARTSCREEN – PC / TOUCH AUSWAHL
-     ═══════════════════════════════════════════════════════════════ -->
+<!-- Startscreen -->
 <div id="startscreen">
   <div class="start-card">
     <div class="start-badge">Cozy 3D Incremental</div>
@@ -394,7 +495,6 @@
       Eine gigantische Maschinenwelt liegt in tiefem Rost.<br>
       Bürste sie Schraube für Schraube wieder zum Glänzen.
     </p>
-
     <div class="start-choices">
       <button class="choice-btn" data-platform="pc" type="button">
         <span class="choice-icon">🖱️</span>
@@ -407,32 +507,70 @@
         <span class="choice-desc">Mobile &amp; Tablet</span>
       </button>
     </div>
-
-    <div class="start-footer">
-      <button id="sound-toggle-start" class="mini-btn" type="button">
-        🔊 Sound: An
-      </button>
-    </div>
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════════════════════════════
-     HUD (Skelett – wird in späteren Etappen gefüllt)
-     ═══════════════════════════════════════════════════════════════ -->
+<!-- HUD -->
 <div id="hud" class="hidden">
-  <div class="hud-top">
-    <div class="hud-brand">Rust to Riches</div>
-    <div class="hud-actions">
-      <button id="btn-sound" class="hud-btn" type="button" title="Sound an/aus">🔊</button>
-      <button id="btn-camera" class="hud-btn" type="button" disabled title="Kamera-Modus (kommt in Etappe 1)">🎥</button>
+  <div class="hud-topleft">
+    <div class="scrap-display">
+      <span class="scrap-label">Scrap</span>
+      <span class="scrap-value" id="hud-scrap">0</span>
     </div>
+    <div class="bucket-bar">
+      <div class="bucket-fill" id="hud-bucket-fill"></div>
+      <span class="bucket-text" id="hud-bucket-text">0 / 100</span>
+    </div>
+    <div class="zone-info" id="hud-zone-info">Bereit zum Bürsten</div>
   </div>
-  <div class="hud-badge">Etappe 0 · Grundgerüst</div>
+
+  <div class="hud-topright">
+    <button id="btn-shop" class="hud-btn" type="button" title="Shop (B)">🛒</button>
+    <button id="btn-artifacts" class="hud-btn" type="button" title="Artefakte (T)">💎</button>
+    <button id="btn-camera" class="hud-btn" type="button" title="Kamera (V)">🎥</button>
+    <button id="btn-recall" class="hud-btn" type="button" title="Recall (R)">🌀</button>
+    <button id="btn-sound" class="hud-btn" type="button" title="Sound">🔊</button>
+  </div>
+
+  <div class="hud-bottom">
+    <div class="tool-display" id="hud-tool">Hand Brush</div>
+    <div class="tool-hint" id="hud-hint">Halten zum Bürsten</div>
+  </div>
+
+  <div class="reticle" id="reticle"></div>
 </div>
 
-<!-- ═══════════════════════════════════════════════════════════════
-     THREE.JS IMPORTMAP (CDN, keine Build-Tools nötig)
-     ═══════════════════════════════════════════════════════════════ -->
+<!-- Boss Bar -->
+<div id="boss-bar">
+  <div class="boss-name" id="boss-name">Rost-Koloss</div>
+  <div class="boss-track"><div class="boss-fill" id="boss-fill"></div></div>
+</div>
+
+<!-- Shop Modal -->
+<div id="modal-shop" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2>Upgrade Shop</h2>
+      <button class="modal-close" data-close="modal-shop" type="button">✕</button>
+    </div>
+    <div class="modal-body" id="shop-content"></div>
+  </div>
+</div>
+
+<!-- Artifacts Modal -->
+<div id="modal-artifacts" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2>Artefakte</h2>
+      <button class="modal-close" data-close="modal-artifacts" type="button">✕</button>
+    </div>
+    <div class="modal-body" id="artifacts-content"></div>
+  </div>
+</div>
+
+<div id="notification-area"></div>
+<div id="joystick"><div id="joystick-knob"></div></div>
+
 <script type="importmap">
 {
   "imports": {
@@ -442,172 +580,375 @@
 }
 </script>
 
-<!-- ═══════════════════════════════════════════════════════════════
-     ETAPPE 0: MODUL-SCRIPT
-     ═══════════════════════════════════════════════════════════════ -->
 <script type="module">
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-// ═══════════════════════════════════════════════════════════════════
-//  CONFIG
-// ═══════════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════
+   CONFIG
+   ═══════════════════════════════════════════════════════════════ */
 const CONFIG = {
-  saveKey: 'rust-to-riches-save-v1',
-  fogDensity: 0.011,
-  camera: {
-    fov: 52,
-    near: 0.1,
-    far: 400,
-    orbitRadiusStart: 15,
-    orbitRadiusPlay: 12,
-    orbitHeight: 5.2,
-    lookAtY: 1.6,
-    orbitSpeed: 0.055,
-    bobSpeed: 0.35,
-    bobAmp: 0.45,
-  },
+  saveKey: 'rust-to-riches-v1',
   pixelRatioCap: 2,
+  camera: {
+    fov: 55, near: 0.1, far: 400,
+    tpDist: 14, tpHeight: 9, tpLookY: 1.2,
+    fpEyeHeight: 1.7,
+    camLerp: 5.0,
+  },
+  fogDensity: 0.0065,
+  dayNight: {
+    cycleSeconds: 240,
+    startTime: 0.32,
+  },
+  player: {
+    speed: 9.0,
+    reach: 13.0,
+    startX: 0, startZ: 8,
+  },
+  zones: {
+    count: 12,
+    ringRadius: 22,
+    zoneRadius: 4.6,
+    chunksPerZone: 80,
+  },
+  deposit: {
+    radius: 8,
+    furnaceX: 0, furnaceZ: 0,
+  },
+  recall: {
+    cooldown: 30,
+  },
+  boss: {
+    interval: 90,
+    firstDelay: 75,
+    health: 300,
+    radius: 2.4,
+  },
 };
 
-// ═══════════════════════════════════════════════════════════════════
-//  STATE & SAVE SYSTEM
-// ═══════════════════════════════════════════════════════════════════
-const defaultSave = {
-  version: 1,
-  platform: null,       // 'pc' | 'touch'
-  soundOn: true,
-  // In späteren Etappen: progress, upgrades, artifacts, ...
-};
-
+/* ═══════════════════════════════════════════════════════════════
+   STATE
+   ═══════════════════════════════════════════════════════════════ */
 const State = {
   save: null,
   platform: null,
   started: false,
   soundOn: true,
-  // Runtime
+  timeOfDay: CONFIG.dayNight.startTime,
+  camMode: 'tp',
+  camAngle: 0,
+  camAngleTarget: 0,
   elapsed: 0,
-  cameraDistance: CONFIG.camera.orbitRadiusStart,
-  targetCameraDistance: CONFIG.camera.orbitRadiusStart,
+  // Scrub
+  scrubbing: false,
+  hasScrubTarget: false,
+  scrubPoint: new THREE.Vector3(),
+  // Inventory
+  bucket: 0,
+  bucketMax: 100,
+  scrap: 0,
+  // Tool
+  toolIndex: 0,
+  // Stats multipliers (from artifacts)
+  scrubSpeedMult: 1,
+  scrapMult: 1,
+  radiusMult: 1,
+  recallCdMult: 1,
+  bucketMult: 1,
+  // Recall
+  recallCooldown: 0,
+  // Boss
+  bossActive: false,
+  bossTimer: 0,
+  bossHealth: 0,
+  bossMaxHealth: 0,
+  bossNextSpawn: CONFIG.boss.firstDelay,
+  // Events
+  dustStormActive: false,
+  dustStormTimer: 0,
+  powerSurgeActive: false,
+  powerSurgeTimer: 0,
+  // Artifacts
+  artifacts: new Set(),
 };
 
-function loadSave() {
-  try {
-    const raw = localStorage.getItem(CONFIG.saveKey);
-    if (!raw) return { ...defaultSave };
-    const parsed = JSON.parse(raw);
-    if (!parsed || typeof parsed !== 'object') return { ...defaultSave };
-    return { ...defaultSave, ...parsed };
-  } catch (err) {
-    console.warn('[Save] Konnte Spielstand nicht lesen, setze zurück.', err);
-    return { ...defaultSave };
-  }
-}
+/* ═══════════════════════════════════════════════════════════════
+   SAVE
+   ═══════════════════════════════════════════════════════════════ */
+const Save = {
+  defaults() {
+    return {
+      version: 1,
+      platform: null,
+      soundOn: true,
+      scrap: 0,
+      bucket: 0,
+      bucketMax: 100,
+      toolIndex: 0,
+      timeOfDay: CONFIG.dayNight.startTime,
+      artifacts: [],
+      zoneProgress: new Array(CONFIG.zones.count).fill(0),
+      zoneCompleted: new Array(CONFIG.zones.count).fill(false),
+      camMode: 'tp',
+    };
+  },
 
-function writeSave() {
-  try {
-    localStorage.setItem(CONFIG.saveKey, JSON.stringify(State.save));
-  } catch (err) {
-    console.warn('[Save] Konnte Spielstand nicht schreiben.', err);
-  }
-}
+  load() {
+    try {
+      const raw = localStorage.getItem(CONFIG.saveKey);
+      if (!raw) return this.defaults();
+      const data = JSON.parse(raw);
+      const def = this.defaults();
+      return Object.assign(def, data || {});
+    } catch (err) {
+      console.warn('[Save] load failed, using defaults', err);
+      return this.defaults();
+    }
+  },
 
-// ═══════════════════════════════════════════════════════════════════
-//  MINIMAL AUDIO (prozedural, Web Audio API)
-//  → Vollständige Sound-Engine kommt in Etappe 6.
-// ═══════════════════════════════════════════════════════════════════
-let audioCtx = null;
+  write() {
+    try {
+      State.save.scrap = State.scrap;
+      State.save.bucket = State.bucket;
+      State.save.bucketMax = State.bucketMax;
+      State.save.toolIndex = State.toolIndex;
+      State.save.timeOfDay = State.timeOfDay;
+      State.save.soundOn = State.soundOn;
+      State.save.platform = State.platform;
+      State.save.camMode = State.camMode;
+      State.save.artifacts = Array.from(State.artifacts);
+      localStorage.setItem(CONFIG.saveKey, JSON.stringify(State.save));
+    } catch (err) {
+      console.warn('[Save] write failed', err);
+    }
+  },
 
-function ensureAudio() {
-  if (!audioCtx) {
+  reset() {
+    try { localStorage.removeItem(CONFIG.saveKey); } catch (e) {}
+  },
+};
+
+/* ═══════════════════════════════════════════════════════════════
+   AUDIO – prozedural via Web Audio API
+   ═══════════════════════════════════════════════════════════════ */
+const Audio = {
+  ctx: null,
+  master: null,
+  enabled: true,
+  scrubNode: null,
+  ambientNode: null,
+  ambientGain: null,
+  noiseBuffer: null,
+
+  init() {
     const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return null;
-    audioCtx = new AC();
-  }
-  if (audioCtx.state === 'suspended') {
-    audioCtx.resume().catch(() => {});
-  }
-  return audioCtx;
-}
+    if (!AC) return;
+    this.ctx = new AC();
+    this.master = this.ctx.createGain();
+    this.master.gain.value = 0.6;
+    this.master.connect(this.ctx.destination);
 
-/**
- * Kurzer, weicher UI-Klick. Wird u.a. von den Startscreen-Buttons benutzt.
- */
-function playClick(freq = 440, duration = 0.09) {
-  if (!State.soundOn) return;
-  const ctx = ensureAudio();
-  if (!ctx) return;
-  const t = ctx.currentTime;
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-  osc.type = 'sine';
-  osc.frequency.setValueAtTime(freq, t);
-  osc.frequency.exponentialRampToValueAtTime(Math.max(40, freq * 0.55), t + duration);
-  gain.gain.setValueAtTime(0.0001, t);
-  gain.gain.exponentialRampToValueAtTime(0.14, t + 0.008);
-  gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  osc.start(t);
-  osc.stop(t + duration + 0.03);
-}
+    // Pre-generate white noise buffer (2s loopable)
+    const len = this.ctx.sampleRate * 2;
+    const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    this.noiseBuffer = buf;
+  },
 
-// ═══════════════════════════════════════════════════════════════════
-//  RENDERER / SCENE / CAMERA
-// ═══════════════════════════════════════════════════════════════════
+  resume() {
+    if (this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
+    }
+  },
+
+  setEnabled(on) {
+    this.enabled = on;
+    if (this.master) {
+      this.master.gain.linearRampToValueAtTime(on ? 0.6 : 0.0, this.ctx.currentTime + 0.1);
+    }
+  },
+
+  /* ── Scrub loop (continuous while scrubbing) ─────────────── */
+  startScrub(pitch = 1200, volume = 0.16) {
+    if (!this.ctx || !this.enabled || this.scrubNode) return;
+    const t = this.ctx.currentTime;
+    const src = this.ctx.createBufferSource();
+    src.buffer = this.noiseBuffer;
+    src.loop = true;
+
+    const filter = this.ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(pitch, t);
+    filter.Q.setValueAtTime(1.6, t);
+
+    const gain = this.ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.linearRampToValueAtTime(volume, t + 0.06);
+
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(this.master);
+    src.start(t);
+
+    this.scrubNode = { src, filter, gain };
+  },
+
+  updateScrubPitch(pitch) {
+    if (!this.scrubNode) return;
+    this.scrubNode.filter.frequency.setTargetAtTime(pitch, this.ctx.currentTime, 0.08);
+  },
+
+  stopScrub() {
+    if (!this.scrubNode || !this.ctx) return;
+    const { src, gain } = this.scrubNode;
+    const t = this.ctx.currentTime;
+    gain.gain.cancelScheduledValues(t);
+    gain.gain.setValueAtTime(gain.gain.value, t);
+    gain.gain.linearRampToValueAtTime(0.0001, t + 0.12);
+    try { src.stop(t + 0.15); } catch (e) {}
+    this.scrubNode = null;
+  },
+
+  /* ── One-shot helper ─────────────────────────────────────── */
+  _tone(freq, dur, type, vol, attack, slideTo) {
+    if (!this.ctx || !this.enabled) return;
+    const t = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(freq, t);
+    if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(vol || 0.15, t + (attack || 0.01));
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(gain);
+    gain.connect(this.master);
+    osc.start(t);
+    osc.stop(t + dur + 0.05);
+  },
+
+  playClick() { this._tone(520, 0.07, 'sine', 0.14, 0.005, 380); },
+
+  playPurchase() {
+    if (!this.ctx || !this.enabled) return;
+    const notes = [523, 659, 784, 1046];
+    notes.forEach((f, i) => {
+      setTimeout(() => this._tone(f, 0.16, 'triangle', 0.13, 0.008), i * 55);
+    });
+  },
+
+  playArtifact() {
+    if (!this.ctx || !this.enabled) return;
+    const notes = [784, 988, 1175, 1568, 1976];
+    notes.forEach((f, i) => {
+      setTimeout(() => this._tone(f, 0.35, 'sine', 0.12, 0.01, f * 1.02), i * 70);
+    });
+  },
+
+  playDeposit() {
+    if (!this.ctx || !this.enabled) return;
+    const t = this.ctx.currentTime;
+    for (let i = 0; i < 4; i++) {
+      setTimeout(() => {
+        this._tone(880 + i * 140, 0.12, 'triangle', 0.10, 0.005, 620 + i * 90);
+      }, i * 35);
+    }
+  },
+
+  playRecall() {
+    this._tone(300, 0.4, 'sawtooth', 0.10, 0.02, 1400);
+  },
+
+  playChunkBreak() {
+    this._tone(180 + Math.random() * 80, 0.08, 'square', 0.05, 0.005, 90);
+  },
+
+  playBossAlert() {
+    if (!this.ctx || !this.enabled) return;
+    for (let i = 0; i < 3; i++) {
+      setTimeout(() => this._tone(140, 0.35, 'sawtooth', 0.16, 0.02, 90), i * 180);
+    }
+  },
+
+  playBossHit() {
+    this._tone(220, 0.09, 'square', 0.08, 0.005, 140);
+  },
+
+  playBossDefeat() {
+    if (!this.ctx || !this.enabled) return;
+    const notes = [392, 523, 659, 784, 1046, 1318];
+    notes.forEach((f, i) => {
+      setTimeout(() => this._tone(f, 0.25, 'triangle', 0.14, 0.01), i * 60);
+    });
+  },
+
+  /* ── Ambient loop (soft hum) ─────────────────────────────── */
+  startAmbient() {
+    if (!this.ctx || !this.enabled || this.ambientNode) return;
+    const t = this.ctx.currentTime;
+
+    const osc1 = this.ctx.createOscillator();
+    osc1.type = 'sine';
+    osc1.frequency.setValueAtTime(55, t);
+
+    const osc2 = this.ctx.createOscillator();
+    osc2.type = 'sine';
+    osc2.frequency.setValueAtTime(82.5, t);
+
+    const filter = this.ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(200, t);
+
+    const gain = this.ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.linearRampToValueAtTime(0.045, t + 1.5);
+
+    osc1.connect(filter);
+    osc2.connect(filter);
+    filter.connect(gain);
+    gain.connect(this.master);
+
+    osc1.start(t);
+    osc2.start(t);
+
+    this.ambientNode = { osc1, osc2, filter, gain };
+    this.ambientGain = gain;
+  },
+
+  setAmbientMood(nightFactor) {
+    if (!this.ambientNode) return;
+    const t = this.ctx.currentTime;
+    const targetGain = 0.045 + nightFactor * 0.035;
+    this.ambientGain.gain.setTargetAtTime(targetGain, t, 1.5);
+    this.ambientNode.filter.frequency.setTargetAtTime(200 + nightFactor * 160, t, 1.5);
+  },
+};
+
+/* ═══════════════════════════════════════════════════════════════
+   THREE.JS CORE
+   ═══════════════════════════════════════════════════════════════ */
 let renderer, scene, camera;
 
 function setupRenderer() {
   const canvas = document.getElementById('game-canvas');
   renderer = new THREE.WebGLRenderer({
-    canvas,
-    antialias: true,
-    powerPreference: 'high-performance',
-    alpha: false,
+    canvas, antialias: true, powerPreference: 'high-performance', alpha: false,
   });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, CONFIG.pixelRatioCap));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.02;
+  renderer.toneMappingExposure = 1.05;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-}
-
-/**
- * Erzeugt einen vertikalen Himmels-Gradienten als CanvasTexture.
- * Wird als scene.background verwendet (Fullscreen-Quad-Stretch).
- */
-function makeSkyTexture() {
-  const c = document.createElement('canvas');
-  c.width = 2;
-  c.height = 256;
-  const ctx = c.getContext('2d');
-  const g = ctx.createLinearGradient(0, 0, 0, 256);
-  g.addColorStop(0.00, '#5a9fd8'); // Zenit – weiches Blau
-  g.addColorStop(0.34, '#a8c8e0'); // oberer Himmel
-  g.addColorStop(0.48, '#f0d0a0'); // Horizont – warm
-  g.addColorStop(0.58, '#c8a080'); // Dunst
-  g.addColorStop(1.00, '#5a3a2a'); // Boden-Nebel
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, 2, 256);
-
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.magFilter = THREE.LinearFilter;
-  tex.minFilter = THREE.LinearFilter;
-  tex.wrapS = THREE.ClampToEdgeWrapping;
-  tex.wrapT = THREE.ClampToEdgeWrapping;
-  tex.needsUpdate = true;
-  return tex;
 }
 
 function setupScene() {
   scene = new THREE.Scene();
-  scene.background = makeSkyTexture();
-  scene.fog = new THREE.FogExp2(0xd8b890, CONFIG.fogDensity);
+  scene.fog = new THREE.FogExp2(0x1a1a2a, CONFIG.fogDensity);
 
-  // PBR-Environment (neutrale Studio-Reflexionen für Metall)
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envScene = new RoomEnvironment();
   const envTex = pmrem.fromScene(envScene, 0.04).texture;
@@ -623,440 +964,967 @@ function setupCamera() {
     CONFIG.camera.near,
     CONFIG.camera.far
   );
-  camera.position.set(CONFIG.camera.orbitRadiusStart, CONFIG.camera.orbitHeight, 0);
-  camera.lookAt(0, CONFIG.camera.lookAtY, 0);
+  camera.position.set(0, CONFIG.camera.tpHeight, CONFIG.camera.tpDist);
+  camera.lookAt(0, CONFIG.camera.tpLookY, 0);
 }
 
-// ═══════════════════════════════════════════════════════════════════
-//  LIGHTING
-// ═══════════════════════════════════════════════════════════════════
-function setupLights() {
-  // Hemisphere – warme Sonne von oben, kühler Boden
-  const hemi = new THREE.HemisphereLight(0xffe2b8, 0x4a3550, 0.85);
-  scene.add(hemi);
+/* ═══════════════════════════════════════════════════════════════
+   SKY – Tag/Nacht-Gradient via CanvasTexture
+   ═══════════════════════════════════════════════════════════════ */
+const SKY_KEYS = [
+  { t: 0.00, top: '#08081a', mid: '#14142a', bot: '#20142a' },
+  { t: 0.22, top: '#1a1a3a', mid: '#3a2a4a', bot: '#5a3a4a' },
+  { t: 0.28, top: '#3a4a7a', mid: '#ff9a6a', bot: '#ffc088' },
+  { t: 0.35, top: '#5a9fd8', mid: '#a8c8e0', bot: '#f0d8a8' },
+  { t: 0.50, top: '#4a8ad8', mid: '#98c0e8', bot: '#f0d8b8' },
+  { t: 0.65, top: '#5a9fd8', mid: '#a8c8e0', bot: '#f0d8a8' },
+  { t: 0.72, top: '#3a4a7a', mid: '#ff9a6a', bot: '#ffc088' },
+  { t: 0.78, top: '#1a1a3a', mid: '#3a2a4a', bot: '#5a3a4a' },
+  { t: 1.00, top: '#08081a', mid: '#14142a', bot: '#20142a' },
+];
 
-  // Ambient – minimaler Fill, damit Schatten nicht schwarz werden
-  const ambient = new THREE.AmbientLight(0x584878, 0.35);
-  scene.add(ambient);
+const Sky = {
+  canvas: null, ctx: null, texture: null, lastT: -1,
 
-  // Sonne – Directional mit weichen Schatten
-  const sun = new THREE.DirectionalLight(0xfff0d0, 2.1);
-  sun.position.set(14, 18, 10);
-  sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
-  sun.shadow.camera.left = -26;
-  sun.shadow.camera.right = 26;
-  sun.shadow.camera.top = 26;
-  sun.shadow.camera.bottom = -26;
-  sun.shadow.camera.near = 1;
-  sun.shadow.camera.far = 80;
-  sun.shadow.bias = -0.0004;
-  sun.shadow.normalBias = 0.02;
-  scene.add(sun);
-  scene.add(sun.target);
-  sun.target.position.set(0, 0, 0);
+  init() {
+    this.canvas = document.createElement('canvas');
+    this.canvas.width = 4;
+    this.canvas.height = 512;
+    this.ctx = this.canvas.getContext('2d');
+    this.texture = new THREE.CanvasTexture(this.canvas);
+    this.texture.colorSpace = THREE.SRGBColorSpace;
+    this.texture.magFilter = THREE.LinearFilter;
+    this.texture.minFilter = THREE.LinearFilter;
+    this.texture.wrapS = THREE.ClampToEdgeWrapping;
+    this.texture.wrapT = THREE.ClampToEdgeWrapping;
+    this.draw(State.timeOfDay);
+    return this.texture;
+  },
 
-  // Rim-Light – kühl, von hinten, kein Schatten (Tiefen-Trennung)
-  const rim = new THREE.DirectionalLight(0x88aaff, 0.55);
-  rim.position.set(-12, 9, -14);
-  scene.add(rim);
+  _lerpHex(a, b, f) {
+    const ca = new THREE.Color(a);
+    const cb = new THREE.Color(b);
+    ca.lerp(cb, f);
+    return '#' + ca.getHexString();
+  },
 
-  // Warmes Punktlicht – gibt dem Kupfer einen cozy Glow
-  const warm = new THREE.PointLight(0xff8a3a, 18, 28, 2);
-  warm.position.set(0, 3.5, 0);
-  scene.add(warm);
-}
+  _sample(t) {
+    for (let i = 0; i < SKY_KEYS.length - 1; i++) {
+      if (t >= SKY_KEYS[i].t && t <= SKY_KEYS[i + 1].t) {
+        const a = SKY_KEYS[i], b = SKY_KEYS[i + 1];
+        const f = (t - a.t) / Math.max(0.0001, b.t - a.t);
+        return {
+          top: this._lerpHex(a.top, b.top, f),
+          mid: this._lerpHex(a.mid, b.mid, f),
+          bot: this._lerpHex(a.bot, b.bot, f),
+        };
+      }
+    }
+    return { top: SKY_KEYS[0].top, mid: SKY_KEYS[0].mid, bot: SKY_KEYS[0].bot };
+  },
 
-// ═══════════════════════════════════════════════════════════════════
-//  MATERIALS (PBR + Toon-Mix)
-// ═══════════════════════════════════════════════════════════════════
+  draw(t) {
+    if (!this.ctx) return;
+    if (this.lastT >= 0 && Math.abs(t - this.lastT) < 0.0015) return;
+    this.lastT = t;
+    const c = this._sample(t);
+    const g = this.ctx.createLinearGradient(0, 0, 0, 512);
+    g.addColorStop(0.00, c.top);
+    g.addColorStop(0.45, c.mid);
+    g.addColorStop(0.62, c.bot);
+    g.addColorStop(1.00, c.bot);
+    this.ctx.fillStyle = g;
+    this.ctx.fillRect(0, 0, 4, 512);
+    this.texture.needsUpdate = true;
+  },
+};
+
+/* ═══════════════════════════════════════════════════════════════
+   LIGHTS – Tag/Nacht dynamisch
+   ═══════════════════════════════════════════════════════════════ */
+const Lights = {
+  hemi: null, ambient: null, sun: null, rim: null, warm: null,
+
+  init() {
+    this.hemi = new THREE.HemisphereLight(0xffe2b8, 0x4a3550, 0.85);
+    scene.add(this.hemi);
+
+    this.ambient = new THREE.AmbientLight(0x584878, 0.32);
+    scene.add(this.ambient);
+
+    this.sun = new THREE.DirectionalLight(0xfff0d0, 2.0);
+    this.sun.castShadow = true;
+    this.sun.shadow.mapSize.set(2048, 2048);
+    this.sun.shadow.camera.left = -48;
+    this.sun.shadow.camera.right = 48;
+    this.sun.shadow.camera.top = 48;
+    this.sun.shadow.camera.bottom = -48;
+    this.sun.shadow.camera.near = 1;
+    this.sun.shadow.camera.far = 140;
+    this.sun.shadow.bias = -0.0004;
+    this.sun.shadow.normalBias = 0.03;
+    scene.add(this.sun);
+    scene.add(this.sun.target);
+    this.sun.target.position.set(0, 0, 0);
+
+    this.rim = new THREE.DirectionalLight(0x88aaff, 0.5);
+    this.rim.position.set(-24, 16, -24);
+    scene.add(this.rim);
+
+    this.warm = new THREE.PointLight(0xff8a3a, 20, 50, 2);
+    this.warm.position.set(0, 5, 0);
+    scene.add(this.warm);
+
+    this.update(State.timeOfDay);
+  },
+
+  update(t) {
+    const angle = (t - 0.25) * Math.PI * 2;
+    const r = 48;
+    this.sun.position.set(Math.cos(angle) * r, Math.sin(angle) * r, 12);
+
+    const elev = Math.sin(angle);
+    const day = Math.max(0, elev);
+    const night = Math.max(0, -elev);
+    const horizon = 1 - Math.abs(elev);
+
+    // Sun color
+    const dayC = new THREE.Color(0xfff0d0);
+    const dawnC = new THREE.Color(0xff9550);
+    const nightC = new THREE.Color(0x2a3a6a);
+    let sunC;
+    if (elev > 0.4) sunC = dawnC.clone().lerp(dayC, (elev - 0.4) / 0.6);
+    else if (elev > 0) sunC = dawnC.clone();
+    else sunC = dawnC.clone().lerp(nightC, Math.min(1, -elev / 0.35));
+    this.sun.color.copy(sunC);
+    this.sun.intensity = day * 2.2 + horizon * 0.35;
+
+    // Hemisphere
+    this.hemi.intensity = 0.28 + day * 0.72;
+    const hemiSky = new THREE.Color(0xffe2b8).lerp(new THREE.Color(0x2a2a4a), night);
+    this.hemi.color.copy(hemiSky);
+
+    // Ambient + rim
+    this.ambient.intensity = 0.20 + night * 0.32;
+    this.rim.intensity = 0.38 + night * 0.35;
+
+    // Warm central glow (stärker nachts)
+    this.warm.intensity = 8 + night * 24;
+
+    // Fog color
+    const fogDay = new THREE.Color(0xd8b890);
+    const fogDawn = new THREE.Color(0xc88a6a);
+    const fogNight = new THREE.Color(0x14142a);
+    let fogC;
+    if (elev > 0.4) fogC = fogDay.clone();
+    else if (elev > 0) fogC = fogDawn.clone().lerp(fogDay, elev / 0.4);
+    else fogC = fogDawn.clone().lerp(fogNight, Math.min(1, -elev / 0.35));
+    scene.fog.color.copy(fogC);
+
+    // Fog density: dust storm increases it
+    const baseDensity = CONFIG.fogDensity;
+    const targetDensity = State.dustStormActive ? baseDensity * 4.5 : baseDensity;
+    scene.fog.density += (targetDensity - scene.fog.density) * 0.1;
+
+    // Track nightFactor for other systems
+    State.nightFactor = night;
+  },
+};
+
+/* ═══════════════════════════════════════════════════════════════
+   MATERIALS
+   ═══════════════════════════════════════════════════════════════ */
 const Materials = {};
 
 function setupMaterials() {
   Materials.rust = new THREE.MeshStandardMaterial({
-    color: 0x8a5230,
-    roughness: 0.94,
-    metalness: 0.06,
-    envMapIntensity: 0.35,
+    color: 0x8a5230, roughness: 0.94, metalness: 0.06, envMapIntensity: 0.4,
   });
   Materials.rustDark = new THREE.MeshStandardMaterial({
-    color: 0x5a3420,
-    roughness: 0.96,
-    metalness: 0.04,
-    envMapIntensity: 0.30,
+    color: 0x5a3420, roughness: 0.96, metalness: 0.04, envMapIntensity: 0.3,
+  });
+  Materials.rustFlat = new THREE.MeshStandardMaterial({
+    color: 0x7a4428, roughness: 0.97, metalness: 0.05, envMapIntensity: 0.3, flatShading: true,
   });
   Materials.copper = new THREE.MeshStandardMaterial({
-    color: 0xd88a44,
-    roughness: 0.26,
-    metalness: 0.88,
-    envMapIntensity: 1.35,
+    color: 0xd88a44, roughness: 0.26, metalness: 0.88, envMapIntensity: 1.4,
+  });
+  Materials.copperBright = new THREE.MeshStandardMaterial({
+    color: 0xf0a060, roughness: 0.18, metalness: 0.95, envMapIntensity: 1.6,
   });
   Materials.copperDark = new THREE.MeshStandardMaterial({
-    color: 0x9a5a2a,
-    roughness: 0.42,
-    metalness: 0.72,
-    envMapIntensity: 1.0,
+    color: 0x9a5a2a, roughness: 0.42, metalness: 0.72, envMapIntensity: 1.0,
   });
   Materials.ground = new THREE.MeshStandardMaterial({
-    color: 0x46332a,
-    roughness: 0.98,
-    metalness: 0.02,
-    envMapIntensity: 0.20,
+    color: 0x3a2a24, roughness: 0.98, metalness: 0.02, envMapIntensity: 0.25,
   });
   Materials.platform = new THREE.MeshStandardMaterial({
-    color: 0x3a2a22,
-    roughness: 0.92,
-    metalness: 0.08,
-    envMapIntensity: 0.30,
+    color: 0x4a3a30, roughness: 0.9, metalness: 0.1, envMapIntensity: 0.4,
+  });
+  Materials.platformEdge = new THREE.MeshStandardMaterial({
+    color: 0x2a1a12, roughness: 0.85, metalness: 0.25, envMapIntensity: 0.5,
   });
   Materials.hole = new THREE.MeshStandardMaterial({
-    color: 0x120a08,
-    roughness: 1.0,
-    metalness: 0.0,
+    color: 0x0a0508, roughness: 1.0, metalness: 0.0,
+  });
+  Materials.engineCore = new THREE.MeshStandardMaterial({
+    color: 0xffb060, roughness: 0.18, metalness: 0.55,
+    emissive: 0xff6a1a, emissiveIntensity: 1.8,
+  });
+  Materials.engineGlow = new THREE.MeshBasicMaterial({
+    color: 0xffb060, transparent: true, opacity: 0.18, depthWrite: false,
+    blending: THREE.AdditiveBlending,
   });
 }
 
-// ═══════════════════════════════════════════════════════════════════
-//  WORLD – TEASER-SZENE
-// ═══════════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════
+   UTILITIES
+   ═══════════════════════════════════════════════════════════════ */
+function lerpAngle(a, b, t) {
+  let d = b - a;
+  while (d > Math.PI) d -= Math.PI * 2;
+  while (d < -Math.PI) d += Math.PI * 2;
+  return a + d * t;
+}
 
-/**
- * Prozeduraler Zahnrad-Generator.
- * Gibt eine THREE.Group zurück, deren Achse = lokale Y-Achse ist.
- */
-function createGear(opts) {
-  const {
-    radius = 3,
-    teeth = 20,
-    thickness = 0.6,
-    material = Materials.rust,
-    hubMaterial = null,
-    hubRadius = null,
-  } = opts;
+function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
 
+/* ═══════════════════════════════════════════════════════════════
+   SPARKS – Instanced-ähnliches Partikelsystem via Points
+   ═══════════════════════════════════════════════════════════════ */
+const Sparks = {
+  points: null,
+  positions: null,
+  velocities: null,
+  lifetimes: null,
+  maxLife: null,
+  count: 300,
+  cursor: 0,
+  colorAttr: null,
+  colors: null,
+
+  init() {
+    const geo = new THREE.BufferGeometry();
+    this.positions = new Float32Array(this.count * 3);
+    this.velocities = new Float32Array(this.count * 3);
+    this.lifetimes = new Float32Array(this.count);
+    this.maxLife = new Float32Array(this.count);
+    this.colors = new Float32Array(this.count * 3);
+
+    for (let i = 0; i < this.count; i++) {
+      this.positions[i * 3 + 1] = -100;
+      this.colors[i * 3] = 1.0;
+      this.colors[i * 3 + 1] = 0.75;
+      this.colors[i * 3 + 2] = 0.35;
+    }
+
+    geo.setAttribute('position', new THREE.BufferAttribute(this.positions, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(this.colors, 3));
+
+    const mat = new THREE.PointsMaterial({
+      size: 0.18, sizeAttenuation: true, vertexColors: true,
+      transparent: true, opacity: 0.95, depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+
+    this.points = new THREE.Points(geo, mat);
+    this.points.frustumCulled = false;
+    scene.add(this.points);
+  },
+
+  emit(x, y, z, count, colorHex) {
+    const c = new THREE.Color(colorHex || 0xffcc66);
+    for (let i = 0; i < count; i++) {
+      const idx = this.cursor;
+      this.cursor = (this.cursor + 1) % this.count;
+      this.positions[idx * 3] = x + (Math.random() - 0.5) * 0.5;
+      this.positions[idx * 3 + 1] = y + Math.random() * 0.3;
+      this.positions[idx * 3 + 2] = z + (Math.random() - 0.5) * 0.5;
+      const speed = 2 + Math.random() * 4;
+      const ang = Math.random() * Math.PI * 2;
+      this.velocities[idx * 3] = Math.cos(ang) * speed;
+      this.velocities[idx * 3 + 1] = 1.5 + Math.random() * 3;
+      this.velocities[idx * 3 + 2] = Math.sin(ang) * speed;
+      this.lifetimes[idx] = 0.5 + Math.random() * 0.5;
+      this.maxLife[idx] = this.lifetimes[idx];
+      this.colors[idx * 3] = c.r;
+      this.colors[idx * 3 + 1] = c.g;
+      this.colors[idx * 3 + 2] = c.b;
+    }
+  },
+
+  update(dt) {
+    if (!this.points) return;
+    for (let i = 0; i < this.count; i++) {
+      if (this.lifetimes[i] <= 0) continue;
+      this.lifetimes[i] -= dt;
+      if (this.lifetimes[i] <= 0) {
+        this.positions[i * 3 + 1] = -100;
+        continue;
+      }
+      this.positions[i * 3] += this.velocities[i * 3] * dt;
+      this.positions[i * 3 + 1] += this.velocities[i * 3 + 1] * dt;
+      this.positions[i * 3 + 2] += this.velocities[i * 3 + 2] * dt;
+      this.velocities[i * 3 + 1] -= 9.8 * dt;
+      // Fade color toward dark
+      const f = this.lifetimes[i] / this.maxLife[i];
+      this.colors[i * 3] *= 0.98;
+      this.colors[i * 3 + 1] *= 0.98;
+      this.colors[i * 3 + 2] *= 0.98;
+    }
+    this.points.geometry.attributes.position.needsUpdate = true;
+    this.points.geometry.attributes.color.needsUpdate = true;
+  },
+};
+
+/* ═══════════════════════════════════════════════════════════════
+   ZONES – Rost-Zonen mit InstancedMesh-Chunks
+   ═══════════════════════════════════════════════════════════════ */
+const Zones = {
+  list: [],
+  chunkMesh: null,
+  chunksDirty: false,
+
+  init() {
+    const cfg = CONFIG.zones;
+    this.list.length = 0;
+
+    for (let i = 0; i < cfg.count; i++) {
+      const angle = (i / cfg.count) * Math.PI * 2 - Math.PI / 2;
+      const cx = Math.cos(angle) * cfg.ringRadius;
+      const cz = Math.sin(angle) * cfg.ringRadius;
+
+      // Kupfer-Basis (immer sichtbar, sauber)
+      const copperMat = Materials.copper.clone();
+      copperMat.color = new THREE.Color(0xd88a44);
+      const copperDisc = new THREE.Mesh(
+        new THREE.CylinderGeometry(cfg.zoneRadius + 0.4, cfg.zoneRadius + 0.4, 0.12, 48),
+        copperMat
+      );
+      copperDisc.position.set(cx, 0.08, cz);
+      copperDisc.receiveShadow = true;
+      scene.add(copperDisc);
+
+      // Äußerer Ring (Zierde)
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(cfg.zoneRadius + 0.5, 0.12, 12, 64),
+        Materials.copperDark
+      );
+      ring.rotation.x = Math.PI / 2;
+      ring.position.set(cx, 0.16, cz);
+      ring.receiveShadow = true;
+      scene.add(ring);
+
+      // Rost-Basis (transparent, wird mit Fortschritt ausgeblendet)
+      const rustBaseMat = Materials.rust.clone();
+      rustBaseMat.transparent = true;
+      rustBaseMat.opacity = 1.0;
+      rustBaseMat.depthWrite = false;
+      const rustBase = new THREE.Mesh(
+        new THREE.CylinderGeometry(cfg.zoneRadius, cfg.zoneRadius, 0.06, 40),
+        rustBaseMat
+      );
+      rustBase.position.set(cx, 0.14, cz);
+      rustBase.receiveShadow = false;
+      scene.add(rustBase);
+
+      // Rost-Chunks (instanziert)
+      const chunks = [];
+      for (let j = 0; j < cfg.chunksPerZone; j++) {
+        const rr = Math.sqrt(Math.random()) * cfg.zoneRadius * 0.92;
+        const theta = Math.random() * Math.PI * 2;
+        const baseScale = 0.55 + Math.random() * 0.55;
+        chunks.push({
+          x: cx + Math.cos(theta) * rr,
+          z: cz + Math.sin(theta) * rr,
+          y: 0.22 + Math.random() * 0.12,
+          rx: Math.random() * Math.PI,
+          ry: Math.random() * Math.PI,
+          rz: Math.random() * Math.PI,
+          baseScale,
+          health: 1.0,
+          instanceIndex: -1,
+          scaleSeed: 0.6 + Math.random() * 0.6,
+        });
+      }
+
+      this.list.push({
+        index: i, cx, cz,
+        radius: cfg.zoneRadius,
+        copperDisc, ring, rustBase,
+        chunks,
+        progress: 0,
+        completed: false,
+        artifactIdx: i,
+      });
+    }
+
+    this.createInstances();
+    this.applySaveProgress();
+  },
+
+  applySaveProgress() {
+    const prog = State.save.zoneProgress || [];
+    const comp = State.save.zoneCompleted || [];
+    for (const z of this.list) {
+      const p = prog[z.index] || 0;
+      const done = comp[z.index] || false;
+      z.progress = p;
+      z.completed = done;
+      if (done) {
+        z.rustBase.visible = false;
+        z.rustBase.material.opacity = 0;
+        for (const c of z.chunks) c.health = 0;
+      } else if (p > 0) {
+        // approximate chunk health from progress (random distribution)
+        for (const c of z.chunks) {
+          c.health = Math.max(0, 1 - p + (Math.random() - 0.5) * 0.3);
+          c.health = clamp(c.health, 0, 1);
+        }
+        z.rustBase.material.opacity = 1 - p;
+      }
+    }
+    this.updateInstances();
+  },
+
+  createInstances() {
+    let total = 0;
+    for (const z of this.list) total += z.chunks.length;
+
+    const geo = new THREE.BoxGeometry(1, 1, 1);
+    const mat = Materials.rustFlat.clone();
+    const inst = new THREE.InstancedMesh(geo, mat, total);
+    inst.castShadow = true;
+    inst.receiveShadow = true;
+    inst.frustumCulled = false;
+
+    let idx = 0;
+    for (const z of this.list) {
+      for (const c of z.chunks) {
+        c.instanceIndex = idx++;
+      }
+    }
+
+    this.chunkMesh = inst;
+    scene.add(inst);
+    this.updateInstances();
+  },
+
+  _dummy: new THREE.Object3D(),
+
+  updateInstances() {
+    if (!this.chunkMesh) return;
+    const d = this._dummy;
+    for (const z of this.list) {
+      for (const c of z.chunks) {
+        if (c.health <= 0.001) {
+          d.position.set(0, -100, 0);
+          d.scale.set(0.0001, 0.0001, 0.0001);
+        } else {
+          d.position.set(c.x, c.y, c.z);
+          d.rotation.set(c.rx, c.ry, c.rz);
+          const s = c.baseScale * c.health;
+          d.scale.set(s * c.scaleSeed, s * 0.55, s * c.scaleSeed);
+        }
+        d.updateMatrix();
+        this.chunkMesh.setMatrixAt(c.instanceIndex, d.matrix);
+      }
+    }
+    this.chunkMesh.instanceMatrix.needsUpdate = true;
+    this.chunksDirty = false;
+  },
+
+  scrubAt(x, z, radius, speed, dt) {
+    let affected = 0;
+    let brokeChunks = 0;
+
+    for (const zone of this.list) {
+      if (zone.completed) continue;
+      const dx = x - zone.cx, dz = z - zone.cz;
+      const dzone = Math.sqrt(dx * dx + dz * dz);
+      if (dzone > zone.radius + radius + 1.5) continue;
+
+      let activeChunks = 0;
+      for (const c of zone.chunks) {
+        if (c.health <= 0) continue;
+        const ddx = x - c.x, ddz = z - c.z;
+        const d = Math.sqrt(ddx * ddx + ddz * ddz);
+        if (d < radius) {
+          const falloff = 1 - (d / radius) * 0.55;
+          const before = c.health;
+          c.health -= speed * falloff * dt;
+          if (c.health <= 0) {
+            c.health = 0;
+            brokeChunks++;
+          }
+          affected++;
+          if (before > 0 && c.health <= 0) {
+            // Chunk ist gerade gebrochen
+            Sparks.emit(c.x, c.y + 0.2, c.z, 4, 0xff9a4a);
+          }
+        }
+        if (c.health > 0) activeChunks++;
+      }
+
+      // Progress aus chunk health
+      zone.progress = 1 - (activeChunks / zone.chunks.length);
+
+      // Rost-Basis-Transparenz
+      zone.rustBase.material.opacity = Math.max(0, 1 - zone.progress * 1.05);
+
+      if (zone.progress >= 0.995 && !zone.completed) {
+        zone.completed = true;
+        zone.rustBase.visible = false;
+        if (typeof Zones.onComplete === 'function') {
+          Zones.onComplete(zone);
+        }
+      }
+    }
+
+    if (affected > 0) this.chunksDirty = true;
+    return { affected, brokeChunks };
+  },
+
+  getNearestZone(x, z) {
+    let best = null, bestD = Infinity;
+    for (const zone of this.list) {
+      const d = Math.hypot(x - zone.cx, z - zone.cz);
+      if (d < bestD) { bestD = d; best = zone; }
+    }
+    return { zone: best, dist: bestD };
+  },
+};
+
+/* ═══════════════════════════════════════════════════════════════
+   WORLD – Boden, Plattform, Schmelzofen, Hintergrund
+   ═══════════════════════════════════════════════════════════════ */
+const World = {
+  furnace: null,
+  furnaceCore: null,
+  furnaceLight: null,
+  backgroundGears: [],
+  centralPlatform: null,
+
+  init() {
+    // Boden
+    const ground = new THREE.Mesh(
+      new THREE.CylinderGeometry(120, 120, 1.5, 80),
+      Materials.ground
+    );
+    ground.position.y = -0.75;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    // Zentralplattform
+    const platform = new THREE.Mesh(
+      new THREE.CylinderGeometry(7.5, 8.0, 0.55, 64),
+      Materials.platform
+    );
+    platform.position.y = 0.275;
+    platform.castShadow = true;
+    platform.receiveShadow = true;
+    scene.add(platform);
+    this.centralPlatform = platform;
+
+    // Plattform-Rand
+    const platRim = new THREE.Mesh(
+      new THREE.TorusGeometry(7.45, 0.14, 12, 72),
+      Materials.platformEdge
+    );
+    platRim.rotation.x = Math.PI / 2;
+    platRim.position.y = 0.55;
+    platRim.castShadow = true;
+    platRim.receiveShadow = true;
+    scene.add(platRim);
+
+    // ── Schmelzofen (Deposit-Station) ──────────────────────
+    const furnace = new THREE.Group();
+
+    const fBase = new THREE.Mesh(
+      new THREE.CylinderGeometry(2.5, 2.9, 1.0, 24),
+      Materials.rustDark
+    );
+    fBase.position.y = 0.5;
+    fBase.castShadow = true;
+    fBase.receiveShadow = true;
+    furnace.add(fBase);
+
+    const fBody = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.9, 2.3, 2.0, 24),
+      Materials.rust
+    );
+    fBody.position.y = 2.0;
+    fBody.castShadow = true;
+    fBody.receiveShadow = true;
+    furnace.add(fBody);
+
+    // Glühender Kern
+    const core = new THREE.Mesh(
+      new THREE.SphereGeometry(1.0, 24, 18),
+      Materials.engineCore
+    );
+    core.position.y = 3.6;
+    furnace.add(core);
+    this.furnaceCore = core;
+
+    // Glow-Hülle
+    const glow = new THREE.Mesh(
+      new THREE.SphereGeometry(1.4, 24, 18),
+      Materials.engineGlow
+    );
+    glow.position.y = 3.6;
+    furnace.add(glow);
+
+    // 4 Stützpfeiler
+    for (let i = 0; i < 4; i++) {
+      const a = (i / 4) * Math.PI * 2 + Math.PI / 4;
+      const pillar = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.22, 0.28, 2.4, 10),
+        Materials.copperDark
+      );
+      pillar.position.set(Math.cos(a) * 1.6, 2.2, Math.sin(a) * 1.6);
+      pillar.castShadow = true;
+      pillar.receiveShadow = true;
+      furnace.add(pillar);
+    }
+
+    // Punktlicht im Kern
+    const coreLight = new THREE.PointLight(0xff8a3a, 18, 25, 2);
+    coreLight.position.y = 3.6;
+    furnace.add(coreLight);
+    this.furnaceLight = coreLight;
+
+    furnace.position.set(CONFIG.deposit.furnaceX, 0.55, CONFIG.deposit.furnaceZ);
+    scene.add(furnace);
+    this.furnace = furnace;
+
+    // ── Hintergrund-Zahnräder ──────────────────────────────
+    const bgSpecs = [
+      { x: 40, z: -32, r: 9, teeth: 30, speed: 0.05, mat: Materials.rustDark },
+      { x: -46, z: -28, r: 11, teeth: 36, speed: -0.04, mat: Materials.rustDark },
+      { x: 12, z: -52, r: 13, teeth: 40, speed: 0.03, mat: Materials.rustDark },
+      { x: -20, z: 48, r: 10, teeth: 32, speed: -0.035, mat: Materials.rustDark },
+      { x: 52, z: 30, r: 8, teeth: 28, speed: 0.045, mat: Materials.rustDark },
+    ];
+    for (const s of bgSpecs) {
+      const g = this._createGear(s.r, s.teeth, 1.2, s.mat);
+      g.position.set(s.x, 1.0, s.z);
+      scene.add(g);
+      this.backgroundGears.push({ mesh: g, speed: s.speed });
+    }
+
+    // ── Dekorative Rohre an der Plattform ──────────────────
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      const pipe = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.18, 0.18, 3.2, 10),
+        Materials.copperDark
+      );
+      pipe.position.set(Math.cos(a) * 6.4, 1.6, Math.sin(a) * 6.4);
+      pipe.castShadow = true;
+      pipe.receiveShadow = true;
+      scene.add(pipe);
+    }
+  },
+
+  _createGear(radius, teeth, thickness, material) {
+    const group = new THREE.Group();
+    const toothLen = radius * 0.22;
+    const toothW = radius * 0.14;
+    const bodyR = radius - toothLen * 0.8;
+    const toothCR = radius - toothLen * 0.5;
+
+    const disc = new THREE.Mesh(
+      new THREE.CylinderGeometry(bodyR, bodyR, thickness, Math.max(28, teeth * 2)),
+      material
+    );
+    disc.castShadow = true;
+    disc.receiveShadow = true;
+    group.add(disc);
+
+    const toothGeo = new THREE.BoxGeometry(toothLen, thickness * 0.92, toothW);
+    for (let i = 0; i < teeth; i++) {
+      const a = (i / teeth) * Math.PI * 2;
+      const t = new THREE.Mesh(toothGeo, material);
+      t.position.set(Math.cos(a) * toothCR, 0, Math.sin(a) * toothCR);
+      t.rotation.y = -a;
+      t.castShadow = true;
+      t.receiveShadow = true;
+      group.add(t);
+    }
+
+    const hubR = radius * 0.22;
+    const hub = new THREE.Mesh(
+      new THREE.CylinderGeometry(hubR, hubR, thickness * 1.15, 20),
+      material
+    );
+    hub.castShadow = true;
+    hub.receiveShadow = true;
+    group.add(hub);
+
+    const hole = new THREE.Mesh(
+      new THREE.CylinderGeometry(hubR * 0.42, hubR * 0.42, thickness * 1.2, 16),
+      Materials.hole
+    );
+    group.add(hole);
+
+    return group;
+  },
+
+  update(dt, t) {
+    for (const g of this.backgroundGears) {
+      g.mesh.rotation.y += g.speed * dt;
+    }
+    if (this.furnaceCore) {
+      // Pulsierender Glow
+      const pulse = 1.6 + Math.sin(t * 2.2) * 0.3 + (State.nightFactor || 0) * 1.4;
+      Materials.engineCore.emissiveIntensity = pulse;
+      if (this.furnaceLight) {
+        this.furnaceLight.intensity = 14 + (State.nightFactor || 0) * 20 + Math.sin(t * 2.2) * 3;
+      }
+    }
+  },
+};
+
+/* ═══════════════════════════════════════════════════════════════
+   TOOL MODELS – visuelle Fabrik (Stats kommen in TEIL 2/3)
+   ═══════════════════════════════════════════════════════════════ */
+function createToolModel(toolId) {
   const group = new THREE.Group();
 
-  const toothLength = radius * 0.22;
-  const toothWidth = radius * 0.14;
-  const bodyRadius = radius - toothLength * 0.8;
-  const toothCenterRadius = radius - toothLength * 0.5;
+  switch (toolId) {
+    case 'brush': {
+      const handle = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.08, 0.08, 0.85, 8),
+        Materials.rustDark
+      );
+      handle.rotation.z = Math.PI / 2;
+      handle.position.x = -0.42;
+      group.add(handle);
 
-  // Hauptscheibe
-  const disc = new THREE.Mesh(
-    new THREE.CylinderGeometry(bodyRadius, bodyRadius, thickness, Math.max(32, teeth * 2), 1, false),
-    material
-  );
-  disc.castShadow = true;
-  disc.receiveShadow = true;
-  group.add(disc);
+      const head = new THREE.Mesh(
+        new THREE.BoxGeometry(0.55, 0.16, 0.32),
+        Materials.rust
+      );
+      head.position.x = 0.18;
+      group.add(head);
 
-  // Zähne
-  const toothGeo = new THREE.BoxGeometry(toothLength, thickness * 0.92, toothWidth);
-  for (let i = 0; i < teeth; i++) {
-    const angle = (i / teeth) * Math.PI * 2;
-    const tooth = new THREE.Mesh(toothGeo, material);
-    tooth.position.set(
-      Math.cos(angle) * toothCenterRadius,
-      0,
-      Math.sin(angle) * toothCenterRadius
-    );
-    tooth.rotation.y = -angle;
-    tooth.castShadow = true;
-    tooth.receiveShadow = true;
-    group.add(tooth);
+      const bristles = new THREE.Mesh(
+        new THREE.BoxGeometry(0.08, 0.18, 0.34),
+        Materials.copperDark
+      );
+      bristles.position.x = 0.5;
+      group.add(bristles);
+      break;
+    }
+
+    case 'widebrush': {
+      const handle = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.1, 0.1, 1.05, 8),
+        Materials.rustDark
+      );
+      handle.rotation.z = Math.PI / 2;
+      handle.position.x = -0.52;
+      group.add(handle);
+
+      const head = new THREE.Mesh(
+        new THREE.BoxGeometry(0.95, 0.2, 0.42),
+        Materials.rust
+      );
+      head.position.x = 0.28;
+      group.add(head);
+
+      const bristles = new THREE.Mesh(
+        new THREE.BoxGeometry(0.1, 0.22, 0.44),
+        Materials.copperDark
+      );
+      bristles.position.x = 0.8;
+      group.add(bristles);
+      break;
+    }
+
+    case 'sander': {
+      const body = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.42, 0.42, 0.35, 16),
+        Materials.copper
+      );
+      body.rotation.x = Math.PI / 2;
+      group.add(body);
+
+      const pad = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.55, 0.55, 0.12, 20),
+        Materials.rust
+      );
+      pad.rotation.x = Math.PI / 2;
+      pad.position.z = 0.24;
+      group.add(pad);
+
+      const grip = new THREE.Mesh(
+        new THREE.BoxGeometry(0.24, 0.32, 0.5),
+        Materials.rustDark
+      );
+      grip.position.y = 0.28;
+      group.add(grip);
+      break;
+    }
+
+    case 'sandblaster': {
+      const nozzle = new THREE.Mesh(
+        new THREE.ConeGeometry(0.34, 0.95, 12),
+        Materials.copperDark
+      );
+      nozzle.rotation.z = Math.PI / 2;
+      nozzle.position.x = 0.5;
+      group.add(nozzle);
+
+      const tank = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.4, 0.4, 0.7, 14),
+        Materials.copper
+      );
+      tank.rotation.z = Math.PI / 2;
+      tank.position.x = -0.35;
+      group.add(tank);
+
+      const gauge = new THREE.Mesh(
+        new THREE.SphereGeometry(0.14, 12, 10),
+        Materials.engineCore
+      );
+      gauge.position.set(-0.35, 0.35, 0);
+      group.add(gauge);
+      break;
+    }
+
+    case 'laser': {
+      const emitter = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.24, 0.24, 0.95, 14),
+        Materials.copperDark
+      );
+      emitter.rotation.z = Math.PI / 2;
+      group.add(emitter);
+
+      const lens = new THREE.Mesh(
+        new THREE.SphereGeometry(0.3, 18, 14),
+        Materials.engineCore
+      );
+      lens.position.x = 0.6;
+      group.add(lens);
+
+      // 3 kleine Fokus-Ringe
+      for (let i = 0; i < 3; i++) {
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(0.32 + i * 0.1, 0.04, 8, 20),
+          Materials.copper
+        );
+        ring.rotation.y = Math.PI / 2;
+        ring.position.x = 0.35 + i * 0.16;
+        group.add(ring);
+      }
+      break;
+    }
+
+    case 'nanodrones': {
+      const core = new THREE.Mesh(
+        new THREE.SphereGeometry(0.22, 14, 12),
+        Materials.copper
+      );
+      group.add(core);
+
+      for (let i = 0; i < 3; i++) {
+        const a = (i / 3) * Math.PI * 2;
+        const drone = new THREE.Mesh(
+          new THREE.SphereGeometry(0.16, 12, 10),
+          Materials.engineCore
+        );
+        drone.position.set(Math.cos(a) * 0.55, Math.sin(a) * 0.3, Math.sin(a) * 0.55);
+        group.add(drone);
+
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(0.28, 0.04, 8, 16),
+          Materials.copperDark
+        );
+        ring.position.copy(drone.position);
+        ring.rotation.x = Math.PI / 2;
+        group.add(ring);
+      }
+      break;
+    }
   }
-
-  // Nabe (Hub)
-  const hr = hubRadius !== null ? hubRadius : radius * 0.22;
-  const hub = new THREE.Mesh(
-    new THREE.CylinderGeometry(hr, hr, thickness * 1.15, 20),
-    hubMaterial || material
-  );
-  hub.castShadow = true;
-  hub.receiveShadow = true;
-  group.add(hub);
-
-  // Mittelloch (dunkel)
-  const hole = new THREE.Mesh(
-    new THREE.CylinderGeometry(hr * 0.42, hr * 0.42, thickness * 1.2, 16),
-    Materials.hole
-  );
-  group.add(hole);
 
   return group;
 }
 
-// Referenzen für die Game-Loop
-const animatedGears = [];
-
-function createWorld() {
-  // ── Boden ─────────────────────────────────────────────────────
-  const ground = new THREE.Mesh(
-    new THREE.CylinderGeometry(60, 60, 1.0, 72),
-    Materials.ground
-  );
-  ground.position.y = -0.5; // Oberkante bei y = 0
-  ground.receiveShadow = true;
-  scene.add(ground);
-
-  // ── Werkbank-Plattform ────────────────────────────────────────
-  const platform = new THREE.Mesh(
-    new THREE.CylinderGeometry(9.2, 9.6, 0.4, 64),
-    Materials.platform
-  );
-  platform.position.y = 0.2; // Oberkante bei y = 0.4
-  platform.castShadow = true;
-  platform.receiveShadow = true;
-  scene.add(platform);
-
-  // Kleiner Rand-Ring der Plattform (dekorativ)
-  const rim = new THREE.Mesh(
-    new THREE.TorusGeometry(9.15, 0.12, 12, 72),
-    Materials.copperDark
-  );
-  rim.rotation.x = Math.PI / 2;
-  rim.position.y = 0.4;
-  rim.castShadow = true;
-  rim.receiveShadow = true;
-  scene.add(rim);
-
-  // ── Zentrales, verrostetes Großzahnrad ────────────────────────
-  const bigGear = createGear({
-    radius: 4.2,
-    teeth: 26,
-    thickness: 0.85,
-    material: Materials.rust,
-    hubMaterial: Materials.rustDark,
-  });
-  bigGear.position.set(0, 0.4 + 0.85 / 2, 0);
-  scene.add(bigGear);
-  animatedGears.push({ mesh: bigGear, speed: 0.22 });
-
-  // ── Zwei glänzende Kupfer-Zahnräder (meshing) ─────────────────
-  const copperA = createGear({
-    radius: 2.1,
-    teeth: 15,
-    thickness: 0.55,
-    material: Materials.copper,
-    hubMaterial: Materials.copperDark,
-  });
-  copperA.position.set(6.3, 0.4 + 0.55 / 2, 0);
-  scene.add(copperA);
-  animatedGears.push({ mesh: copperA, speed: -0.44 });
-
-  const copperB = createGear({
-    radius: 2.1,
-    teeth: 15,
-    thickness: 0.55,
-    material: Materials.copper,
-    hubMaterial: Materials.copperDark,
-  });
-  copperB.position.set(-6.3, 0.4 + 0.55 / 2, 0);
-  scene.add(copperB);
-  animatedGears.push({ mesh: copperB, speed: -0.44 });
-
-  // ── Hintergrund-Zahnräder (Tiefe, stark im Nebel) ─────────────
-  const bgSpecs = [
-    { x: 18, z: -10, r: 7.5, teeth: 34, speed: 0.06 },
-    { x: -20, z: -14, r: 8.5, teeth: 38, speed: -0.05 },
-    { x: 4, z: -24, r: 9.5, teeth: 42, speed: 0.045 },
+/* ═══════════════════════════════════════════════════════════════
+   ARTIFACT MODELS – prozedurale 3D-Objekte für freigelegte Funde
+   ═══════════════════════════════════════════════════════════════ */
+function createArtifactModel(index) {
+  const shapes = [
+    () => new THREE.TorusGeometry(0.55, 0.18, 12, 24),
+    () => new THREE.OctahedronGeometry(0.65),
+    () => new THREE.IcosahedronGeometry(0.65),
+    () => new THREE.DodecahedronGeometry(0.65),
+    () => new THREE.TetrahedronGeometry(0.75),
+    () => new THREE.ConeGeometry(0.55, 1.15, 6),
+    () => new THREE.CylinderGeometry(0.4, 0.4, 1.0, 8),
+    () => new THREE.TorusKnotGeometry(0.4, 0.13, 64, 12),
   ];
-  for (const s of bgSpecs) {
-    const g = createGear({
-      radius: s.r,
-      teeth: s.teeth,
-      thickness: 1.2,
-      material: Materials.rustDark,
-    });
-    g.position.set(s.x, 0.6, s.z);
-    scene.add(g);
-    animatedGears.push({ mesh: g, speed: s.speed });
-  }
+  const colors = [0xffcc44, 0x66ddff, 0x44ff88, 0xff66aa, 0xaa66ff, 0xffaa44, 0x66ffdd, 0xff8844];
 
-  // ── Dekorative Bolzen auf der Plattform ───────────────────────
-  const boltGeo = new THREE.CylinderGeometry(0.24, 0.24, 0.18, 12);
-  for (let i = 0; i < 8; i++) {
-    const a = (i / 8) * Math.PI * 2 + 0.35;
-    const bolt = new THREE.Mesh(boltGeo, Materials.copper);
-    bolt.position.set(Math.cos(a) * 8.4, 0.49, Math.sin(a) * 8.4);
-    bolt.castShadow = true;
-    bolt.receiveShadow = true;
-    scene.add(bolt);
-  }
-}
-
-// ═══════════════════════════════════════════════════════════════════
-//  UI WIRING
-// ═══════════════════════════════════════════════════════════════════
-function updateSoundUI() {
-  const startBtn = document.getElementById('sound-toggle-start');
-  const hudBtn = document.getElementById('btn-sound');
-  const label = State.soundOn ? 'An' : 'Aus';
-  const icon = State.soundOn ? '🔊' : '🔇';
-  if (startBtn) startBtn.textContent = `${icon} Sound: ${label}`;
-  if (hudBtn) hudBtn.textContent = icon;
-}
-
-function toggleSound() {
-  State.soundOn = !State.soundOn;
-  State.save.soundOn = State.soundOn;
-  writeSave();
-  updateSoundUI();
-  if (State.soundOn) playClick(660, 0.08);
-}
-
-function startGame(platform) {
-  if (State.started) return;
-  State.started = true;
-  State.platform = platform;
-  State.save.platform = platform;
-  State.targetCameraDistance = CONFIG.camera.orbitRadiusPlay;
-  writeSave();
-  playClick(520, 0.14);
-
-  const ss = document.getElementById('startscreen');
-  const hud = document.getElementById('hud');
-  if (ss) ss.classList.add('hidden');
-  if (hud) hud.classList.remove('hidden');
-  // In Etappe 1: hier die plattformspezifische Steuerung initialisieren
-}
-
-function setupUI() {
-  // Plattform-Buttons
-  document.querySelectorAll('.choice-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const platform = btn.dataset.platform;
-      startGame(platform);
-    });
+  const colorIdx = index % colors.length;
+  const geo = shapes[colorIdx]();
+  const mat = new THREE.MeshStandardMaterial({
+    color: colors[colorIdx],
+    emissive: colors[colorIdx],
+    emissiveIntensity: 1.4,
+    roughness: 0.22,
+    metalness: 0.85,
+    envMapIntensity: 1.4,
   });
+  const mesh = new THREE.Mesh(geo, mat);
 
-  // Letzte Wahl visuell markieren
-  if (State.save.platform) {
-    const prev = document.querySelector(
-      `.choice-btn[data-platform="${State.save.platform}"]`
-    );
-    if (prev) prev.classList.add('last-used');
+  // Glow-Sprite
+  const glowGeo = new THREE.SphereGeometry(0.95, 16, 12);
+  const glowMat = new THREE.MeshBasicMaterial({
+    color: colors[colorIdx],
+    transparent: true,
+    opacity: 0.22,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+  });
+  const glow = new THREE.Mesh(glowGeo, glowMat);
+  mesh.add(glow);
+
+  return mesh;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PLAYER – Position, Kamera-Ziel
+   ═══════════════════════════════════════════════════════════════ */
+const Player = {
+  pos: new THREE.Vector3(CONFIG.player.startX, 0, CONFIG.player.startZ),
+  vel: new THREE.Vector2(0, 0),
+  toolModel: null,
+  toolModelTarget: new THREE.Vector3(0, 0, 0),
+};
+
+/* ═══════════════════════════════════════════════════════════════
+   RAYCAST-HELFER
+   ═══════════════════════════════════════════════════════════════ */
+const _raycaster = new THREE.Raycaster();
+const _groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+const _pointerNDC = new THREE.Vector2();
+const _hitPoint = new THREE.Vector3();
+
+function raycastGround(ndcX, ndcY) {
+  _pointerNDC.set(ndcX, ndcY);
+  _raycaster.setFromCamera(_pointerNDC, camera);
+  const hit = _raycaster.ray.intersectPlane(_groundPlane, _hitPoint);
+  if (hit) {
+    State.scrubPoint.copy(_hitPoint);
+    State.hasScrubTarget = true;
+    return true;
   }
-
-  // Sound-Toggles
-  const startSound = document.getElementById('sound-toggle-start');
-  const hudSound = document.getElementById('btn-sound');
-  if (startSound) startSound.addEventListener('click', toggleSound);
-  if (hudSound) hudSound.addEventListener('click', toggleSound);
-  updateSoundUI();
-
-  // Kamera-Button (Platzhalter, in Etappe 1 aktiv)
-  const camBtn = document.getElementById('btn-camera');
-  if (camBtn) {
-    camBtn.addEventListener('click', () => {
-      // Wird in Etappe 1 implementiert (FP/TP-Umschaltung)
-      playClick(380, 0.06);
-    });
-  }
+  State.hasScrubTarget = false;
+  return false;
 }
 
-// ═══════════════════════════════════════════════════════════════════
-//  RESIZE
-// ═══════════════════════════════════════════════════════════════════
-function onResize() {
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  if (!renderer || !camera) return;
-  camera.aspect = w / h;
-  camera.updateProjectionMatrix();
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, CONFIG.pixelRatioCap));
-  renderer.setSize(w, h);
-}
-
-// ═══════════════════════════════════════════════════════════════════
-//  GAME LOOP
-// ═══════════════════════════════════════════════════════════════════
-let lastTime = 0;
-
-function update(dt, elapsed) {
-  // Zahnräder rotieren
-  for (let i = 0; i < animatedGears.length; i++) {
-    const g = animatedGears[i];
-    g.mesh.rotation.y += g.speed * dt;
-  }
-
-  // Kamera-Orbit (sanft, cozy)
-  const a = elapsed * CONFIG.camera.orbitSpeed;
-  const camDist = State.cameraDistance;
-  const camH = CONFIG.camera.orbitHeight +
-    Math.sin(elapsed * CONFIG.camera.bobSpeed) * CONFIG.camera.bobAmp;
-
-  camera.position.set(
-    Math.cos(a) * camDist,
-    camH,
-    Math.sin(a) * camDist
-  );
-  camera.lookAt(0, CONFIG.camera.lookAtY, 0);
-
-  // Kamera-Distanz weich interpolieren (beim Start: sanfter Zoom)
-  State.cameraDistance +=
-    (State.targetCameraDistance - State.cameraDistance) *
-    Math.min(1, dt * 2.2);
-}
-
-function animate(now) {
-  requestAnimationFrame(animate);
-
-  if (!lastTime) lastTime = now;
-  let dt = (now - lastTime) / 1000;
-  lastTime = now;
-
-  // Delta-Cap gegen Sprünge (Tab-Wechsel, Lag-Spikes)
-  if (dt > 0.1) dt = 0.1;
-
-  State.elapsed += dt;
-  update(dt, State.elapsed);
-  renderer.render(scene, camera);
-}
-
-// ═══════════════════════════════════════════════════════════════════
-//  INIT
-// ═══════════════════════════════════════════════════════════════════
-function init() {
-  // Save laden
-  State.save = loadSave();
-  State.soundOn = !!State.save.soundOn;
-  State.platform = State.save.platform;
-
-  setupRenderer();
-  setupScene();
-  setupCamera();
-  setupMaterials();
-  setupLights();
-  createWorld();
-  setupUI();
-
-  window.addEventListener('resize', onResize);
-  window.addEventListener('orientationchange', onResize);
-  onResize();
-
-  // Loading-Overlay ausblenden
-  const loading = document.getElementById('loading');
-  if (loading) loading.classList.add('hidden');
-
-  // Loop starten
-  requestAnimationFrame(animate);
-}
-
-// ═══════════════════════════════════════════════════════════════════
-//  BOOT
-// ═══════════════════════════════════════════════════════════════════
-try {
-  init();
-} catch (err) {
-  console.error('[Rust to Riches] Init fehlgeschlagen:', err);
-  const loading = document.getElementById('loading');
-  if (loading) {
-    loading.classList.remove('hidden');
-    loading.style.color = '#ff8080';
-    loading.textContent = 'Fehler beim Laden – Konsole prüfen.';
-  }
-}
-</script>
-</body>
-</html>
+// === TEIL 1/3 ENDE ===

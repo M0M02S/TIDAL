@@ -2948,3 +2948,429 @@ function rebuildToolModel() {
 }
 
 // === TEIL 2/3 ENDE ===
+// === TEIL 3/3 START ===
+
+/* ═══════════════════════════════════════════════════════════════
+   TOUCH-ROTATION STATE
+   ═══════════════════════════════════════════════════════════════ */
+let _touchRotLeft = false;
+let _touchRotRight = false;
+
+/* ═══════════════════════════════════════════════════════════════
+   PLAYER MOVEMENT + CAMERA-ROTATION
+   ═══════════════════════════════════════════════════════════════ */
+function updatePlayer(dt) {
+  if (!State.started) return;
+
+  // Q/E Tastatur-Rotation
+  if (Input.keys['KeyQ']) State.camAngleTarget += dt * 1.8;
+  if (Input.keys['KeyE']) State.camAngleTarget -= dt * 1.8;
+
+  // Touch-Rotationsbuttons
+  if (_touchRotLeft) State.camAngleTarget += dt * 1.8;
+  if (_touchRotRight) State.camAngleTarget -= dt * 1.8;
+
+  // Glatte Kamera-Winkel-Interpolation
+  State.camAngle = lerpAngle(State.camAngle, State.camAngleTarget, Math.min(1, dt * 8));
+
+  // Bewegung relativ zur Kamera
+  const mv = Input.getMoveVector();
+  const ca = State.camAngle;
+  const moveX = Math.sin(ca) * mv.z + Math.cos(ca) * mv.x;
+  const moveZ = Math.cos(ca) * mv.z - Math.sin(ca) * mv.x;
+
+  const speed = CONFIG.player.speed;
+  Player.pos.x += moveX * speed * dt;
+  Player.pos.z += moveZ * speed * dt;
+
+  // Weltgrenze
+  const maxR = 55;
+  const r = Math.hypot(Player.pos.x, Player.pos.z);
+  if (r > maxR) {
+    Player.pos.x = (Player.pos.x / r) * maxR;
+    Player.pos.z = (Player.pos.z / r) * maxR;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CAMERA POSITIONING (TP/FP)
+   ═══════════════════════════════════════════════════════════════ */
+function updateCamera(dt) {
+  if (!State.started) return;
+
+  if (State.camMode === 'fp') {
+    const eyeY = CONFIG.camera.fpEyeHeight;
+    camera.position.set(Player.pos.x, eyeY, Player.pos.z);
+    const lookDist = 10;
+    const lx = Player.pos.x - Math.sin(State.camAngle) * lookDist;
+    const lz = Player.pos.z - Math.cos(State.camAngle) * lookDist;
+    camera.lookAt(lx, eyeY, lz);
+  } else {
+    const dist = CONFIG.camera.tpDist;
+    const h = CONFIG.camera.tpHeight;
+    const cx = Player.pos.x + Math.sin(State.camAngle) * dist;
+    const cz = Player.pos.z + Math.cos(State.camAngle) * dist;
+    camera.position.set(cx, h, cz);
+    camera.lookAt(Player.pos.x, CONFIG.camera.tpLookY, Player.pos.z);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TOOL POSITIONING (TP = schwebend vor Spieler, FP = Waffe)
+   ═══════════════════════════════════════════════════════════════ */
+const _camRight = new THREE.Vector3();
+const _camUp = new THREE.Vector3();
+const _camBack = new THREE.Vector3();
+const _toolPos = new THREE.Vector3();
+
+function updateToolModel(dt) {
+  if (!Player.toolModel) return;
+  const tool = Player.toolModel;
+
+  if (State.camMode === 'fp') {
+    camera.updateMatrixWorld();
+    camera.matrixWorld.extractBasis(_camRight, _camUp, _camBack);
+
+    _toolPos.copy(camera.position);
+    _toolPos.addScaledVector(_camRight, 0.42);
+    _toolPos.addScaledVector(_camUp, -0.34);
+    _toolPos.addScaledVector(_camBack, -0.78);
+    tool.position.copy(_toolPos);
+    tool.quaternion.copy(camera.quaternion);
+
+    if (State.scrubbing) {
+      tool.rotateZ(Math.sin(State.elapsed * 28) * 0.03);
+    }
+  } else {
+    const fwdX = -Math.sin(State.camAngle);
+    const fwdZ = -Math.cos(State.camAngle);
+    tool.position.set(
+      Player.pos.x + fwdX * 1.45,
+      1.55,
+      Player.pos.z + fwdZ * 1.45
+    );
+    tool.rotation.set(0, State.camAngle + Math.PI, 0);
+    if (State.scrubbing) {
+      tool.rotation.z = Math.sin(State.elapsed * 28) * 0.15;
+    } else {
+      tool.rotation.z = 0;
+    }
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   DAY / NIGHT UPDATE
+   ═══════════════════════════════════════════════════════════════ */
+function updateDayNight(dt) {
+  State.timeOfDay += dt / CONFIG.dayNight.cycleSeconds;
+  if (State.timeOfDay >= 1) State.timeOfDay -= 1;
+  Sky.draw(State.timeOfDay);
+  Lights.update(State.timeOfDay);
+  Audio.setAmbientMood(State.nightFactor || 0);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RECALL COOLDOWN
+   ═══════════════════════════════════════════════════════════════ */
+function updateRecall(dt) {
+  if (State.recallCooldown > 0) {
+    State.recallCooldown -= dt;
+    if (State.recallCooldown < 0) State.recallCooldown = 0;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MILESTONE-CHECK (jeder Frame)
+   ═══════════════════════════════════════════════════════════════ */
+function updateMilestones() {
+  if (!_milestone1Done && State.scrap >= 1000) {
+    _milestone1Done = true;
+    collectArtifact(14);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MAIN UPDATE
+   ═══════════════════════════════════════════════════════════════ */
+let _lastSaveTime = 0;
+let _hudTimer = 0;
+
+function mainUpdate(dt, elapsed) {
+  updatePlayer(dt);
+  updateCamera(dt);
+  updateDayNight(dt);
+  updateRecall(dt);
+
+  if (State.scrubbing) {
+    updateScrubbing(dt);
+  } else {
+    Audio.stopScrub();
+  }
+
+  updateToolModel(dt);
+  Sparks.update(dt);
+  updateEvents(dt);
+  Boss.update(dt, elapsed);
+  World.update(dt, elapsed);
+  autoDepositCheck();
+  updateMilestones();
+
+  if (Zones.chunksDirty) {
+    Zones.updateInstances();
+  }
+
+  _hudTimer += dt;
+  if (_hudTimer >= 0.1) {
+    _hudTimer = 0;
+    updateHUD();
+  }
+
+  _lastSaveTime += dt;
+  if (_lastSaveTime >= 15) {
+    _lastSaveTime = 0;
+    Save.write();
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ANIMATION LOOP
+   ═══════════════════════════════════════════════════════════════ */
+let _lastTime = 0;
+
+function animate(now) {
+  requestAnimationFrame(animate);
+
+  if (!_lastTime) _lastTime = now;
+  let dt = (now - _lastTime) / 1000;
+  _lastTime = now;
+  if (dt > 0.1) dt = 0.1;
+
+  State.elapsed += dt;
+  mainUpdate(dt, State.elapsed);
+  renderer.render(scene, camera);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESIZE
+   ═══════════════════════════════════════════════════════════════ */
+function onResize() {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  if (!renderer || !camera) return;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, CONFIG.pixelRatioCap));
+  renderer.setSize(w, h);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   UI WIRING
+   ═══════════════════════════════════════════════════════════════ */
+function setupUI() {
+  document.querySelectorAll('.choice-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const platform = btn.dataset.platform;
+      Audio.playClick();
+      Audio.resume();
+      startGame(platform);
+    });
+  });
+
+  if (State.save.platform) {
+    const prev = document.querySelector(`.choice-btn[data-platform="${State.save.platform}"]`);
+    if (prev) prev.classList.add('last-used');
+  }
+
+  const shopBtn = document.getElementById('btn-shop');
+  if (shopBtn) shopBtn.addEventListener('click', openShop);
+
+  const artBtn = document.getElementById('btn-artifacts');
+  if (artBtn) artBtn.addEventListener('click', openArtifacts);
+
+  const camBtn = document.getElementById('btn-camera');
+  if (camBtn) camBtn.addEventListener('click', toggleCamera);
+
+  const recallBtn = document.getElementById('btn-recall');
+  if (recallBtn) recallBtn.addEventListener('click', tryRecall);
+
+  const soundBtn = document.getElementById('btn-sound');
+  if (soundBtn) {
+    soundBtn.addEventListener('click', () => {
+      State.soundOn = !State.soundOn;
+      Audio.setEnabled(State.soundOn);
+      soundBtn.textContent = State.soundOn ? '🔊' : '🔇';
+      Save.write();
+    });
+  }
+
+  setupModalHandlers();
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TOUCH-ROTATION BUTTONS
+   ═══════════════════════════════════════════════════════════════ */
+function addTouchRotateButtons() {
+  if (document.getElementById('btn-rot-left')) return;
+  const hud = document.getElementById('hud');
+
+  const rotLeft = document.createElement('button');
+  rotLeft.className = 'hud-btn';
+  rotLeft.id = 'btn-rot-left';
+  rotLeft.textContent = '↺';
+  rotLeft.style.cssText = 'position:absolute;bottom:96px;right:108px;pointer-events:auto;';
+  hud.appendChild(rotLeft);
+
+  const rotRight = document.createElement('button');
+  rotRight.className = 'hud-btn';
+  rotRight.id = 'btn-rot-right';
+  rotRight.textContent = '↻';
+  rotRight.style.cssText = 'position:absolute;bottom:96px;right:36px;pointer-events:auto;';
+  hud.appendChild(rotRight);
+
+  const onDown = (which) => (e) => {
+    e.preventDefault();
+    if (which === 'left') _touchRotLeft = true;
+    else _touchRotRight = true;
+  };
+  const onUp = (which) => () => {
+    if (which === 'left') _touchRotLeft = false;
+    else _touchRotRight = false;
+  };
+
+  rotLeft.addEventListener('touchstart', onDown('left'), { passive: false });
+  rotLeft.addEventListener('touchend', onUp('left'));
+  rotLeft.addEventListener('touchcancel', onUp('left'));
+  rotRight.addEventListener('touchstart', onDown('right'), { passive: false });
+  rotRight.addEventListener('touchend', onUp('right'));
+  rotRight.addEventListener('touchcancel', onUp('right'));
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   START GAME
+   ═══════════════════════════════════════════════════════════════ */
+function startGame(platform) {
+  if (State.started) return;
+  State.started = true;
+  State.platform = platform;
+  State.save.platform = platform;
+
+  // Save-Daten übernehmen
+  State.scrap = State.save.scrap || 0;
+  State.bucket = State.save.bucket || 0;
+  State.toolIndex = State.save.toolIndex || 0;
+  State.timeOfDay = State.save.timeOfDay || CONFIG.dayNight.startTime;
+  State.camMode = State.save.camMode || 'tp';
+  State.artifacts = new Set(State.save.artifacts || []);
+
+  if (State.artifacts.has('a14')) _milestone1Done = true;
+
+  recomputeStats();
+  setupPlayerPosition();
+  rebuildToolModel();
+
+  // UI-Übergang
+  document.getElementById('startscreen').classList.add('hidden');
+  document.getElementById('hud').classList.remove('hidden');
+
+  // Audio
+  Audio.setEnabled(State.soundOn);
+  Audio.startAmbient();
+
+  // Button-Icons synchronisieren
+  const camBtn = document.getElementById('btn-camera');
+  if (camBtn) camBtn.textContent = State.camMode === 'fp' ? '👁️' : '🎥';
+  const soundBtn = document.getElementById('btn-sound');
+  if (soundBtn) soundBtn.textContent = State.soundOn ? '🔊' : '🔇';
+
+  // Touch-Buttons nur bei Touch-Plattform
+  if (platform === 'touch') {
+    addTouchRotateButtons();
+  }
+
+  // Event-/Boss-Timer initialisieren
+  _nextEventTimer = 40;
+  if (!State.bossNextSpawn || State.bossNextSpawn <= 0) {
+    State.bossNextSpawn = CONFIG.boss.firstDelay;
+  }
+
+  updateHUD();
+}
+
+function setupPlayerPosition() {
+  Player.pos.set(CONFIG.player.startX, 0, CONFIG.player.startZ);
+  State.camAngle = 0;
+  State.camAngleTarget = 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   INIT / BOOT
+   ═══════════════════════════════════════════════════════════════ */
+function init() {
+  State.save = Save.load();
+  State.platform = State.save.platform;
+  State.soundOn = State.save.soundOn !== false;
+  State.timeOfDay = State.save.timeOfDay || CONFIG.dayNight.startTime;
+  State.artifacts = new Set(State.save.artifacts || []);
+  State.camMode = State.save.camMode || 'tp';
+
+  if (State.artifacts.has('a14')) _milestone1Done = true;
+
+  setupRenderer();
+  setupScene();
+  setupCamera();
+  setupMaterials();
+
+  scene.background = Sky.init();
+
+  Lights.init();
+  World.init();
+  Zones.init();
+  Sparks.init();
+  Input.init();
+
+  setupUI();
+
+  // Audio (Init, aber Start erst bei User-Gesture)
+  try {
+    Audio.init();
+    Audio.setEnabled(State.soundOn);
+  } catch (e) {
+    console.warn('[Audio] init failed', e);
+  }
+
+  recomputeStats();
+
+  // Herzschlag-Motor reaktivieren, falls alle Zonen bereits fertig
+  if (Zones.list.every((z) => z.completed) && !State.heartbeatStarted) {
+    State.heartbeatStarted = true;
+    World.startHeartbeat();
+  }
+
+  window.addEventListener('resize', onResize);
+  window.addEventListener('orientationchange', onResize);
+  onResize();
+
+  window.addEventListener('beforeunload', () => Save.write());
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) Save.write();
+  });
+
+  const loading = document.getElementById('loading');
+  if (loading) loading.classList.add('hidden');
+
+  requestAnimationFrame(animate);
+}
+
+try {
+  init();
+} catch (err) {
+  console.error('[Rust to Riches] Init failed:', err);
+  const loading = document.getElementById('loading');
+  if (loading) {
+    loading.classList.remove('hidden');
+    loading.style.color = '#ff8080';
+    loading.textContent = 'Fehler beim Laden – Konsole prüfen.';
+  }
+}
+
+// === TEIL 3/3 ENDE ===

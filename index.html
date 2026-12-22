@@ -32,23 +32,21 @@ canvas { display: block; touch-action: none; outline: none; }
   --danger: #ff6a6a;
 }
 
-/* ── Loading ─────────────────────────────────────────────── */
 #loading {
   position: fixed; inset: 0; z-index: 200;
   display: flex; align-items: center; justify-content: center;
   background: #0a0612; color: var(--text-dim);
   font-size: 1rem; letter-spacing: 0.14em; text-transform: uppercase;
   transition: opacity 0.5s ease;
+  text-align: center; padding: 24px; line-height: 1.6;
 }
 #loading.hidden { opacity: 0; pointer-events: none; }
 
-/* ── Vignette ────────────────────────────────────────────── */
 #vignette {
   position: fixed; inset: 0; z-index: 5; pointer-events: none;
   background: radial-gradient(ellipse at 50% 45%, transparent 50%, rgba(6, 3, 12, 0.5) 100%);
 }
 
-/* ── Startscreen ─────────────────────────────────────────── */
 #startscreen {
   position: fixed; inset: 0; z-index: 100;
   display: flex; align-items: center; justify-content: center;
@@ -116,7 +114,6 @@ canvas { display: block; touch-action: none; outline: none; }
 .choice-label { font-size: 0.98rem; font-weight: 700; letter-spacing: 0.02em; }
 .choice-desc { font-size: 0.72rem; color: var(--text-faint); letter-spacing: 0.04em; }
 
-/* ── HUD ─────────────────────────────────────────────────── */
 #hud {
   position: fixed; inset: 0; z-index: 50; pointer-events: none;
   transition: opacity 0.4s ease;
@@ -244,7 +241,6 @@ canvas { display: block; touch-action: none; outline: none; }
 }
 .reticle.hidden { opacity: 0; }
 
-/* ── Modals ──────────────────────────────────────────────── */
 .modal {
   position: fixed; inset: 0; z-index: 80;
   display: flex; align-items: center; justify-content: center;
@@ -298,7 +294,6 @@ canvas { display: block; touch-action: none; outline: none; }
 .modal-body::-webkit-scrollbar-track { background: transparent; }
 .modal-body::-webkit-scrollbar-thumb { background: rgba(255, 170, 90, 0.28); border-radius: 4px; }
 
-/* ── Shop Item ───────────────────────────────────────────── */
 .shop-item {
   display: flex; align-items: center; gap: 14px;
   padding: 14px 16px; border-radius: 14px;
@@ -349,7 +344,6 @@ canvas { display: block; touch-action: none; outline: none; }
   cursor: default;
 }
 
-/* ── Artifact Grid ───────────────────────────────────────── */
 .artifact-grid {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 12px;
@@ -386,7 +380,6 @@ canvas { display: block; touch-action: none; outline: none; }
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-/* ── Notifications ───────────────────────────────────────── */
 #notification-area {
   position: fixed; top: 84px; left: 50%; transform: translateX(-50%);
   z-index: 90; display: flex; flex-direction: column; gap: 8px;
@@ -410,7 +403,6 @@ canvas { display: block; touch-action: none; outline: none; }
 .notification.danger  { border-color: rgba(255, 106, 106, 0.5); color: #ffd8d8; }
 .notification.artifact { border-color: rgba(255, 200, 100, 0.65); color: #fff2d0; box-shadow: 0 0 30px rgba(255, 180, 100, 0.28); }
 
-/* ── Boss Bar ────────────────────────────────────────────── */
 #boss-bar {
   position: fixed; top: 120px; left: 50%; transform: translateX(-50%);
   z-index: 60; width: 280px; pointer-events: none;
@@ -435,7 +427,6 @@ canvas { display: block; touch-action: none; outline: none; }
   box-shadow: 0 0 12px rgba(255, 100, 80, 0.6);
 }
 
-/* ── Touch Joystick ──────────────────────────────────────── */
 #joystick {
   position: fixed; z-index: 55; pointer-events: none;
   width: 120px; height: 120px; border-radius: 50%;
@@ -455,7 +446,6 @@ canvas { display: block; touch-action: none; outline: none; }
   transition: transform 0.05s linear;
 }
 
-/* ── Responsive ──────────────────────────────────────────── */
 @media (max-width: 640px) {
   .start-card { padding: 30px 22px 24px; border-radius: 22px; }
   .start-title { font-size: 2.1rem; }
@@ -486,7 +476,6 @@ canvas { display: block; touch-action: none; outline: none; }
 <canvas id="game-canvas"></canvas>
 <div id="vignette"></div>
 
-<!-- Startscreen -->
 <div id="startscreen">
   <div class="start-card">
     <div class="start-badge">Cozy 3D Incremental</div>
@@ -510,7 +499,6 @@ canvas { display: block; touch-action: none; outline: none; }
   </div>
 </div>
 
-<!-- HUD -->
 <div id="hud" class="hidden">
   <div class="hud-topleft">
     <div class="scrap-display">
@@ -540,13 +528,11 @@ canvas { display: block; touch-action: none; outline: none; }
   <div class="reticle" id="reticle"></div>
 </div>
 
-<!-- Boss Bar -->
 <div id="boss-bar">
   <div class="boss-name" id="boss-name">Rost-Koloss</div>
   <div class="boss-track"><div class="boss-fill" id="boss-fill"></div></div>
 </div>
 
-<!-- Shop Modal -->
 <div id="modal-shop" class="modal hidden">
   <div class="modal-card">
     <div class="modal-header">
@@ -557,7 +543,6 @@ canvas { display: block; touch-action: none; outline: none; }
   </div>
 </div>
 
-<!-- Artifacts Modal -->
 <div id="modal-artifacts" class="modal hidden">
   <div class="modal-card">
     <div class="modal-header">
@@ -571,11 +556,37 @@ canvas { display: block; touch-action: none; outline: none; }
 <div id="notification-area"></div>
 <div id="joystick"><div id="joystick-knob"></div></div>
 
+<script>
+/* Frühe Fehleranzeige, falls das Modul nicht startet */
+(function () {
+  function showErr(msg) {
+    var el = document.getElementById('loading');
+    if (!el) return;
+    el.classList.remove('hidden');
+    el.style.color = '#ff8080';
+    el.innerHTML = 'Fehler beim Laden<br><small style="opacity:.8">' + msg + '</small>';
+  }
+  window.addEventListener('error', function (e) {
+    if (e && e.message) showErr(e.message);
+  }, true);
+  window.addEventListener('unhandledrejection', function (e) {
+    var m = e && e.reason ? (e.reason.message || String(e.reason)) : 'Unbekannter Fehler';
+    showErr(m);
+  });
+  setTimeout(function () {
+    var el = document.getElementById('loading');
+    if (el && !el.classList.contains('hidden')) {
+      el.innerHTML = 'Laden dauert länger als erwartet…<br><small style="opacity:.7">Netzwerk / Three.js-CDN / Konsole prüfen.</small>';
+    }
+  }, 9000);
+})();
+</script>
+
 <script type="importmap">
 {
   "imports": {
-    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
   }
 }
 </script>
@@ -584,131 +595,68 @@ canvas { display: block; touch-action: none; outline: none; }
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-/* ═══════════════════════════════════════════════════════════════
-   CONFIG
-   ═══════════════════════════════════════════════════════════════ */
 const CONFIG = {
   saveKey: 'rust-to-riches-v1',
   pixelRatioCap: 2,
   camera: {
     fov: 55, near: 0.1, far: 400,
     tpDist: 14, tpHeight: 9, tpLookY: 1.2,
-    fpEyeHeight: 1.7,
-    camLerp: 5.0,
+    fpEyeHeight: 1.7, camLerp: 5.0,
   },
   fogDensity: 0.0065,
-  dayNight: {
-    cycleSeconds: 240,
-    startTime: 0.32,
-  },
-  player: {
-    speed: 9.0,
-    reach: 13.0,
-    startX: 0, startZ: 8,
-  },
-  zones: {
-    count: 12,
-    ringRadius: 22,
-    zoneRadius: 4.6,
-    chunksPerZone: 80,
-  },
-  deposit: {
-    radius: 8,
-    furnaceX: 0, furnaceZ: 0,
-  },
-  recall: {
-    cooldown: 30,
-  },
-  boss: {
-    interval: 90,
-    firstDelay: 75,
-    health: 300,
-    radius: 2.4,
-  },
+  dayNight: { cycleSeconds: 240, startTime: 0.32 },
+  player: { speed: 9.0, reach: 13.0, startX: 0, startZ: 8 },
+  zones: { count: 12, ringRadius: 22, zoneRadius: 4.6, chunksPerZone: 80 },
+  deposit: { radius: 8, furnaceX: 0, furnaceZ: 0 },
+  recall: { cooldown: 30 },
+  boss: { interval: 90, firstDelay: 75, health: 300, radius: 2.4 },
 };
 
-/* ═══════════════════════════════════════════════════════════════
-   STATE
-   ═══════════════════════════════════════════════════════════════ */
 const State = {
-  save: null,
-  platform: null,
-  started: false,
-  soundOn: true,
+  save: null, platform: null, started: false, soundOn: true,
   timeOfDay: CONFIG.dayNight.startTime,
-  camMode: 'tp',
-  camAngle: 0,
-  camAngleTarget: 0,
+  camMode: 'tp', camAngle: 0, camAngleTarget: 0,
   elapsed: 0,
-  // Scrub
-  scrubbing: false,
-  hasScrubTarget: false,
+  scrubbing: false, hasScrubTarget: false,
   scrubPoint: new THREE.Vector3(),
-  // Inventory
-  bucket: 0,
-  bucketMax: 100,
-  scrap: 0,
-  // Tool
+  bucket: 0, bucketMax: 100, scrap: 0,
   toolIndex: 0,
-  // Stats multipliers (from artifacts)
-  scrubSpeedMult: 1,
-  scrapMult: 1,
-  radiusMult: 1,
-  recallCdMult: 1,
-  bucketMult: 1,
-  // Recall
+  scrubSpeedMult: 1, scrapMult: 1, radiusMult: 1, recallCdMult: 1,
   recallCooldown: 0,
-  // Boss
-  bossActive: false,
-  bossTimer: 0,
-  bossHealth: 0,
-  bossMaxHealth: 0,
-  bossNextSpawn: CONFIG.boss.firstDelay,
-  // Events
-  dustStormActive: false,
-  dustStormTimer: 0,
-  powerSurgeActive: false,
-  powerSurgeTimer: 0,
-  // Artifacts
+  bossActive: false, bossNextSpawn: CONFIG.boss.firstDelay,
+  dustStormActive: false, dustStormTimer: 0,
+  powerSurgeActive: false, powerSurgeTimer: 0,
   artifacts: new Set(),
+  nightFactor: 0,
+  heartbeatStarted: false,
 };
 
-/* ═══════════════════════════════════════════════════════════════
-   SAVE
-   ═══════════════════════════════════════════════════════════════ */
 const Save = {
   defaults() {
     return {
-      version: 1,
-      platform: null,
-      soundOn: true,
-      scrap: 0,
-      bucket: 0,
-      bucketMax: 100,
-      toolIndex: 0,
+      version: 1, platform: null, soundOn: true,
+      scrap: 0, bucket: 0, bucketMax: 100, toolIndex: 0,
       timeOfDay: CONFIG.dayNight.startTime,
       artifacts: [],
       zoneProgress: new Array(CONFIG.zones.count).fill(0),
       zoneCompleted: new Array(CONFIG.zones.count).fill(false),
-      camMode: 'tp',
+      camMode: 'tp', shop: {},
     };
   },
-
   load() {
     try {
       const raw = localStorage.getItem(CONFIG.saveKey);
       if (!raw) return this.defaults();
       const data = JSON.parse(raw);
-      const def = this.defaults();
-      return Object.assign(def, data || {});
+      return Object.assign(this.defaults(), data || {});
     } catch (err) {
-      console.warn('[Save] load failed, using defaults', err);
+      console.warn('[Save] load failed', err);
       return this.defaults();
     }
   },
-
   write() {
     try {
+      if (!State.save) return;
       State.save.scrap = State.scrap;
       State.save.bucket = State.bucket;
       State.save.bucketMax = State.bucketMax;
@@ -723,23 +671,11 @@ const Save = {
       console.warn('[Save] write failed', err);
     }
   },
-
-  reset() {
-    try { localStorage.removeItem(CONFIG.saveKey); } catch (e) {}
-  },
 };
 
-/* ═══════════════════════════════════════════════════════════════
-   AUDIO – prozedural via Web Audio API
-   ═══════════════════════════════════════════════════════════════ */
 const Audio = {
-  ctx: null,
-  master: null,
-  enabled: true,
-  scrubNode: null,
-  ambientNode: null,
-  ambientGain: null,
-  noiseBuffer: null,
+  ctx: null, master: null, enabled: true,
+  scrubNode: null, ambientNode: null, ambientGain: null, noiseBuffer: null,
 
   init() {
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -748,58 +684,37 @@ const Audio = {
     this.master = this.ctx.createGain();
     this.master.gain.value = 0.6;
     this.master.connect(this.ctx.destination);
-
-    // Pre-generate white noise buffer (2s loopable)
     const len = this.ctx.sampleRate * 2;
     const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
     const data = buf.getChannelData(0);
     for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
     this.noiseBuffer = buf;
   },
-
   resume() {
-    if (this.ctx && this.ctx.state === 'suspended') {
-      this.ctx.resume().catch(() => {});
-    }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
   },
-
   setEnabled(on) {
     this.enabled = on;
-    if (this.master) {
+    if (this.master && this.ctx) {
       this.master.gain.linearRampToValueAtTime(on ? 0.6 : 0.0, this.ctx.currentTime + 0.1);
     }
   },
-
-  /* ── Scrub loop (continuous while scrubbing) ─────────────── */
   startScrub(pitch = 1200, volume = 0.16) {
     if (!this.ctx || !this.enabled || this.scrubNode) return;
     const t = this.ctx.currentTime;
     const src = this.ctx.createBufferSource();
-    src.buffer = this.noiseBuffer;
-    src.loop = true;
-
+    src.buffer = this.noiseBuffer; src.loop = true;
     const filter = this.ctx.createBiquadFilter();
     filter.type = 'bandpass';
     filter.frequency.setValueAtTime(pitch, t);
     filter.Q.setValueAtTime(1.6, t);
-
     const gain = this.ctx.createGain();
     gain.gain.setValueAtTime(0.0001, t);
     gain.gain.linearRampToValueAtTime(volume, t + 0.06);
-
-    src.connect(filter);
-    filter.connect(gain);
-    gain.connect(this.master);
+    src.connect(filter); filter.connect(gain); gain.connect(this.master);
     src.start(t);
-
     this.scrubNode = { src, filter, gain };
   },
-
-  updateScrubPitch(pitch) {
-    if (!this.scrubNode) return;
-    this.scrubNode.filter.frequency.setTargetAtTime(pitch, this.ctx.currentTime, 0.08);
-  },
-
   stopScrub() {
     if (!this.scrubNode || !this.ctx) return;
     const { src, gain } = this.scrubNode;
@@ -810,8 +725,6 @@ const Audio = {
     try { src.stop(t + 0.15); } catch (e) {}
     this.scrubNode = null;
   },
-
-  /* ── One-shot helper ─────────────────────────────────────── */
   _tone(freq, dur, type, vol, attack, slideTo) {
     if (!this.ctx || !this.enabled) return;
     const t = this.ctx.currentTime;
@@ -823,119 +736,65 @@ const Audio = {
     gain.gain.setValueAtTime(0.0001, t);
     gain.gain.exponentialRampToValueAtTime(vol || 0.15, t + (attack || 0.01));
     gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    osc.connect(gain);
-    gain.connect(this.master);
-    osc.start(t);
-    osc.stop(t + dur + 0.05);
+    osc.connect(gain); gain.connect(this.master);
+    osc.start(t); osc.stop(t + dur + 0.05);
   },
-
   playClick() { this._tone(520, 0.07, 'sine', 0.14, 0.005, 380); },
-
   playPurchase() {
     if (!this.ctx || !this.enabled) return;
-    const notes = [523, 659, 784, 1046];
-    notes.forEach((f, i) => {
-      setTimeout(() => this._tone(f, 0.16, 'triangle', 0.13, 0.008), i * 55);
-    });
+    [523, 659, 784, 1046].forEach((f, i) =>
+      setTimeout(() => this._tone(f, 0.16, 'triangle', 0.13, 0.008), i * 55));
   },
-
   playArtifact() {
     if (!this.ctx || !this.enabled) return;
-    const notes = [784, 988, 1175, 1568, 1976];
-    notes.forEach((f, i) => {
-      setTimeout(() => this._tone(f, 0.35, 'sine', 0.12, 0.01, f * 1.02), i * 70);
-    });
+    [784, 988, 1175, 1568, 1976].forEach((f, i) =>
+      setTimeout(() => this._tone(f, 0.35, 'sine', 0.12, 0.01, f * 1.02), i * 70));
   },
-
   playDeposit() {
     if (!this.ctx || !this.enabled) return;
-    const t = this.ctx.currentTime;
     for (let i = 0; i < 4; i++) {
-      setTimeout(() => {
-        this._tone(880 + i * 140, 0.12, 'triangle', 0.10, 0.005, 620 + i * 90);
-      }, i * 35);
+      setTimeout(() => this._tone(880 + i * 140, 0.12, 'triangle', 0.10, 0.005, 620 + i * 90), i * 35);
     }
   },
-
-  playRecall() {
-    this._tone(300, 0.4, 'sawtooth', 0.10, 0.02, 1400);
-  },
-
-  playChunkBreak() {
-    this._tone(180 + Math.random() * 80, 0.08, 'square', 0.05, 0.005, 90);
-  },
-
+  playRecall() { this._tone(300, 0.4, 'sawtooth', 0.10, 0.02, 1400); },
+  playChunkBreak() { this._tone(180 + Math.random() * 80, 0.08, 'square', 0.05, 0.005, 90); },
   playBossAlert() {
     if (!this.ctx || !this.enabled) return;
-    for (let i = 0; i < 3; i++) {
-      setTimeout(() => this._tone(140, 0.35, 'sawtooth', 0.16, 0.02, 90), i * 180);
-    }
+    for (let i = 0; i < 3; i++) setTimeout(() => this._tone(140, 0.35, 'sawtooth', 0.16, 0.02, 90), i * 180);
   },
-
-  playBossHit() {
-    this._tone(220, 0.09, 'square', 0.08, 0.005, 140);
-  },
-
+  playBossHit() { this._tone(220, 0.09, 'square', 0.08, 0.005, 140); },
   playBossDefeat() {
     if (!this.ctx || !this.enabled) return;
-    const notes = [392, 523, 659, 784, 1046, 1318];
-    notes.forEach((f, i) => {
-      setTimeout(() => this._tone(f, 0.25, 'triangle', 0.14, 0.01), i * 60);
-    });
+    [392, 523, 659, 784, 1046, 1318].forEach((f, i) =>
+      setTimeout(() => this._tone(f, 0.25, 'triangle', 0.14, 0.01), i * 60));
   },
-
-  /* ── Ambient loop (soft hum) ─────────────────────────────── */
   startAmbient() {
     if (!this.ctx || !this.enabled || this.ambientNode) return;
     const t = this.ctx.currentTime;
-
-    const osc1 = this.ctx.createOscillator();
-    osc1.type = 'sine';
-    osc1.frequency.setValueAtTime(55, t);
-
-    const osc2 = this.ctx.createOscillator();
-    osc2.type = 'sine';
-    osc2.frequency.setValueAtTime(82.5, t);
-
-    const filter = this.ctx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(200, t);
-
+    const osc1 = this.ctx.createOscillator(); osc1.type = 'sine'; osc1.frequency.setValueAtTime(55, t);
+    const osc2 = this.ctx.createOscillator(); osc2.type = 'sine'; osc2.frequency.setValueAtTime(82.5, t);
+    const filter = this.ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.setValueAtTime(200, t);
     const gain = this.ctx.createGain();
     gain.gain.setValueAtTime(0.0001, t);
     gain.gain.linearRampToValueAtTime(0.045, t + 1.5);
-
-    osc1.connect(filter);
-    osc2.connect(filter);
-    filter.connect(gain);
-    gain.connect(this.master);
-
-    osc1.start(t);
-    osc2.start(t);
-
+    osc1.connect(filter); osc2.connect(filter); filter.connect(gain); gain.connect(this.master);
+    osc1.start(t); osc2.start(t);
     this.ambientNode = { osc1, osc2, filter, gain };
     this.ambientGain = gain;
   },
-
   setAmbientMood(nightFactor) {
-    if (!this.ambientNode) return;
+    if (!this.ambientNode || !this.ctx) return;
     const t = this.ctx.currentTime;
-    const targetGain = 0.045 + nightFactor * 0.035;
-    this.ambientGain.gain.setTargetAtTime(targetGain, t, 1.5);
+    this.ambientGain.gain.setTargetAtTime(0.045 + nightFactor * 0.035, t, 1.5);
     this.ambientNode.filter.frequency.setTargetAtTime(200 + nightFactor * 160, t, 1.5);
   },
 };
 
-/* ═══════════════════════════════════════════════════════════════
-   THREE.JS CORE
-   ═══════════════════════════════════════════════════════════════ */
 let renderer, scene, camera;
 
 function setupRenderer() {
   const canvas = document.getElementById('game-canvas');
-  renderer = new THREE.WebGLRenderer({
-    canvas, antialias: true, powerPreference: 'high-performance', alpha: false,
-  });
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', alpha: false });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, CONFIG.pixelRatioCap));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.shadowMap.enabled = true;
@@ -948,7 +807,6 @@ function setupRenderer() {
 function setupScene() {
   scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x1a1a2a, CONFIG.fogDensity);
-
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envScene = new RoomEnvironment();
   const envTex = pmrem.fromScene(envScene, 0.04).texture;
@@ -958,19 +816,11 @@ function setupScene() {
 }
 
 function setupCamera() {
-  camera = new THREE.PerspectiveCamera(
-    CONFIG.camera.fov,
-    window.innerWidth / window.innerHeight,
-    CONFIG.camera.near,
-    CONFIG.camera.far
-  );
+  camera = new THREE.PerspectiveCamera(CONFIG.camera.fov, window.innerWidth / window.innerHeight, CONFIG.camera.near, CONFIG.camera.far);
   camera.position.set(0, CONFIG.camera.tpHeight, CONFIG.camera.tpDist);
   camera.lookAt(0, CONFIG.camera.tpLookY, 0);
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   SKY – Tag/Nacht-Gradient via CanvasTexture
-   ═══════════════════════════════════════════════════════════════ */
 const SKY_KEYS = [
   { t: 0.00, top: '#08081a', mid: '#14142a', bot: '#20142a' },
   { t: 0.22, top: '#1a1a3a', mid: '#3a2a4a', bot: '#5a3a4a' },
@@ -985,11 +835,9 @@ const SKY_KEYS = [
 
 const Sky = {
   canvas: null, ctx: null, texture: null, lastT: -1,
-
   init() {
     this.canvas = document.createElement('canvas');
-    this.canvas.width = 4;
-    this.canvas.height = 512;
+    this.canvas.width = 4; this.canvas.height = 512;
     this.ctx = this.canvas.getContext('2d');
     this.texture = new THREE.CanvasTexture(this.canvas);
     this.texture.colorSpace = THREE.SRGBColorSpace;
@@ -1000,14 +848,11 @@ const Sky = {
     this.draw(State.timeOfDay);
     return this.texture;
   },
-
   _lerpHex(a, b, f) {
-    const ca = new THREE.Color(a);
-    const cb = new THREE.Color(b);
+    const ca = new THREE.Color(a), cb = new THREE.Color(b);
     ca.lerp(cb, f);
     return '#' + ca.getHexString();
   },
-
   _sample(t) {
     for (let i = 0; i < SKY_KEYS.length - 1; i++) {
       if (t >= SKY_KEYS[i].t && t <= SKY_KEYS[i + 1].t) {
@@ -1022,7 +867,6 @@ const Sky = {
     }
     return { top: SKY_KEYS[0].top, mid: SKY_KEYS[0].mid, bot: SKY_KEYS[0].bot };
   },
-
   draw(t) {
     if (!this.ctx) return;
     if (this.lastT >= 0 && Math.abs(t - this.lastT) < 0.0015) return;
@@ -1039,19 +883,13 @@ const Sky = {
   },
 };
 
-/* ═══════════════════════════════════════════════════════════════
-   LIGHTS – Tag/Nacht dynamisch
-   ═══════════════════════════════════════════════════════════════ */
 const Lights = {
   hemi: null, ambient: null, sun: null, rim: null, warm: null,
-
   init() {
     this.hemi = new THREE.HemisphereLight(0xffe2b8, 0x4a3550, 0.85);
     scene.add(this.hemi);
-
     this.ambient = new THREE.AmbientLight(0x584878, 0.32);
     scene.add(this.ambient);
-
     this.sun = new THREE.DirectionalLight(0xfff0d0, 2.0);
     this.sun.castShadow = true;
     this.sun.shadow.mapSize.set(2048, 2048);
@@ -1066,29 +904,23 @@ const Lights = {
     scene.add(this.sun);
     scene.add(this.sun.target);
     this.sun.target.position.set(0, 0, 0);
-
     this.rim = new THREE.DirectionalLight(0x88aaff, 0.5);
     this.rim.position.set(-24, 16, -24);
     scene.add(this.rim);
-
     this.warm = new THREE.PointLight(0xff8a3a, 20, 50, 2);
     this.warm.position.set(0, 5, 0);
     scene.add(this.warm);
-
     this.update(State.timeOfDay);
   },
-
   update(t) {
     const angle = (t - 0.25) * Math.PI * 2;
     const r = 48;
     this.sun.position.set(Math.cos(angle) * r, Math.sin(angle) * r, 12);
-
     const elev = Math.sin(angle);
     const day = Math.max(0, elev);
     const night = Math.max(0, -elev);
     const horizon = 1 - Math.abs(elev);
 
-    // Sun color
     const dayC = new THREE.Color(0xfff0d0);
     const dawnC = new THREE.Color(0xff9550);
     const nightC = new THREE.Color(0x2a3a6a);
@@ -1099,19 +931,12 @@ const Lights = {
     this.sun.color.copy(sunC);
     this.sun.intensity = day * 2.2 + horizon * 0.35;
 
-    // Hemisphere
     this.hemi.intensity = 0.28 + day * 0.72;
-    const hemiSky = new THREE.Color(0xffe2b8).lerp(new THREE.Color(0x2a2a4a), night);
-    this.hemi.color.copy(hemiSky);
-
-    // Ambient + rim
+    this.hemi.color.copy(new THREE.Color(0xffe2b8).lerp(new THREE.Color(0x2a2a4a), night));
     this.ambient.intensity = 0.20 + night * 0.32;
     this.rim.intensity = 0.38 + night * 0.35;
-
-    // Warm central glow (stärker nachts)
     this.warm.intensity = 8 + night * 24;
 
-    // Fog color
     const fogDay = new THREE.Color(0xd8b890);
     const fogDawn = new THREE.Color(0xc88a6a);
     const fogNight = new THREE.Color(0x14142a);
@@ -1119,90 +944,44 @@ const Lights = {
     if (elev > 0.4) fogC = fogDay.clone();
     else if (elev > 0) fogC = fogDawn.clone().lerp(fogDay, elev / 0.4);
     else fogC = fogDawn.clone().lerp(fogNight, Math.min(1, -elev / 0.35));
-    scene.fog.color.copy(fogC);
-
-    // Fog density: dust storm increases it
-    const baseDensity = CONFIG.fogDensity;
-    const targetDensity = State.dustStormActive ? baseDensity * 4.5 : baseDensity;
-    scene.fog.density += (targetDensity - scene.fog.density) * 0.1;
-
-    // Track nightFactor for other systems
+    if (scene.fog) {
+      scene.fog.color.copy(fogC);
+      const base = CONFIG.fogDensity;
+      const target = State.dustStormActive ? base * 4.5 : base;
+      scene.fog.density += (target - scene.fog.density) * 0.1;
+    }
     State.nightFactor = night;
   },
 };
 
-/* ═══════════════════════════════════════════════════════════════
-   MATERIALS
-   ═══════════════════════════════════════════════════════════════ */
 const Materials = {};
-
 function setupMaterials() {
-  Materials.rust = new THREE.MeshStandardMaterial({
-    color: 0x8a5230, roughness: 0.94, metalness: 0.06, envMapIntensity: 0.4,
-  });
-  Materials.rustDark = new THREE.MeshStandardMaterial({
-    color: 0x5a3420, roughness: 0.96, metalness: 0.04, envMapIntensity: 0.3,
-  });
-  Materials.rustFlat = new THREE.MeshStandardMaterial({
-    color: 0x7a4428, roughness: 0.97, metalness: 0.05, envMapIntensity: 0.3, flatShading: true,
-  });
-  Materials.copper = new THREE.MeshStandardMaterial({
-    color: 0xd88a44, roughness: 0.26, metalness: 0.88, envMapIntensity: 1.4,
-  });
-  Materials.copperBright = new THREE.MeshStandardMaterial({
-    color: 0xf0a060, roughness: 0.18, metalness: 0.95, envMapIntensity: 1.6,
-  });
-  Materials.copperDark = new THREE.MeshStandardMaterial({
-    color: 0x9a5a2a, roughness: 0.42, metalness: 0.72, envMapIntensity: 1.0,
-  });
-  Materials.ground = new THREE.MeshStandardMaterial({
-    color: 0x3a2a24, roughness: 0.98, metalness: 0.02, envMapIntensity: 0.25,
-  });
-  Materials.platform = new THREE.MeshStandardMaterial({
-    color: 0x4a3a30, roughness: 0.9, metalness: 0.1, envMapIntensity: 0.4,
-  });
-  Materials.platformEdge = new THREE.MeshStandardMaterial({
-    color: 0x2a1a12, roughness: 0.85, metalness: 0.25, envMapIntensity: 0.5,
-  });
-  Materials.hole = new THREE.MeshStandardMaterial({
-    color: 0x0a0508, roughness: 1.0, metalness: 0.0,
-  });
-  Materials.engineCore = new THREE.MeshStandardMaterial({
-    color: 0xffb060, roughness: 0.18, metalness: 0.55,
-    emissive: 0xff6a1a, emissiveIntensity: 1.8,
-  });
-  Materials.engineGlow = new THREE.MeshBasicMaterial({
-    color: 0xffb060, transparent: true, opacity: 0.18, depthWrite: false,
-    blending: THREE.AdditiveBlending,
-  });
+  Materials.rust = new THREE.MeshStandardMaterial({ color: 0x8a5230, roughness: 0.94, metalness: 0.06, envMapIntensity: 0.4 });
+  Materials.rustDark = new THREE.MeshStandardMaterial({ color: 0x5a3420, roughness: 0.96, metalness: 0.04, envMapIntensity: 0.3 });
+  Materials.rustFlat = new THREE.MeshStandardMaterial({ color: 0x7a4428, roughness: 0.97, metalness: 0.05, envMapIntensity: 0.3, flatShading: true });
+  Materials.copper = new THREE.MeshStandardMaterial({ color: 0xd88a44, roughness: 0.26, metalness: 0.88, envMapIntensity: 1.4 });
+  Materials.copperBright = new THREE.MeshStandardMaterial({ color: 0xf0a060, roughness: 0.18, metalness: 0.95, envMapIntensity: 1.6 });
+  Materials.copperDark = new THREE.MeshStandardMaterial({ color: 0x9a5a2a, roughness: 0.42, metalness: 0.72, envMapIntensity: 1.0 });
+  Materials.ground = new THREE.MeshStandardMaterial({ color: 0x3a2a24, roughness: 0.98, metalness: 0.02, envMapIntensity: 0.25 });
+  Materials.platform = new THREE.MeshStandardMaterial({ color: 0x4a3a30, roughness: 0.9, metalness: 0.1, envMapIntensity: 0.4 });
+  Materials.platformEdge = new THREE.MeshStandardMaterial({ color: 0x2a1a12, roughness: 0.85, metalness: 0.25, envMapIntensity: 0.5 });
+  Materials.hole = new THREE.MeshStandardMaterial({ color: 0x0a0508, roughness: 1.0, metalness: 0.0 });
+  Materials.engineCore = new THREE.MeshStandardMaterial({ color: 0xffb060, roughness: 0.18, metalness: 0.55, emissive: 0xff6a1a, emissiveIntensity: 1.8 });
+  Materials.engineGlow = new THREE.MeshBasicMaterial({ color: 0xffb060, transparent: true, opacity: 0.18, depthWrite: false, blending: THREE.AdditiveBlending });
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   UTILITIES
-   ═══════════════════════════════════════════════════════════════ */
 function lerpAngle(a, b, t) {
   let d = b - a;
   while (d > Math.PI) d -= Math.PI * 2;
   while (d < -Math.PI) d += Math.PI * 2;
   return a + d * t;
 }
-
 function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
 
-/* ═══════════════════════════════════════════════════════════════
-   SPARKS – Instanced-ähnliches Partikelsystem via Points
-   ═══════════════════════════════════════════════════════════════ */
 const Sparks = {
-  points: null,
-  positions: null,
-  velocities: null,
-  lifetimes: null,
-  maxLife: null,
-  count: 300,
-  cursor: 0,
-  colorAttr: null,
-  colors: null,
-
+  points: null, positions: null, velocities: null,
+  lifetimes: null, maxLife: null, count: 300,
+  cursor: 0, colors: null,
   init() {
     const geo = new THREE.BufferGeometry();
     this.positions = new Float32Array(this.count * 3);
@@ -1210,28 +989,23 @@ const Sparks = {
     this.lifetimes = new Float32Array(this.count);
     this.maxLife = new Float32Array(this.count);
     this.colors = new Float32Array(this.count * 3);
-
     for (let i = 0; i < this.count; i++) {
       this.positions[i * 3 + 1] = -100;
       this.colors[i * 3] = 1.0;
       this.colors[i * 3 + 1] = 0.75;
       this.colors[i * 3 + 2] = 0.35;
     }
-
     geo.setAttribute('position', new THREE.BufferAttribute(this.positions, 3));
     geo.setAttribute('color', new THREE.BufferAttribute(this.colors, 3));
-
     const mat = new THREE.PointsMaterial({
       size: 0.18, sizeAttenuation: true, vertexColors: true,
       transparent: true, opacity: 0.95, depthWrite: false,
       blending: THREE.AdditiveBlending,
     });
-
     this.points = new THREE.Points(geo, mat);
     this.points.frustumCulled = false;
     scene.add(this.points);
   },
-
   emit(x, y, z, count, colorHex) {
     const c = new THREE.Color(colorHex || 0xffcc66);
     for (let i = 0; i < count; i++) {
@@ -1252,7 +1026,6 @@ const Sparks = {
       this.colors[idx * 3 + 2] = c.b;
     }
   },
-
   update(dt) {
     if (!this.points) return;
     for (let i = 0; i < this.count; i++) {
@@ -1266,8 +1039,6 @@ const Sparks = {
       this.positions[i * 3 + 1] += this.velocities[i * 3 + 1] * dt;
       this.positions[i * 3 + 2] += this.velocities[i * 3 + 2] * dt;
       this.velocities[i * 3 + 1] -= 9.8 * dt;
-      // Fade color toward dark
-      const f = this.lifetimes[i] / this.maxLife[i];
       this.colors[i * 3] *= 0.98;
       this.colors[i * 3 + 1] *= 0.98;
       this.colors[i * 3 + 2] *= 0.98;
@@ -1277,24 +1048,18 @@ const Sparks = {
   },
 };
 
-/* ═══════════════════════════════════════════════════════════════
-   ZONES – Rost-Zonen mit InstancedMesh-Chunks
-   ═══════════════════════════════════════════════════════════════ */
 const Zones = {
-  list: [],
-  chunkMesh: null,
-  chunksDirty: false,
+  list: [], chunkMesh: null, chunksDirty: false,
+  _dummy: new THREE.Object3D(),
 
   init() {
     const cfg = CONFIG.zones;
     this.list.length = 0;
-
     for (let i = 0; i < cfg.count; i++) {
       const angle = (i / cfg.count) * Math.PI * 2 - Math.PI / 2;
       const cx = Math.cos(angle) * cfg.ringRadius;
       const cz = Math.sin(angle) * cfg.ringRadius;
 
-      // Kupfer-Basis (immer sichtbar, sauber)
       const copperMat = Materials.copper.clone();
       copperMat.color = new THREE.Color(0xd88a44);
       const copperDisc = new THREE.Mesh(
@@ -1305,7 +1070,6 @@ const Zones = {
       copperDisc.receiveShadow = true;
       scene.add(copperDisc);
 
-      // Äußerer Ring (Zierde)
       const ring = new THREE.Mesh(
         new THREE.TorusGeometry(cfg.zoneRadius + 0.5, 0.12, 12, 64),
         Materials.copperDark
@@ -1315,7 +1079,6 @@ const Zones = {
       ring.receiveShadow = true;
       scene.add(ring);
 
-      // Rost-Basis (transparent, wird mit Fortschritt ausgeblendet)
       const rustBaseMat = Materials.rust.clone();
       rustBaseMat.transparent = true;
       rustBaseMat.opacity = 1.0;
@@ -1325,10 +1088,8 @@ const Zones = {
         rustBaseMat
       );
       rustBase.position.set(cx, 0.14, cz);
-      rustBase.receiveShadow = false;
       scene.add(rustBase);
 
-      // Rost-Chunks (instanziert)
       const chunks = [];
       for (let j = 0; j < cfg.chunksPerZone; j++) {
         const rr = Math.sqrt(Math.random()) * cfg.zoneRadius * 0.92;
@@ -1351,14 +1112,10 @@ const Zones = {
       this.list.push({
         index: i, cx, cz,
         radius: cfg.zoneRadius,
-        copperDisc, ring, rustBase,
-        chunks,
-        progress: 0,
-        completed: false,
-        artifactIdx: i,
+        copperDisc, ring, rustBase, chunks,
+        progress: 0, completed: false,
       });
     }
-
     this.createInstances();
     this.applySaveProgress();
   },
@@ -1376,10 +1133,8 @@ const Zones = {
         z.rustBase.material.opacity = 0;
         for (const c of z.chunks) c.health = 0;
       } else if (p > 0) {
-        // approximate chunk health from progress (random distribution)
         for (const c of z.chunks) {
-          c.health = Math.max(0, 1 - p + (Math.random() - 0.5) * 0.3);
-          c.health = clamp(c.health, 0, 1);
+          c.health = clamp(1 - p + (Math.random() - 0.5) * 0.3, 0, 1);
         }
         z.rustBase.material.opacity = 1 - p;
       }
@@ -1390,27 +1145,20 @@ const Zones = {
   createInstances() {
     let total = 0;
     for (const z of this.list) total += z.chunks.length;
-
     const geo = new THREE.BoxGeometry(1, 1, 1);
     const mat = Materials.rustFlat.clone();
     const inst = new THREE.InstancedMesh(geo, mat, total);
     inst.castShadow = true;
     inst.receiveShadow = true;
     inst.frustumCulled = false;
-
     let idx = 0;
     for (const z of this.list) {
-      for (const c of z.chunks) {
-        c.instanceIndex = idx++;
-      }
+      for (const c of z.chunks) c.instanceIndex = idx++;
     }
-
     this.chunkMesh = inst;
     scene.add(inst);
     this.updateInstances();
   },
-
-  _dummy: new THREE.Object3D(),
 
   updateInstances() {
     if (!this.chunkMesh) return;
@@ -1435,9 +1183,7 @@ const Zones = {
   },
 
   scrubAt(x, z, radius, speed, dt) {
-    let affected = 0;
-    let brokeChunks = 0;
-
+    let affected = 0, brokeChunks = 0;
     for (const zone of this.list) {
       if (zone.completed) continue;
       const dx = x - zone.cx, dz = z - zone.cz;
@@ -1451,36 +1197,25 @@ const Zones = {
         const d = Math.sqrt(ddx * ddx + ddz * ddz);
         if (d < radius) {
           const falloff = 1 - (d / radius) * 0.55;
-          const before = c.health;
           c.health -= speed * falloff * dt;
           if (c.health <= 0) {
             c.health = 0;
             brokeChunks++;
-          }
-          affected++;
-          if (before > 0 && c.health <= 0) {
-            // Chunk ist gerade gebrochen
             Sparks.emit(c.x, c.y + 0.2, c.z, 4, 0xff9a4a);
           }
+          affected++;
         }
         if (c.health > 0) activeChunks++;
       }
-
-      // Progress aus chunk health
       zone.progress = 1 - (activeChunks / zone.chunks.length);
-
-      // Rost-Basis-Transparenz
       zone.rustBase.material.opacity = Math.max(0, 1 - zone.progress * 1.05);
 
       if (zone.progress >= 0.995 && !zone.completed) {
         zone.completed = true;
         zone.rustBase.visible = false;
-        if (typeof Zones.onComplete === 'function') {
-          Zones.onComplete(zone);
-        }
+        if (typeof Zones.onComplete === 'function') Zones.onComplete(zone);
       }
     }
-
     if (affected > 0) this.chunksDirty = true;
     return { affected, brokeChunks };
   },
@@ -1495,134 +1230,76 @@ const Zones = {
   },
 };
 
-/* ═══════════════════════════════════════════════════════════════
-   WORLD – Boden, Plattform, Schmelzofen, Hintergrund
-   ═══════════════════════════════════════════════════════════════ */
 const World = {
-  furnace: null,
-  furnaceCore: null,
-  furnaceLight: null,
+  furnace: null, furnaceCore: null, furnaceLight: null,
   backgroundGears: [],
-  centralPlatform: null,
-
   init() {
-    // Boden
-    const ground = new THREE.Mesh(
-      new THREE.CylinderGeometry(120, 120, 1.5, 80),
-      Materials.ground
-    );
+    const ground = new THREE.Mesh(new THREE.CylinderGeometry(120, 120, 1.5, 80), Materials.ground);
     ground.position.y = -0.75;
     ground.receiveShadow = true;
     scene.add(ground);
 
-    // Zentralplattform
-    const platform = new THREE.Mesh(
-      new THREE.CylinderGeometry(7.5, 8.0, 0.55, 64),
-      Materials.platform
-    );
+    const platform = new THREE.Mesh(new THREE.CylinderGeometry(7.5, 8.0, 0.55, 64), Materials.platform);
     platform.position.y = 0.275;
     platform.castShadow = true;
     platform.receiveShadow = true;
     scene.add(platform);
-    this.centralPlatform = platform;
 
-    // Plattform-Rand
-    const platRim = new THREE.Mesh(
-      new THREE.TorusGeometry(7.45, 0.14, 12, 72),
-      Materials.platformEdge
-    );
+    const platRim = new THREE.Mesh(new THREE.TorusGeometry(7.45, 0.14, 12, 72), Materials.platformEdge);
     platRim.rotation.x = Math.PI / 2;
     platRim.position.y = 0.55;
     platRim.castShadow = true;
     platRim.receiveShadow = true;
     scene.add(platRim);
 
-    // ── Schmelzofen (Deposit-Station) ──────────────────────
     const furnace = new THREE.Group();
-
-    const fBase = new THREE.Mesh(
-      new THREE.CylinderGeometry(2.5, 2.9, 1.0, 24),
-      Materials.rustDark
-    );
-    fBase.position.y = 0.5;
-    fBase.castShadow = true;
-    fBase.receiveShadow = true;
+    const fBase = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 2.9, 1.0, 24), Materials.rustDark);
+    fBase.position.y = 0.5; fBase.castShadow = true; fBase.receiveShadow = true;
     furnace.add(fBase);
-
-    const fBody = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.9, 2.3, 2.0, 24),
-      Materials.rust
-    );
-    fBody.position.y = 2.0;
-    fBody.castShadow = true;
-    fBody.receiveShadow = true;
+    const fBody = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 2.3, 2.0, 24), Materials.rust);
+    fBody.position.y = 2.0; fBody.castShadow = true; fBody.receiveShadow = true;
     furnace.add(fBody);
-
-    // Glühender Kern
-    const core = new THREE.Mesh(
-      new THREE.SphereGeometry(1.0, 24, 18),
-      Materials.engineCore
-    );
+    const core = new THREE.Mesh(new THREE.SphereGeometry(1.0, 24, 18), Materials.engineCore);
     core.position.y = 3.6;
     furnace.add(core);
     this.furnaceCore = core;
-
-    // Glow-Hülle
-    const glow = new THREE.Mesh(
-      new THREE.SphereGeometry(1.4, 24, 18),
-      Materials.engineGlow
-    );
+    const glow = new THREE.Mesh(new THREE.SphereGeometry(1.4, 24, 18), Materials.engineGlow);
     glow.position.y = 3.6;
     furnace.add(glow);
-
-    // 4 Stützpfeiler
     for (let i = 0; i < 4; i++) {
       const a = (i / 4) * Math.PI * 2 + Math.PI / 4;
-      const pillar = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.22, 0.28, 2.4, 10),
-        Materials.copperDark
-      );
+      const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.28, 2.4, 10), Materials.copperDark);
       pillar.position.set(Math.cos(a) * 1.6, 2.2, Math.sin(a) * 1.6);
-      pillar.castShadow = true;
-      pillar.receiveShadow = true;
+      pillar.castShadow = true; pillar.receiveShadow = true;
       furnace.add(pillar);
     }
-
-    // Punktlicht im Kern
     const coreLight = new THREE.PointLight(0xff8a3a, 18, 25, 2);
     coreLight.position.y = 3.6;
     furnace.add(coreLight);
     this.furnaceLight = coreLight;
-
     furnace.position.set(CONFIG.deposit.furnaceX, 0.55, CONFIG.deposit.furnaceZ);
     scene.add(furnace);
     this.furnace = furnace;
 
-    // ── Hintergrund-Zahnräder ──────────────────────────────
     const bgSpecs = [
-      { x: 40, z: -32, r: 9, teeth: 30, speed: 0.05, mat: Materials.rustDark },
-      { x: -46, z: -28, r: 11, teeth: 36, speed: -0.04, mat: Materials.rustDark },
-      { x: 12, z: -52, r: 13, teeth: 40, speed: 0.03, mat: Materials.rustDark },
-      { x: -20, z: 48, r: 10, teeth: 32, speed: -0.035, mat: Materials.rustDark },
-      { x: 52, z: 30, r: 8, teeth: 28, speed: 0.045, mat: Materials.rustDark },
+      { x: 40, z: -32, r: 9, teeth: 30, speed: 0.05 },
+      { x: -46, z: -28, r: 11, teeth: 36, speed: -0.04 },
+      { x: 12, z: -52, r: 13, teeth: 40, speed: 0.03 },
+      { x: -20, z: 48, r: 10, teeth: 32, speed: -0.035 },
+      { x: 52, z: 30, r: 8, teeth: 28, speed: 0.045 },
     ];
     for (const s of bgSpecs) {
-      const g = this._createGear(s.r, s.teeth, 1.2, s.mat);
+      const g = this._createGear(s.r, s.teeth, 1.2, Materials.rustDark);
       g.position.set(s.x, 1.0, s.z);
       scene.add(g);
       this.backgroundGears.push({ mesh: g, speed: s.speed });
     }
 
-    // ── Dekorative Rohre an der Plattform ──────────────────
     for (let i = 0; i < 6; i++) {
       const a = (i / 6) * Math.PI * 2;
-      const pipe = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.18, 0.18, 3.2, 10),
-        Materials.copperDark
-      );
+      const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 3.2, 10), Materials.copperDark);
       pipe.position.set(Math.cos(a) * 6.4, 1.6, Math.sin(a) * 6.4);
-      pipe.castShadow = true;
-      pipe.receiveShadow = true;
+      pipe.castShadow = true; pipe.receiveShadow = true;
       scene.add(pipe);
     }
   },
@@ -1633,229 +1310,126 @@ const World = {
     const toothW = radius * 0.14;
     const bodyR = radius - toothLen * 0.8;
     const toothCR = radius - toothLen * 0.5;
-
-    const disc = new THREE.Mesh(
-      new THREE.CylinderGeometry(bodyR, bodyR, thickness, Math.max(28, teeth * 2)),
-      material
-    );
-    disc.castShadow = true;
-    disc.receiveShadow = true;
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(bodyR, bodyR, thickness, Math.max(28, teeth * 2)), material);
+    disc.castShadow = true; disc.receiveShadow = true;
     group.add(disc);
-
     const toothGeo = new THREE.BoxGeometry(toothLen, thickness * 0.92, toothW);
     for (let i = 0; i < teeth; i++) {
       const a = (i / teeth) * Math.PI * 2;
       const t = new THREE.Mesh(toothGeo, material);
       t.position.set(Math.cos(a) * toothCR, 0, Math.sin(a) * toothCR);
       t.rotation.y = -a;
-      t.castShadow = true;
-      t.receiveShadow = true;
+      t.castShadow = true; t.receiveShadow = true;
       group.add(t);
     }
-
     const hubR = radius * 0.22;
-    const hub = new THREE.Mesh(
-      new THREE.CylinderGeometry(hubR, hubR, thickness * 1.15, 20),
-      material
-    );
-    hub.castShadow = true;
-    hub.receiveShadow = true;
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(hubR, hubR, thickness * 1.15, 20), material);
+    hub.castShadow = true; hub.receiveShadow = true;
     group.add(hub);
-
-    const hole = new THREE.Mesh(
-      new THREE.CylinderGeometry(hubR * 0.42, hubR * 0.42, thickness * 1.2, 16),
-      Materials.hole
-    );
+    const hole = new THREE.Mesh(new THREE.CylinderGeometry(hubR * 0.42, hubR * 0.42, thickness * 1.2, 16), Materials.hole);
     group.add(hole);
-
     return group;
   },
 
   update(dt, t) {
-    for (const g of this.backgroundGears) {
-      g.mesh.rotation.y += g.speed * dt;
-    }
+    for (const g of this.backgroundGears) g.mesh.rotation.y += g.speed * dt;
     if (this.furnaceCore) {
-      // Pulsierender Glow
-      const pulse = 1.6 + Math.sin(t * 2.2) * 0.3 + (State.nightFactor || 0) * 1.4;
-      Materials.engineCore.emissiveIntensity = pulse;
+      Materials.engineCore.emissiveIntensity = 1.6 + Math.sin(t * 2.2) * 0.3 + (State.nightFactor || 0) * 1.4;
       if (this.furnaceLight) {
         this.furnaceLight.intensity = 14 + (State.nightFactor || 0) * 20 + Math.sin(t * 2.2) * 3;
       }
     }
   },
+
+  startHeartbeat() {
+    const core = new THREE.Mesh(new THREE.SphereGeometry(1.6, 24, 18), Materials.engineCore);
+    core.position.set(0, 6, 0);
+    scene.add(core);
+    const glow = new THREE.Mesh(new THREE.SphereGeometry(2.4, 20, 16), Materials.engineGlow);
+    glow.position.set(0, 6, 0);
+    scene.add(glow);
+    for (let i = 0; i < 4; i++) {
+      const a = (i / 4) * Math.PI * 2;
+      const gear = World._createGear(2.2, 16, 0.6, Materials.copperBright);
+      gear.position.set(Math.cos(a) * 3.5, 6, Math.sin(a) * 3.5);
+      gear.rotation.x = Math.PI / 2;
+      scene.add(gear);
+      World.backgroundGears.push({ mesh: gear, speed: 0.6 * (i % 2 === 0 ? 1 : -1) });
+    }
+    const light = new THREE.PointLight(0xffaa44, 60, 80, 2);
+    light.position.set(0, 6, 0);
+    scene.add(light);
+    collectArtifact(15);
+  },
 };
 
-/* ═══════════════════════════════════════════════════════════════
-   TOOL MODELS – visuelle Fabrik (Stats kommen in TEIL 2/3)
-   ═══════════════════════════════════════════════════════════════ */
 function createToolModel(toolId) {
   const group = new THREE.Group();
-
   switch (toolId) {
     case 'brush': {
-      const handle = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.08, 0.08, 0.85, 8),
-        Materials.rustDark
-      );
-      handle.rotation.z = Math.PI / 2;
-      handle.position.x = -0.42;
-      group.add(handle);
-
-      const head = new THREE.Mesh(
-        new THREE.BoxGeometry(0.55, 0.16, 0.32),
-        Materials.rust
-      );
-      head.position.x = 0.18;
-      group.add(head);
-
-      const bristles = new THREE.Mesh(
-        new THREE.BoxGeometry(0.08, 0.18, 0.34),
-        Materials.copperDark
-      );
-      bristles.position.x = 0.5;
-      group.add(bristles);
+      const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.85, 8), Materials.rustDark);
+      handle.rotation.z = Math.PI / 2; handle.position.x = -0.42; group.add(handle);
+      const head = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.16, 0.32), Materials.rust);
+      head.position.x = 0.18; group.add(head);
+      const bristles = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.18, 0.34), Materials.copperDark);
+      bristles.position.x = 0.5; group.add(bristles);
       break;
     }
-
     case 'widebrush': {
-      const handle = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.1, 0.1, 1.05, 8),
-        Materials.rustDark
-      );
-      handle.rotation.z = Math.PI / 2;
-      handle.position.x = -0.52;
-      group.add(handle);
-
-      const head = new THREE.Mesh(
-        new THREE.BoxGeometry(0.95, 0.2, 0.42),
-        Materials.rust
-      );
-      head.position.x = 0.28;
-      group.add(head);
-
-      const bristles = new THREE.Mesh(
-        new THREE.BoxGeometry(0.1, 0.22, 0.44),
-        Materials.copperDark
-      );
-      bristles.position.x = 0.8;
-      group.add(bristles);
+      const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 1.05, 8), Materials.rustDark);
+      handle.rotation.z = Math.PI / 2; handle.position.x = -0.52; group.add(handle);
+      const head = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.2, 0.42), Materials.rust);
+      head.position.x = 0.28; group.add(head);
+      const bristles = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.22, 0.44), Materials.copperDark);
+      bristles.position.x = 0.8; group.add(bristles);
       break;
     }
-
     case 'sander': {
-      const body = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.42, 0.42, 0.35, 16),
-        Materials.copper
-      );
-      body.rotation.x = Math.PI / 2;
-      group.add(body);
-
-      const pad = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.55, 0.55, 0.12, 20),
-        Materials.rust
-      );
-      pad.rotation.x = Math.PI / 2;
-      pad.position.z = 0.24;
-      group.add(pad);
-
-      const grip = new THREE.Mesh(
-        new THREE.BoxGeometry(0.24, 0.32, 0.5),
-        Materials.rustDark
-      );
-      grip.position.y = 0.28;
-      group.add(grip);
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.35, 16), Materials.copper);
+      body.rotation.x = Math.PI / 2; group.add(body);
+      const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.12, 20), Materials.rust);
+      pad.rotation.x = Math.PI / 2; pad.position.z = 0.24; group.add(pad);
+      const grip = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.32, 0.5), Materials.rustDark);
+      grip.position.y = 0.28; group.add(grip);
       break;
     }
-
     case 'sandblaster': {
-      const nozzle = new THREE.Mesh(
-        new THREE.ConeGeometry(0.34, 0.95, 12),
-        Materials.copperDark
-      );
-      nozzle.rotation.z = Math.PI / 2;
-      nozzle.position.x = 0.5;
-      group.add(nozzle);
-
-      const tank = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.4, 0.4, 0.7, 14),
-        Materials.copper
-      );
-      tank.rotation.z = Math.PI / 2;
-      tank.position.x = -0.35;
-      group.add(tank);
-
-      const gauge = new THREE.Mesh(
-        new THREE.SphereGeometry(0.14, 12, 10),
-        Materials.engineCore
-      );
-      gauge.position.set(-0.35, 0.35, 0);
-      group.add(gauge);
+      const nozzle = new THREE.Mesh(new THREE.ConeGeometry(0.34, 0.95, 12), Materials.copperDark);
+      nozzle.rotation.z = Math.PI / 2; nozzle.position.x = 0.5; group.add(nozzle);
+      const tank = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.7, 14), Materials.copper);
+      tank.rotation.z = Math.PI / 2; tank.position.x = -0.35; group.add(tank);
+      const gauge = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), Materials.engineCore);
+      gauge.position.set(-0.35, 0.35, 0); group.add(gauge);
       break;
     }
-
     case 'laser': {
-      const emitter = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.24, 0.24, 0.95, 14),
-        Materials.copperDark
-      );
-      emitter.rotation.z = Math.PI / 2;
-      group.add(emitter);
-
-      const lens = new THREE.Mesh(
-        new THREE.SphereGeometry(0.3, 18, 14),
-        Materials.engineCore
-      );
-      lens.position.x = 0.6;
-      group.add(lens);
-
-      // 3 kleine Fokus-Ringe
+      const emitter = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.95, 14), Materials.copperDark);
+      emitter.rotation.z = Math.PI / 2; group.add(emitter);
+      const lens = new THREE.Mesh(new THREE.SphereGeometry(0.3, 18, 14), Materials.engineCore);
+      lens.position.x = 0.6; group.add(lens);
       for (let i = 0; i < 3; i++) {
-        const ring = new THREE.Mesh(
-          new THREE.TorusGeometry(0.32 + i * 0.1, 0.04, 8, 20),
-          Materials.copper
-        );
-        ring.rotation.y = Math.PI / 2;
-        ring.position.x = 0.35 + i * 0.16;
-        group.add(ring);
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.32 + i * 0.1, 0.04, 8, 20), Materials.copper);
+        ring.rotation.y = Math.PI / 2; ring.position.x = 0.35 + i * 0.16; group.add(ring);
       }
       break;
     }
-
     case 'nanodrones': {
-      const core = new THREE.Mesh(
-        new THREE.SphereGeometry(0.22, 14, 12),
-        Materials.copper
-      );
+      const core = new THREE.Mesh(new THREE.SphereGeometry(0.22, 14, 12), Materials.copper);
       group.add(core);
-
       for (let i = 0; i < 3; i++) {
         const a = (i / 3) * Math.PI * 2;
-        const drone = new THREE.Mesh(
-          new THREE.SphereGeometry(0.16, 12, 10),
-          Materials.engineCore
-        );
+        const drone = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 10), Materials.engineCore);
         drone.position.set(Math.cos(a) * 0.55, Math.sin(a) * 0.3, Math.sin(a) * 0.55);
         group.add(drone);
-
-        const ring = new THREE.Mesh(
-          new THREE.TorusGeometry(0.28, 0.04, 8, 16),
-          Materials.copperDark
-        );
-        ring.position.copy(drone.position);
-        ring.rotation.x = Math.PI / 2;
-        group.add(ring);
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.04, 8, 16), Materials.copperDark);
+        ring.position.copy(drone.position); ring.rotation.x = Math.PI / 2; group.add(ring);
       }
       break;
     }
   }
-
   return group;
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   ARTIFACT MODELS – prozedurale 3D-Objekte für freigelegte Funde
-   ═══════════════════════════════════════════════════════════════ */
 function createArtifactModel(index) {
   const shapes = [
     () => new THREE.TorusGeometry(0.55, 0.18, 12, 24),
@@ -1868,47 +1442,26 @@ function createArtifactModel(index) {
     () => new THREE.TorusKnotGeometry(0.4, 0.13, 64, 12),
   ];
   const colors = [0xffcc44, 0x66ddff, 0x44ff88, 0xff66aa, 0xaa66ff, 0xffaa44, 0x66ffdd, 0xff8844];
-
-  const colorIdx = index % colors.length;
-  const geo = shapes[colorIdx]();
+  const ci = index % colors.length;
+  const geo = shapes[ci]();
   const mat = new THREE.MeshStandardMaterial({
-    color: colors[colorIdx],
-    emissive: colors[colorIdx],
-    emissiveIntensity: 1.4,
-    roughness: 0.22,
-    metalness: 0.85,
-    envMapIntensity: 1.4,
+    color: colors[ci], emissive: colors[ci], emissiveIntensity: 1.4,
+    roughness: 0.22, metalness: 0.85, envMapIntensity: 1.4,
   });
   const mesh = new THREE.Mesh(geo, mat);
-
-  // Glow-Sprite
-  const glowGeo = new THREE.SphereGeometry(0.95, 16, 12);
   const glowMat = new THREE.MeshBasicMaterial({
-    color: colors[colorIdx],
-    transparent: true,
-    opacity: 0.22,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
+    color: colors[ci], transparent: true, opacity: 0.22,
+    depthWrite: false, blending: THREE.AdditiveBlending,
   });
-  const glow = new THREE.Mesh(glowGeo, glowMat);
-  mesh.add(glow);
-
+  mesh.add(new THREE.Mesh(new THREE.SphereGeometry(0.95, 16, 12), glowMat));
   return mesh;
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   PLAYER – Position, Kamera-Ziel
-   ═══════════════════════════════════════════════════════════════ */
 const Player = {
   pos: new THREE.Vector3(CONFIG.player.startX, 0, CONFIG.player.startZ),
-  vel: new THREE.Vector2(0, 0),
   toolModel: null,
-  toolModelTarget: new THREE.Vector3(0, 0, 0),
 };
 
-/* ═══════════════════════════════════════════════════════════════
-   RAYCAST-HELFER
-   ═══════════════════════════════════════════════════════════════ */
 const _raycaster = new THREE.Raycaster();
 const _groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 const _pointerNDC = new THREE.Vector2();
@@ -1927,135 +1480,43 @@ function raycastGround(ndcX, ndcY) {
   return false;
 }
 
-// === TEIL 1/3 ENDE ===
-// === TEIL 2/3 START ===
-
-/* ═══════════════════════════════════════════════════════════════
-   TOOLS – Werkzeug-Leiter (Stats)
-   ═══════════════════════════════════════════════════════════════ */
 const Tools = [
-  {
-    id: 'brush', name: 'Hand Brush', icon: '🪥',
-    cost: 0, scrubSpeed: 1.0, radius: 1.2,
-    desc: 'Eine treue Handbürste. Langsam, aber ehrlich.',
-  },
-  {
-    id: 'widebrush', name: 'Wide Brush', icon: '🧹',
-    cost: 80, scrubSpeed: 1.6, radius: 1.8,
-    desc: 'Breiter, schneller, besser.',
-  },
-  {
-    id: 'sander', name: 'Sander', icon: '⚙️',
-    cost: 400, scrubSpeed: 3.0, radius: 2.4,
-    desc: 'Ein rotierender Schleifteller für hartnäckigen Rost.',
-  },
-  {
-    id: 'sandblaster', name: 'Sandblaster', icon: '💨',
-    cost: 2000, scrubSpeed: 6.0, radius: 3.2,
-    desc: 'Hochdruck-Sandstrahl. Rost hat keine Chance.',
-  },
-  {
-    id: 'laser', name: 'Laser Scrubber', icon: '🔦',
-    cost: 10000, scrubSpeed: 12.0, radius: 4.2,
-    desc: 'Ein präziser Laser verdampft Rost in Sekunden.',
-  },
-  {
-    id: 'nanodrones', name: 'Nano Drones', icon: '🛸',
-    cost: 50000, scrubSpeed: 28.0, radius: 6.0,
-    desc: 'Autonome Drohnenschwärme reinigen alles.',
-  },
+  { id: 'brush', name: 'Hand Brush', icon: '🪥', cost: 0, scrubSpeed: 1.0, radius: 1.2, desc: 'Eine treue Handbürste. Langsam, aber ehrlich.' },
+  { id: 'widebrush', name: 'Wide Brush', icon: '🧹', cost: 80, scrubSpeed: 1.6, radius: 1.8, desc: 'Breiter, schneller, besser.' },
+  { id: 'sander', name: 'Sander', icon: '⚙️', cost: 400, scrubSpeed: 3.0, radius: 2.4, desc: 'Ein rotierender Schleifteller für hartnäckigen Rost.' },
+  { id: 'sandblaster', name: 'Sandblaster', icon: '💨', cost: 2000, scrubSpeed: 6.0, radius: 3.2, desc: 'Hochdruck-Sandstrahl. Rost hat keine Chance.' },
+  { id: 'laser', name: 'Laser Scrubber', icon: '🔦', cost: 10000, scrubSpeed: 12.0, radius: 4.2, desc: 'Ein präziser Laser verdampft Rost in Sekunden.' },
+  { id: 'nanodrones', name: 'Nano Drones', icon: '🛸', cost: 50000, scrubSpeed: 28.0, radius: 6.0, desc: 'Autonome Drohnenschwärme reinigen alles.' },
 ];
 
-/* ═══════════════════════════════════════════════════════════════
-   ARTIFACTS – 16 insgesamt (12 Zonen + 2 Bosse + 2 Specials)
-   ═══════════════════════════════════════════════════════════════ */
 const Artifacts = [
-  { id: 'a0', name: 'Rost-Kristall', icon: '💎', desc: '+5% Scrub Speed',
-    effect: { scrubSpeedMult: 1.05 }, source: 'zone', zoneIdx: 0 },
-  { id: 'a1', name: 'Kupferzahn', icon: '⚙️', desc: '+10% Scrap Value',
-    effect: { scrapMult: 1.10 }, source: 'zone', zoneIdx: 1 },
-  { id: 'a2', name: 'Uhrwerk-Feder', icon: '🌀', desc: '+8% Scrub Radius',
-    effect: { radiusMult: 1.08 }, source: 'zone', zoneIdx: 2 },
-  { id: 'a3', name: 'Schmelzofen-Siegel', icon: '🔥', desc: '+25 Bucket Capacity',
-    effect: { bucketBonus: 25 }, source: 'zone', zoneIdx: 3 },
-  { id: 'a4', name: 'Dampfventil', icon: '💨', desc: '-15% Recall Cooldown',
-    effect: { recallCdMult: 0.85 }, source: 'zone', zoneIdx: 4 },
-  { id: 'a5', name: 'Zahnrad-Splitter', icon: '🔩', desc: '+12% Scrub Speed',
-    effect: { scrubSpeedMult: 1.12 }, source: 'zone', zoneIdx: 5 },
-  { id: 'a6', name: 'Kolben-Kern', icon: '⚡', desc: '+15% Scrap Value',
-    effect: { scrapMult: 1.15 }, source: 'zone', zoneIdx: 6 },
-  { id: 'a7', name: 'Schmiede-Hammer', icon: '🔨', desc: '+10% Scrub Radius',
-    effect: { radiusMult: 1.10 }, source: 'zone', zoneIdx: 7 },
-  { id: 'a8', name: 'Rost-Desinfektor', icon: '🧪', desc: '+30 Bucket Capacity',
-    effect: { bucketBonus: 30 }, source: 'zone', zoneIdx: 8 },
-  { id: 'a9', name: 'Kupfer-Schmelze', icon: '🟠', desc: '-25% Recall Cooldown',
-    effect: { recallCdMult: 0.75 }, source: 'zone', zoneIdx: 9 },
-  { id: 'a10', name: 'Meister-Zahnrad', icon: '🛞', desc: '+20% Scrub Speed',
-    effect: { scrubSpeedMult: 1.20 }, source: 'zone', zoneIdx: 10 },
-  { id: 'a11', name: 'Herzschlag-Kern', icon: '💛', desc: '+25% Scrap Value',
-    effect: { scrapMult: 1.25 }, source: 'zone', zoneIdx: 11 },
-  { id: 'a12', name: 'Rost-Koloss-Fragment', icon: '👹', desc: '+50 Bucket Capacity',
-    effect: { bucketBonus: 50 }, source: 'boss', bossId: 'rust' },
-  { id: 'a13', name: 'Sturm-Koloss-Kern', icon: '🌪️', desc: '-50% Recall Cooldown',
-    effect: { recallCdMult: 0.50 }, source: 'boss', bossId: 'storm' },
-  { id: 'a14', name: 'Erster Funke', icon: '✨', desc: '+20% Scrub Speed',
-    effect: { scrubSpeedMult: 1.20 }, source: 'milestone' },
-  { id: 'a15', name: 'Mondschmied', icon: '🌙', desc: '+25% All Stats',
-    effect: { scrubSpeedMult: 1.25, scrapMult: 1.25, radiusMult: 1.25 }, source: 'special' },
+  { id: 'a0', name: 'Rost-Kristall', icon: '💎', desc: '+5% Scrub Speed', effect: { scrubSpeedMult: 1.05 }, source: 'zone', zoneIdx: 0 },
+  { id: 'a1', name: 'Kupferzahn', icon: '⚙️', desc: '+10% Scrap Value', effect: { scrapMult: 1.10 }, source: 'zone', zoneIdx: 1 },
+  { id: 'a2', name: 'Uhrwerk-Feder', icon: '🌀', desc: '+8% Scrub Radius', effect: { radiusMult: 1.08 }, source: 'zone', zoneIdx: 2 },
+  { id: 'a3', name: 'Schmelzofen-Siegel', icon: '🔥', desc: '+25 Bucket Capacity', effect: { bucketBonus: 25 }, source: 'zone', zoneIdx: 3 },
+  { id: 'a4', name: 'Dampfventil', icon: '💨', desc: '-15% Recall Cooldown', effect: { recallCdMult: 0.85 }, source: 'zone', zoneIdx: 4 },
+  { id: 'a5', name: 'Zahnrad-Splitter', icon: '🔩', desc: '+12% Scrub Speed', effect: { scrubSpeedMult: 1.12 }, source: 'zone', zoneIdx: 5 },
+  { id: 'a6', name: 'Kolben-Kern', icon: '⚡', desc: '+15% Scrap Value', effect: { scrapMult: 1.15 }, source: 'zone', zoneIdx: 6 },
+  { id: 'a7', name: 'Schmiede-Hammer', icon: '🔨', desc: '+10% Scrub Radius', effect: { radiusMult: 1.10 }, source: 'zone', zoneIdx: 7 },
+  { id: 'a8', name: 'Rost-Desinfektor', icon: '🧪', desc: '+30 Bucket Capacity', effect: { bucketBonus: 30 }, source: 'zone', zoneIdx: 8 },
+  { id: 'a9', name: 'Kupfer-Schmelze', icon: '🟠', desc: '-25% Recall Cooldown', effect: { recallCdMult: 0.75 }, source: 'zone', zoneIdx: 9 },
+  { id: 'a10', name: 'Meister-Zahnrad', icon: '🛞', desc: '+20% Scrub Speed', effect: { scrubSpeedMult: 1.20 }, source: 'zone', zoneIdx: 10 },
+  { id: 'a11', name: 'Herzschlag-Kern', icon: '💛', desc: '+25% Scrap Value', effect: { scrapMult: 1.25 }, source: 'zone', zoneIdx: 11 },
+  { id: 'a12', name: 'Rost-Koloss-Fragment', icon: '👹', desc: '+50 Bucket Capacity', effect: { bucketBonus: 50 }, source: 'boss' },
+  { id: 'a13', name: 'Sturm-Koloss-Kern', icon: '🌪️', desc: '-50% Recall Cooldown', effect: { recallCdMult: 0.50 }, source: 'boss' },
+  { id: 'a14', name: 'Erster Funke', icon: '✨', desc: '+20% Scrub Speed', effect: { scrubSpeedMult: 1.20 }, source: 'milestone' },
+  { id: 'a15', name: 'Mondschmied', icon: '🌙', desc: '+25% All Stats', effect: { scrubSpeedMult: 1.25, scrapMult: 1.25, radiusMult: 1.25 }, source: 'special' },
 ];
 
-/* ═══════════════════════════════════════════════════════════════
-   SHOP UPGRADES – permanente Verbesserungen
-   ═══════════════════════════════════════════════════════════════ */
 const ShopUpgrades = [
-  {
-    id: 'bucket', name: 'Bucket Capacity', icon: '🪣',
-    desc: 'Erhöht das Fassungsvermögen deines Eimers.',
-    costs: [100, 300, 750, 1800, 4500],
-    effects: [
-      { bucketBonus: 40 }, { bucketBonus: 40 }, { bucketBonus: 40 },
-      { bucketBonus: 40 }, { bucketBonus: 40 },
-    ],
-  },
-  {
-    id: 'scrap', name: 'Scrap Refinery', icon: '💎',
-    desc: 'Mehr Scrap pro abgegebener Ladung.',
-    costs: [150, 450, 1100, 2800, 6500],
-    effects: [
-      { scrapMult: 1.10 }, { scrapMult: 1.10 }, { scrapMult: 1.10 },
-      { scrapMult: 1.10 }, { scrapMult: 1.10 },
-    ],
-  },
-  {
-    id: 'scrub', name: 'Scrub Power', icon: '💪',
-    desc: 'Erhöht die Bürstengeschwindigkeit.',
-    costs: [200, 550, 1400, 3500, 8000],
-    effects: [
-      { scrubSpeedMult: 1.15 }, { scrubSpeedMult: 1.15 }, { scrubSpeedMult: 1.15 },
-      { scrubSpeedMult: 1.15 }, { scrubSpeedMult: 1.15 },
-    ],
-  },
-  {
-    id: 'recall', name: 'Recall Optimizer', icon: '🌀',
-    desc: 'Reduziert die Recall-Abklingzeit.',
-    costs: [120, 350, 850, 2000, 5000],
-    effects: [
-      { recallCdMult: 0.85 }, { recallCdMult: 0.85 }, { recallCdMult: 0.85 },
-      { recallCdMult: 0.85 }, { recallCdMult: 0.85 },
-    ],
-  },
+  { id: 'bucket', name: 'Bucket Capacity', icon: '🪣', desc: 'Erhöht das Fassungsvermögen deines Eimers.', costs: [100, 300, 750, 1800, 4500], effects: [{ bucketBonus: 40 }, { bucketBonus: 40 }, { bucketBonus: 40 }, { bucketBonus: 40 }, { bucketBonus: 40 }] },
+  { id: 'scrap', name: 'Scrap Refinery', icon: '💎', desc: 'Mehr Scrap pro abgegebener Ladung.', costs: [150, 450, 1100, 2800, 6500], effects: [{ scrapMult: 1.10 }, { scrapMult: 1.10 }, { scrapMult: 1.10 }, { scrapMult: 1.10 }, { scrapMult: 1.10 }] },
+  { id: 'scrub', name: 'Scrub Power', icon: '💪', desc: 'Erhöht die Bürstengeschwindigkeit.', costs: [200, 550, 1400, 3500, 8000], effects: [{ scrubSpeedMult: 1.15 }, { scrubSpeedMult: 1.15 }, { scrubSpeedMult: 1.15 }, { scrubSpeedMult: 1.15 }, { scrubSpeedMult: 1.15 }] },
+  { id: 'recall', name: 'Recall Optimizer', icon: '🌀', desc: 'Reduziert die Recall-Abklingzeit.', costs: [120, 350, 850, 2000, 5000], effects: [{ recallCdMult: 0.85 }, { recallCdMult: 0.85 }, { recallCdMult: 0.85 }, { recallCdMult: 0.85 }, { recallCdMult: 0.85 }] },
 ];
 
-/* ═══════════════════════════════════════════════════════════════
-   STATS-RECOMPUTE
-   ═══════════════════════════════════════════════════════════════ */
 function recomputeStats() {
-  let scrubMult = 1;
-  let scrapMult = 1;
-  let radiusMult = 1;
-  let recallCdMult = 1;
-  let bucketBonus = 0;
-
+  let scrubMult = 1, scrapMult = 1, radiusMult = 1, recallCdMult = 1, bucketBonus = 0;
   for (const art of Artifacts) {
     if (!State.artifacts.has(art.id)) continue;
     if (art.effect.scrubSpeedMult) scrubMult *= art.effect.scrubSpeedMult;
@@ -2064,8 +1525,7 @@ function recomputeStats() {
     if (art.effect.recallCdMult) recallCdMult *= art.effect.recallCdMult;
     if (art.effect.bucketBonus) bucketBonus += art.effect.bucketBonus;
   }
-
-  const shopData = State.save.shop || {};
+  const shopData = (State.save && State.save.shop) || {};
   for (const shop of ShopUpgrades) {
     const lvl = shopData[shop.id] || 0;
     for (let i = 0; i < lvl; i++) {
@@ -2077,26 +1537,17 @@ function recomputeStats() {
       if (e.bucketBonus) bucketBonus += e.bucketBonus;
     }
   }
-
   State.scrubSpeedMult = scrubMult;
   State.scrapMult = scrapMult;
   State.radiusMult = radiusMult;
   State.recallCdMult = recallCdMult;
   State.bucketMax = 100 + bucketBonus;
-
   if (State.bucket > State.bucketMax) State.bucket = State.bucketMax;
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   NOTIFICATIONS
-   ═══════════════════════════════════════════════════════════════ */
 const Notifications = {
   container: null,
-
-  init() {
-    this.container = document.getElementById('notification-area');
-  },
-
+  init() { this.container = document.getElementById('notification-area'); },
   show(text, type = 'info', duration = 3200) {
     if (!this.container) return;
     const el = document.createElement('div');
@@ -2111,53 +1562,32 @@ const Notifications = {
   },
 };
 
-/* ═══════════════════════════════════════════════════════════════
-   INPUT – PC + Touch
-   ═══════════════════════════════════════════════════════════════ */
 const Input = {
-  keys: {},
-  mouseDown: false,
-  rightDown: false,
-  lastMouseX: 0,
-  lastMouseY: 0,
-  joyActive: false,
-  joyId: null,
-  joyOrigin: { x: 0, y: 0 },
-  joyVec: { x: 0, y: 0 },
-  scrubTouchId: null,
-  scrubTouchPos: { x: 0, y: 0 },
+  keys: {}, mouseDown: false, rightDown: false,
+  lastMouseX: 0, lastMouseY: 0,
+  joyActive: false, joyId: null,
+  joyOrigin: { x: 0, y: 0 }, joyVec: { x: 0, y: 0 },
+  scrubTouchId: null, scrubTouchPos: { x: 0, y: 0 },
 
   init() {
     const canvas = renderer.domElement;
 
     canvas.addEventListener('mousedown', (e) => {
       if (!State.started) return;
-      if (e.button === 0) {
-        this.mouseDown = true;
-        State.scrubbing = true;
-      } else if (e.button === 2) {
-        this.rightDown = true;
-        this.lastMouseX = e.clientX;
-        this.lastMouseY = e.clientY;
-      }
+      if (e.button === 0) { this.mouseDown = true; State.scrubbing = true; }
+      else if (e.button === 2) { this.rightDown = true; this.lastMouseX = e.clientX; this.lastMouseY = e.clientY; }
     });
 
     canvas.addEventListener('mouseup', (e) => {
-      if (e.button === 0) {
-        this.mouseDown = false;
-        State.scrubbing = false;
-        Audio.stopScrub();
-      } else if (e.button === 2) {
-        this.rightDown = false;
-      }
+      if (e.button === 0) { this.mouseDown = false; State.scrubbing = false; Audio.stopScrub(); }
+      else if (e.button === 2) { this.rightDown = false; }
     });
 
     canvas.addEventListener('mousemove', (e) => {
       if (this.rightDown) {
         const dx = e.clientX - this.lastMouseX;
         State.camAngleTarget -= dx * 0.006;
-        this.lastMouseX = e.clientX;
-        this.lastMouseY = e.clientY;
+        this.lastMouseX = e.clientX; this.lastMouseY = e.clientY;
       }
       if (State.started) {
         const rect = canvas.getBoundingClientRect();
@@ -2175,8 +1605,7 @@ const Input = {
       const rect = canvas.getBoundingClientRect();
       for (const t of e.changedTouches) {
         if (t.clientX < rect.left + rect.width * 0.45 && !this.joyActive) {
-          this.joyActive = true;
-          this.joyId = t.identifier;
+          this.joyActive = true; this.joyId = t.identifier;
           this.joyOrigin = { x: t.clientX, y: t.clientY };
           this.joyVec = { x: 0, y: 0 };
           const joy = document.getElementById('joystick');
@@ -2210,8 +1639,8 @@ const Input = {
           const nx = len > 0 ? (dx / len) * cl : 0;
           const ny = len > 0 ? (dy / len) * cl : 0;
           this.joyVec = { x: nx / maxR, y: ny / maxR };
-          const knob = document.getElementById('joystick-knob');
-          knob.style.transform = `translate(calc(-50% + ${nx}px), calc(-50% + ${ny}px))`;
+          document.getElementById('joystick-knob').style.transform =
+            `translate(calc(-50% + ${nx}px), calc(-50% + ${ny}px))`;
         } else if (t.identifier === this.scrubTouchId) {
           this.scrubTouchPos = { x: t.clientX, y: t.clientY };
           const ndcX = ((t.clientX - rect.left) / rect.width) * 2 - 1;
@@ -2224,14 +1653,10 @@ const Input = {
     const endTouch = (e) => {
       for (const t of e.changedTouches) {
         if (t.identifier === this.joyId) {
-          this.joyActive = false;
-          this.joyId = null;
-          this.joyVec = { x: 0, y: 0 };
+          this.joyActive = false; this.joyId = null; this.joyVec = { x: 0, y: 0 };
           document.getElementById('joystick').classList.remove('active');
         } else if (t.identifier === this.scrubTouchId) {
-          this.scrubTouchId = null;
-          State.scrubbing = false;
-          Audio.stopScrub();
+          this.scrubTouchId = null; State.scrubbing = false; Audio.stopScrub();
         }
       }
     };
@@ -2250,9 +1675,7 @@ const Input = {
         case 'Space': tryDeposit(); break;
       }
     });
-    window.addEventListener('keyup', (e) => {
-      this.keys[e.code] = false;
-    });
+    window.addEventListener('keyup', (e) => { this.keys[e.code] = false; });
   },
 
   getMoveVector() {
@@ -2261,41 +1684,30 @@ const Input = {
     if (this.keys['KeyS'] || this.keys['ArrowDown']) z += 1;
     if (this.keys['KeyA'] || this.keys['ArrowLeft']) x -= 1;
     if (this.keys['KeyD'] || this.keys['ArrowRight']) x += 1;
-    if (this.joyActive) {
-      x += this.joyVec.x;
-      z += this.joyVec.y;
-    }
+    if (this.joyActive) { x += this.joyVec.x; z += this.joyVec.y; }
     const len = Math.hypot(x, z);
     if (len > 1) { x /= len; z /= len; }
     return { x, z };
   },
 };
 
-/* ═══════════════════════════════════════════════════════════════
-   MODALS
-   ═══════════════════════════════════════════════════════════════ */
 function openShop() {
   Audio.playClick();
   document.getElementById('modal-shop').classList.remove('hidden');
   renderShop();
 }
-
 function openArtifacts() {
   Audio.playClick();
   document.getElementById('modal-artifacts').classList.remove('hidden');
   renderArtifacts();
 }
-
 function closeAllModals() {
   document.getElementById('modal-shop').classList.add('hidden');
   document.getElementById('modal-artifacts').classList.add('hidden');
 }
-
 function setupModalHandlers() {
   document.querySelectorAll('.modal').forEach((modal) => {
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) modal.classList.add('hidden');
-    });
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
     modal.querySelectorAll('[data-close]').forEach((btn) => {
       btn.addEventListener('click', () => modal.classList.add('hidden'));
     });
@@ -2304,7 +1716,7 @@ function setupModalHandlers() {
 
 function renderShop() {
   const content = document.getElementById('shop-content');
-  const shopData = State.save.shop || {};
+  const shopData = (State.save && State.save.shop) || {};
   let html = '';
 
   const currentTool = Tools[State.toolIndex];
@@ -2323,8 +1735,7 @@ function renderShop() {
         <button class="shop-buy" data-buy="tool" data-cost="${nextTool.cost}" ${canAfford ? '' : 'disabled'}>
           ${nextTool.cost.toLocaleString('de-DE')} Scrap
         </button>
-      </div>
-    `;
+      </div>`;
   } else {
     html += `
       <div class="shop-item owned">
@@ -2334,8 +1745,7 @@ function renderShop() {
           <div class="shop-desc">Maximales Werkzeug erreicht.</div>
         </div>
         <button class="shop-buy owned-label" disabled>MAX</button>
-      </div>
-    `;
+      </div>`;
   }
 
   for (const shop of ShopUpgrades) {
@@ -2343,11 +1753,9 @@ function renderShop() {
     const maxed = lvl >= shop.costs.length;
     const nextCost = maxed ? 0 : shop.costs[lvl];
     const canAfford = !maxed && State.scrap >= nextCost;
-    const ownedClass = maxed ? 'owned' : '';
     const lvlText = maxed ? 'MAX' : `Level ${lvl} / ${shop.costs.length}`;
-
     html += `
-      <div class="shop-item ${ownedClass}">
+      <div class="shop-item ${maxed ? 'owned' : ''}">
         <div class="shop-icon">${shop.icon}</div>
         <div class="shop-info">
           <div class="shop-name">${shop.name}</div>
@@ -2358,10 +1766,8 @@ function renderShop() {
           ? `<button class="shop-buy owned-label" disabled>MAX</button>`
           : `<button class="shop-buy" data-buy="${shop.id}" data-cost="${nextCost}" ${canAfford ? '' : 'disabled'}>
                ${nextCost.toLocaleString('de-DE')} Scrap
-             </button>`
-        }
-      </div>
-    `;
+             </button>`}
+      </div>`;
   }
 
   content.innerHTML = html;
@@ -2404,7 +1810,6 @@ function renderShop() {
 function renderArtifacts() {
   const content = document.getElementById('artifacts-content');
   const collected = State.artifacts.size;
-
   let html = `<div class="artifact-progress">${collected} / ${Artifacts.length} Artefakte gesammelt</div>`;
   html += `<div class="artifact-grid">`;
   for (const art of Artifacts) {
@@ -2414,16 +1819,12 @@ function renderArtifacts() {
         <div class="artifact-icon">${art.icon}</div>
         <div class="artifact-name">${has ? art.name : '???'}</div>
         <div class="artifact-desc">${has ? art.desc : 'Noch nicht entdeckt.'}</div>
-      </div>
-    `;
+      </div>`;
   }
   html += `</div>`;
   content.innerHTML = html;
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   ARTEFAKT-EINSAMMELN
-   ═══════════════════════════════════════════════════════════════ */
 function collectArtifact(artifactIdx) {
   const art = Artifacts[artifactIdx];
   if (!art) return;
@@ -2450,20 +1851,14 @@ function collectArtifact(artifactIdx) {
     model.position.y = startY + dt * 1.8;
     model.rotation.y += 0.06;
     model.scale.setScalar(1 + Math.sin(dt * 4) * 0.1);
-    if (dt < 2.0) {
-      requestAnimationFrame(animFn);
-    } else {
-      scene.remove(model);
-    }
+    if (dt < 2.0) requestAnimationFrame(animFn);
+    else scene.remove(model);
   };
   requestAnimationFrame(animFn);
 
   Notifications.show(`💎 ${art.name} gefunden! ${art.desc}`, 'artifact', 4200);
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   ZONE-COMPLETION-CALLBACK
-   ═══════════════════════════════════════════════════════════════ */
 Zones.onComplete = (zone) => {
   State.save.zoneProgress[zone.index] = 1;
   State.save.zoneCompleted[zone.index] = true;
@@ -2471,7 +1866,6 @@ Zones.onComplete = (zone) => {
 
   Notifications.show(`✨ Zone ${zone.index + 1} komplett gereinigt!`, 'success');
   Audio.playArtifact();
-
   collectArtifact(zone.index);
 
   const bonus = 50 * (zone.index + 1);
@@ -2487,48 +1881,6 @@ Zones.onComplete = (zone) => {
   }
 };
 
-/* ═══════════════════════════════════════════════════════════════
-   WORLD HEARTBEAT (nach allen Zonen)
-   ═══════════════════════════════════════════════════════════════ */
-World.startHeartbeat = function () {
-  const core = new THREE.Mesh(
-    new THREE.SphereGeometry(1.6, 24, 18),
-    Materials.engineCore
-  );
-  core.position.set(0, 6, 0);
-  scene.add(core);
-
-  const glow = new THREE.Mesh(
-    new THREE.SphereGeometry(2.4, 20, 16),
-    Materials.engineGlow
-  );
-  glow.position.set(0, 6, 0);
-  scene.add(glow);
-
-  for (let i = 0; i < 4; i++) {
-    const a = (i / 4) * Math.PI * 2;
-    const gear = World._createGear(2.2, 16, 0.6, Materials.copperBright);
-    gear.position.set(Math.cos(a) * 3.5, 6, Math.sin(a) * 3.5);
-    gear.rotation.x = Math.PI / 2;
-    scene.add(gear);
-    World.backgroundGears.push({ mesh: gear, speed: 0.6 * (i % 2 === 0 ? 1 : -1) });
-  }
-
-  const light = new THREE.PointLight(0xffaa44, 60, 80, 2);
-  light.position.set(0, 6, 0);
-  scene.add(light);
-
-  State.heartbeatActive = true;
-  World._heartbeatCore = core;
-  World._heartbeatLight = light;
-
-  // Special-Artefakt (Mondschmied) bei kompletter Welt
-  collectArtifact(15);
-};
-
-/* ═══════════════════════════════════════════════════════════════
-   SCRUBBING
-   ═══════════════════════════════════════════════════════════════ */
 let _lastScrubSound = 0;
 let _lastScrubSpark = 0;
 
@@ -2537,7 +1889,6 @@ function updateScrubbing(dt) {
     if (State.scrubbing) Audio.stopScrub();
     return;
   }
-
   const tool = Tools[State.toolIndex];
   const radius = tool.radius * State.radiusMult;
   const speed = tool.scrubSpeed * State.scrubSpeedMult;
@@ -2575,9 +1926,6 @@ function updateScrubbing(dt) {
   }
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   DEPOSIT
-   ═══════════════════════════════════════════════════════════════ */
 let _lastDepositTime = 0;
 
 function tryDeposit() {
@@ -2611,9 +1959,6 @@ function autoDepositCheck() {
   }
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   RECALL
-   ═══════════════════════════════════════════════════════════════ */
 function tryRecall() {
   if (State.recallCooldown > 0) {
     Notifications.show(`Recall bereit in ${Math.ceil(State.recallCooldown)}s`, 'warning', 1800);
@@ -2626,9 +1971,6 @@ function tryRecall() {
   Notifications.show('🌀 Recall!', 'success', 1600);
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   KAMERA-TOGGLE
-   ═══════════════════════════════════════════════════════════════ */
 function toggleCamera() {
   State.camMode = State.camMode === 'tp' ? 'fp' : 'tp';
   Save.write();
@@ -2638,17 +1980,9 @@ function toggleCamera() {
   if (btn) btn.textContent = State.camMode === 'fp' ? '👁️' : '🎥';
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   BOSS
-   ═══════════════════════════════════════════════════════════════ */
 const Boss = {
-  mesh: null,
-  health: 0,
-  maxHealth: 0,
-  active: false,
-  type: 'rust',
-  pos: new THREE.Vector3(),
-  _core: null,
+  mesh: null, health: 0, maxHealth: 0, active: false, type: 'rust',
+  pos: new THREE.Vector3(), _core: null,
 
   spawn(type) {
     if (this.active) return;
@@ -2667,60 +2001,36 @@ const Boss = {
     const bodyMat = this.type === 'rust' ? Materials.rustDark : Materials.copperDark;
     const coreMat = this.type === 'rust'
       ? Materials.engineCore
-      : new THREE.MeshStandardMaterial({
-          color: 0x88ccff, emissive: 0x4488ff, emissiveIntensity: 2.0,
-          roughness: 0.2, metalness: 0.8,
-        });
+      : new THREE.MeshStandardMaterial({ color: 0x88ccff, emissive: 0x4488ff, emissiveIntensity: 2.0, roughness: 0.2, metalness: 0.8 });
 
-    const body = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(CONFIG.boss.radius, 1),
-      bodyMat
-    );
-    body.castShadow = true;
-    body.receiveShadow = true;
+    const body = new THREE.Mesh(new THREE.IcosahedronGeometry(CONFIG.boss.radius, 1), bodyMat);
+    body.castShadow = true; body.receiveShadow = true;
     this.mesh.add(body);
 
-    const core = new THREE.Mesh(
-      new THREE.SphereGeometry(CONFIG.boss.radius * 0.55, 16, 12),
-      coreMat
-    );
+    const core = new THREE.Mesh(new THREE.SphereGeometry(CONFIG.boss.radius * 0.55, 16, 12), coreMat);
     this.mesh.add(core);
     this._core = core;
 
     this.mesh.userData.rings = [];
     for (let i = 0; i < 3; i++) {
-      const ring = new THREE.Mesh(
-        new THREE.TorusGeometry(CONFIG.boss.radius * 1.2, 0.15, 8, 24),
-        Materials.copper
-      );
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(CONFIG.boss.radius * 1.2, 0.15, 8, 24), Materials.copper);
       ring.rotation.x = Math.PI / 2;
       ring.rotation.y = (i / 3) * Math.PI;
       this.mesh.add(ring);
       this.mesh.userData.rings.push(ring);
     }
-
     for (let i = 0; i < 4; i++) {
       const a = (i / 4) * Math.PI * 2;
-      const arm = new THREE.Mesh(
-        new THREE.BoxGeometry(0.4, 0.4, 1.4),
-        Materials.rust
-      );
-      arm.position.set(
-        Math.cos(a) * CONFIG.boss.radius * 1.3, 0,
-        Math.sin(a) * CONFIG.boss.radius * 1.3
-      );
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.4, 1.4), Materials.rust);
+      arm.position.set(Math.cos(a) * CONFIG.boss.radius * 1.3, 0, Math.sin(a) * CONFIG.boss.radius * 1.3);
       arm.lookAt(0, 0, 0);
       this.mesh.add(arm);
     }
 
     this.mesh.position.set(this.pos.x, 2.5, this.pos.z);
     scene.add(this.mesh);
-
     Audio.playBossAlert();
-    Notifications.show(
-      `⚠️ ${this.type === 'rust' ? 'Rost-Koloss' : 'Sturm-Koloss'} erscheint!`,
-      'danger', 3500
-    );
+    Notifications.show(`⚠️ ${this.type === 'rust' ? 'Rost-Koloss' : 'Sturm-Koloss'} erscheint!`, 'danger', 3500);
     updateBossBar();
   },
 
@@ -2738,64 +2048,39 @@ const Boss = {
     this.active = false;
     State.bossActive = false;
     Audio.playBossDefeat();
-    Notifications.show(
-      `🏆 ${this.type === 'rust' ? 'Rost-Koloss' : 'Sturm-Koloss'} besiegt!`,
-      'success', 4000
-    );
-
+    Notifications.show(`🏆 ${this.type === 'rust' ? 'Rost-Koloss' : 'Sturm-Koloss'} besiegt!`, 'success', 4000);
     for (let i = 0; i < 30; i++) {
-      Sparks.emit(
-        this.pos.x + (Math.random() - 0.5) * 3,
-        2 + Math.random() * 2,
-        this.pos.z + (Math.random() - 0.5) * 3,
-        2, 0xffaa44
-      );
+      Sparks.emit(this.pos.x + (Math.random() - 0.5) * 3, 2 + Math.random() * 2, this.pos.z + (Math.random() - 0.5) * 3, 2, 0xffaa44);
     }
-
     if (this.type === 'rust') collectArtifact(12);
     else collectArtifact(13);
-
     State.scrap += 500;
     Save.write();
     Notifications.show('+500 Scrap!', 'success', 2200);
-
-    if (this.mesh) {
-      scene.remove(this.mesh);
-      this.mesh = null;
-    }
+    if (this.mesh) { scene.remove(this.mesh); this.mesh = null; }
     State.bossNextSpawn = CONFIG.boss.interval;
     updateBossBar();
   },
 
   update(dt, t) {
     if (!this.active || !this.mesh) return;
-
-    const dir = new THREE.Vector3(
-      Player.pos.x - this.pos.x, 0, Player.pos.z - this.pos.z
-    );
+    const dir = new THREE.Vector3(Player.pos.x - this.pos.x, 0, Player.pos.z - this.pos.z);
     if (dir.length() > 4) {
       dir.normalize();
       this.pos.x += dir.x * 1.6 * dt;
       this.pos.z += dir.z * 1.6 * dt;
       this.mesh.position.set(this.pos.x, 2.5 + Math.sin(t * 2.5) * 0.4, this.pos.z);
     }
-
     this.mesh.rotation.y += dt * 0.6;
-
     if (this.mesh.userData.rings) {
       for (let i = 0; i < this.mesh.userData.rings.length; i++) {
         this.mesh.userData.rings[i].rotation.z += dt * (0.8 + i * 0.3);
       }
     }
-    if (this._core) {
-      this._core.scale.setScalar(1 + Math.sin(t * 4) * 0.08);
-    }
+    if (this._core) this._core.scale.setScalar(1 + Math.sin(t * 4) * 0.08);
 
     if (State.scrubbing && State.hasScrubTarget) {
-      const d = Math.hypot(
-        State.scrubPoint.x - this.pos.x,
-        State.scrubPoint.z - this.pos.z
-      );
+      const d = Math.hypot(State.scrubPoint.x - this.pos.x, State.scrubPoint.z - this.pos.z);
       if (d < CONFIG.boss.radius + 3) {
         const tool = Tools[State.toolIndex];
         const dmg = tool.scrubSpeed * State.scrubSpeedMult * dt * 1.5;
@@ -2810,18 +2095,12 @@ function updateBossBar() {
   const fill = document.getElementById('boss-fill');
   const name = document.getElementById('boss-name');
   if (!bar || !fill) return;
-  if (!Boss.active) {
-    bar.classList.remove('visible');
-    return;
-  }
+  if (!Boss.active) { bar.classList.remove('visible'); return; }
   bar.classList.add('visible');
   fill.style.width = `${Math.max(0, (Boss.health / Boss.maxHealth) * 100)}%`;
   if (name) name.textContent = Boss.type === 'rust' ? 'Rost-Koloss' : 'Sturm-Koloss';
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   DYNAMIC EVENTS
-   ═══════════════════════════════════════════════════════════════ */
 let _nextEventTimer = 40;
 
 function updateEvents(dt) {
@@ -2840,7 +2119,6 @@ function updateEvents(dt) {
       _nextEventTimer = 60 + Math.random() * 40;
     }
   }
-
   if (State.dustStormActive) {
     State.dustStormTimer -= dt;
     if (State.dustStormTimer <= 0) {
@@ -2848,7 +2126,6 @@ function updateEvents(dt) {
       Notifications.show('Die Luft klart sich auf.', 'info', 2200);
     }
   }
-
   if (State.powerSurgeActive) {
     State.powerSurgeTimer -= dt;
     if (State.powerSurgeTimer <= 0) {
@@ -2856,17 +2133,14 @@ function updateEvents(dt) {
       Notifications.show('Energie-Surge beendet.', 'info', 2200);
     }
   }
-
   if (!Boss.active) {
     State.bossNextSpawn -= dt;
     if (State.bossNextSpawn <= 0) Boss.spawn();
   }
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   MILESTONE
-   ═══════════════════════════════════════════════════════════════ */
 let _milestone1Done = false;
+
 function checkMilestones() {
   if (!_milestone1Done && State.scrap >= 1000) {
     _milestone1Done = true;
@@ -2874,9 +2148,6 @@ function checkMilestones() {
   }
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   HUD-UPDATE
-   ═══════════════════════════════════════════════════════════════ */
 function updateHUD() {
   const scrapEl = document.getElementById('hud-scrap');
   if (scrapEl) scrapEl.textContent = Math.floor(State.scrap).toLocaleString('de-DE');
@@ -2891,18 +2162,16 @@ function updateHUD() {
   }
 
   const toolEl = document.getElementById('hud-tool');
-  if (toolEl) {
-    const tool = Tools[State.toolIndex];
-    toolEl.textContent = `${tool.icon} ${tool.name}`;
-  }
+  if (toolEl) toolEl.textContent = `${Tools[State.toolIndex].icon} ${Tools[State.toolIndex].name}`;
 
   const zoneEl = document.getElementById('hud-zone-info');
   if (zoneEl && Zones.list.length > 0) {
     const nearest = Zones.getNearestZone(Player.pos.x, Player.pos.z);
     if (nearest.zone) {
       const z = nearest.zone;
-      if (z.completed) zoneEl.textContent = `Zone ${z.index + 1} · ✨ Gereinigt`;
-      else zoneEl.textContent = `Zone ${z.index + 1} · ${Math.floor(z.progress * 100)}%`;
+      zoneEl.textContent = z.completed
+        ? `Zone ${z.index + 1} · ✨ Gereinigt`
+        : `Zone ${z.index + 1} · ${Math.floor(z.progress * 100)}%`;
     }
   }
 
@@ -2910,10 +2179,8 @@ function updateHUD() {
   if (recallBtn) {
     if (State.recallCooldown > 0) {
       recallBtn.classList.add('cooldown');
-      recallBtn.style.setProperty(
-        '--cd',
-        `${(State.recallCooldown / (CONFIG.recall.cooldown * State.recallCdMult)) * 100}%`
-      );
+      recallBtn.style.setProperty('--cd',
+        `${(State.recallCooldown / (CONFIG.recall.cooldown * State.recallCdMult)) * 100}%`);
       recallBtn.disabled = true;
     } else {
       recallBtn.classList.remove('cooldown');
@@ -2933,9 +2200,6 @@ function updateHUD() {
   }
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   TOOL-MODELL REBUILD
-   ═══════════════════════════════════════════════════════════════ */
 function rebuildToolModel() {
   if (Player.toolModel) {
     scene.remove(Player.toolModel);
@@ -2947,33 +2211,18 @@ function rebuildToolModel() {
   scene.add(Player.toolModel);
 }
 
-// === TEIL 2/3 ENDE ===
-// === TEIL 3/3 START ===
-
-/* ═══════════════════════════════════════════════════════════════
-   TOUCH-ROTATION STATE
-   ═══════════════════════════════════════════════════════════════ */
 let _touchRotLeft = false;
 let _touchRotRight = false;
 
-/* ═══════════════════════════════════════════════════════════════
-   PLAYER MOVEMENT + CAMERA-ROTATION
-   ═══════════════════════════════════════════════════════════════ */
 function updatePlayer(dt) {
   if (!State.started) return;
-
-  // Q/E Tastatur-Rotation
   if (Input.keys['KeyQ']) State.camAngleTarget += dt * 1.8;
   if (Input.keys['KeyE']) State.camAngleTarget -= dt * 1.8;
-
-  // Touch-Rotationsbuttons
   if (_touchRotLeft) State.camAngleTarget += dt * 1.8;
   if (_touchRotRight) State.camAngleTarget -= dt * 1.8;
 
-  // Glatte Kamera-Winkel-Interpolation
   State.camAngle = lerpAngle(State.camAngle, State.camAngleTarget, Math.min(1, dt * 8));
 
-  // Bewegung relativ zur Kamera
   const mv = Input.getMoveVector();
   const ca = State.camAngle;
   const moveX = Math.sin(ca) * mv.z + Math.cos(ca) * mv.x;
@@ -2983,7 +2232,6 @@ function updatePlayer(dt) {
   Player.pos.x += moveX * speed * dt;
   Player.pos.z += moveZ * speed * dt;
 
-  // Weltgrenze
   const maxR = 55;
   const r = Math.hypot(Player.pos.x, Player.pos.z);
   if (r > maxR) {
@@ -2992,12 +2240,8 @@ function updatePlayer(dt) {
   }
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   CAMERA POSITIONING (TP/FP)
-   ═══════════════════════════════════════════════════════════════ */
 function updateCamera(dt) {
   if (!State.started) return;
-
   if (State.camMode === 'fp') {
     const eyeY = CONFIG.camera.fpEyeHeight;
     camera.position.set(Player.pos.x, eyeY, Player.pos.z);
@@ -3015,9 +2259,6 @@ function updateCamera(dt) {
   }
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   TOOL POSITIONING (TP = schwebend vor Spieler, FP = Waffe)
-   ═══════════════════════════════════════════════════════════════ */
 const _camRight = new THREE.Vector3();
 const _camUp = new THREE.Vector3();
 const _camBack = new THREE.Vector3();
@@ -3030,37 +2271,23 @@ function updateToolModel(dt) {
   if (State.camMode === 'fp') {
     camera.updateMatrixWorld();
     camera.matrixWorld.extractBasis(_camRight, _camUp, _camBack);
-
     _toolPos.copy(camera.position);
     _toolPos.addScaledVector(_camRight, 0.42);
     _toolPos.addScaledVector(_camUp, -0.34);
     _toolPos.addScaledVector(_camBack, -0.78);
     tool.position.copy(_toolPos);
     tool.quaternion.copy(camera.quaternion);
-
-    if (State.scrubbing) {
-      tool.rotateZ(Math.sin(State.elapsed * 28) * 0.03);
-    }
+    if (State.scrubbing) tool.rotateZ(Math.sin(State.elapsed * 28) * 0.03);
   } else {
     const fwdX = -Math.sin(State.camAngle);
     const fwdZ = -Math.cos(State.camAngle);
-    tool.position.set(
-      Player.pos.x + fwdX * 1.45,
-      1.55,
-      Player.pos.z + fwdZ * 1.45
-    );
+    tool.position.set(Player.pos.x + fwdX * 1.45, 1.55, Player.pos.z + fwdZ * 1.45);
     tool.rotation.set(0, State.camAngle + Math.PI, 0);
-    if (State.scrubbing) {
-      tool.rotation.z = Math.sin(State.elapsed * 28) * 0.15;
-    } else {
-      tool.rotation.z = 0;
-    }
+    if (State.scrubbing) tool.rotation.z = Math.sin(State.elapsed * 28) * 0.15;
+    else tool.rotation.z = 0;
   }
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   DAY / NIGHT UPDATE
-   ═══════════════════════════════════════════════════════════════ */
 function updateDayNight(dt) {
   State.timeOfDay += dt / CONFIG.dayNight.cycleSeconds;
   if (State.timeOfDay >= 1) State.timeOfDay -= 1;
@@ -3069,9 +2296,6 @@ function updateDayNight(dt) {
   Audio.setAmbientMood(State.nightFactor || 0);
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   RECALL COOLDOWN
-   ═══════════════════════════════════════════════════════════════ */
 function updateRecall(dt) {
   if (State.recallCooldown > 0) {
     State.recallCooldown -= dt;
@@ -3079,19 +2303,6 @@ function updateRecall(dt) {
   }
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   MILESTONE-CHECK (jeder Frame)
-   ═══════════════════════════════════════════════════════════════ */
-function updateMilestones() {
-  if (!_milestone1Done && State.scrap >= 1000) {
-    _milestone1Done = true;
-    collectArtifact(14);
-  }
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   MAIN UPDATE
-   ═══════════════════════════════════════════════════════════════ */
 let _lastSaveTime = 0;
 let _hudTimer = 0;
 
@@ -3101,11 +2312,8 @@ function mainUpdate(dt, elapsed) {
   updateDayNight(dt);
   updateRecall(dt);
 
-  if (State.scrubbing) {
-    updateScrubbing(dt);
-  } else {
-    Audio.stopScrub();
-  }
+  if (State.scrubbing) updateScrubbing(dt);
+  else Audio.stopScrub();
 
   updateToolModel(dt);
   Sparks.update(dt);
@@ -3113,11 +2321,9 @@ function mainUpdate(dt, elapsed) {
   Boss.update(dt, elapsed);
   World.update(dt, elapsed);
   autoDepositCheck();
-  updateMilestones();
+  checkMilestones();
 
-  if (Zones.chunksDirty) {
-    Zones.updateInstances();
-  }
+  if (Zones.chunksDirty) Zones.updateInstances();
 
   _hudTimer += dt;
   if (_hudTimer >= 0.1) {
@@ -3132,30 +2338,21 @@ function mainUpdate(dt, elapsed) {
   }
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   ANIMATION LOOP
-   ═══════════════════════════════════════════════════════════════ */
 let _lastTime = 0;
 
 function animate(now) {
   requestAnimationFrame(animate);
-
   if (!_lastTime) _lastTime = now;
   let dt = (now - _lastTime) / 1000;
   _lastTime = now;
   if (dt > 0.1) dt = 0.1;
-
   State.elapsed += dt;
   mainUpdate(dt, State.elapsed);
   renderer.render(scene, camera);
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   RESIZE
-   ═══════════════════════════════════════════════════════════════ */
 function onResize() {
-  const w = window.innerWidth;
-  const h = window.innerHeight;
+  const w = window.innerWidth, h = window.innerHeight;
   if (!renderer || !camera) return;
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
@@ -3163,15 +2360,12 @@ function onResize() {
   renderer.setSize(w, h);
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   UI WIRING
-   ═══════════════════════════════════════════════════════════════ */
 function setupUI() {
   document.querySelectorAll('.choice-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const platform = btn.dataset.platform;
-      Audio.playClick();
       Audio.resume();
+      Audio.playClick();
       startGame(platform);
     });
   });
@@ -3183,36 +2377,28 @@ function setupUI() {
 
   const shopBtn = document.getElementById('btn-shop');
   if (shopBtn) shopBtn.addEventListener('click', openShop);
-
   const artBtn = document.getElementById('btn-artifacts');
   if (artBtn) artBtn.addEventListener('click', openArtifacts);
-
   const camBtn = document.getElementById('btn-camera');
   if (camBtn) camBtn.addEventListener('click', toggleCamera);
-
   const recallBtn = document.getElementById('btn-recall');
   if (recallBtn) recallBtn.addEventListener('click', tryRecall);
-
   const soundBtn = document.getElementById('btn-sound');
   if (soundBtn) {
     soundBtn.addEventListener('click', () => {
       State.soundOn = !State.soundOn;
+      Audio.resume();
       Audio.setEnabled(State.soundOn);
       soundBtn.textContent = State.soundOn ? '🔊' : '🔇';
       Save.write();
     });
   }
-
   setupModalHandlers();
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   TOUCH-ROTATION BUTTONS
-   ═══════════════════════════════════════════════════════════════ */
 function addTouchRotateButtons() {
   if (document.getElementById('btn-rot-left')) return;
   const hud = document.getElementById('hud');
-
   const rotLeft = document.createElement('button');
   rotLeft.className = 'hud-btn';
   rotLeft.id = 'btn-rot-left';
@@ -3245,49 +2431,43 @@ function addTouchRotateButtons() {
   rotRight.addEventListener('touchcancel', onUp('right'));
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   START GAME
-   ═══════════════════════════════════════════════════════════════ */
+function setupPlayerPosition() {
+  Player.pos.set(CONFIG.player.startX, 0, CONFIG.player.startZ);
+  State.camAngle = 0;
+  State.camAngleTarget = 0;
+}
+
 function startGame(platform) {
   if (State.started) return;
   State.started = true;
   State.platform = platform;
   State.save.platform = platform;
 
-  // Save-Daten übernehmen
   State.scrap = State.save.scrap || 0;
   State.bucket = State.save.bucket || 0;
   State.toolIndex = State.save.toolIndex || 0;
   State.timeOfDay = State.save.timeOfDay || CONFIG.dayNight.startTime;
   State.camMode = State.save.camMode || 'tp';
   State.artifacts = new Set(State.save.artifacts || []);
-
   if (State.artifacts.has('a14')) _milestone1Done = true;
 
   recomputeStats();
   setupPlayerPosition();
   rebuildToolModel();
 
-  // UI-Übergang
   document.getElementById('startscreen').classList.add('hidden');
   document.getElementById('hud').classList.remove('hidden');
 
-  // Audio
   Audio.setEnabled(State.soundOn);
   Audio.startAmbient();
 
-  // Button-Icons synchronisieren
   const camBtn = document.getElementById('btn-camera');
   if (camBtn) camBtn.textContent = State.camMode === 'fp' ? '👁️' : '🎥';
   const soundBtn = document.getElementById('btn-sound');
   if (soundBtn) soundBtn.textContent = State.soundOn ? '🔊' : '🔇';
 
-  // Touch-Buttons nur bei Touch-Plattform
-  if (platform === 'touch') {
-    addTouchRotateButtons();
-  }
+  if (platform === 'touch') addTouchRotateButtons();
 
-  // Event-/Boss-Timer initialisieren
   _nextEventTimer = 40;
   if (!State.bossNextSpawn || State.bossNextSpawn <= 0) {
     State.bossNextSpawn = CONFIG.boss.firstDelay;
@@ -3296,15 +2476,6 @@ function startGame(platform) {
   updateHUD();
 }
 
-function setupPlayerPosition() {
-  Player.pos.set(CONFIG.player.startX, 0, CONFIG.player.startZ);
-  State.camAngle = 0;
-  State.camAngleTarget = 0;
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   INIT / BOOT
-   ═══════════════════════════════════════════════════════════════ */
 function init() {
   State.save = Save.load();
   State.platform = State.save.platform;
@@ -3312,14 +2483,12 @@ function init() {
   State.timeOfDay = State.save.timeOfDay || CONFIG.dayNight.startTime;
   State.artifacts = new Set(State.save.artifacts || []);
   State.camMode = State.save.camMode || 'tp';
-
   if (State.artifacts.has('a14')) _milestone1Done = true;
 
   setupRenderer();
   setupScene();
   setupCamera();
   setupMaterials();
-
   scene.background = Sky.init();
 
   Lights.init();
@@ -3327,10 +2496,8 @@ function init() {
   Zones.init();
   Sparks.init();
   Input.init();
+  Notifications.init();
 
-  setupUI();
-
-  // Audio (Init, aber Start erst bei User-Gesture)
   try {
     Audio.init();
     Audio.setEnabled(State.soundOn);
@@ -3338,9 +2505,9 @@ function init() {
     console.warn('[Audio] init failed', e);
   }
 
+  setupUI();
   recomputeStats();
 
-  // Herzschlag-Motor reaktivieren, falls alle Zonen bereits fertig
   if (Zones.list.every((z) => z.completed) && !State.heartbeatStarted) {
     State.heartbeatStarted = true;
     World.startHeartbeat();
@@ -3369,8 +2536,10 @@ try {
   if (loading) {
     loading.classList.remove('hidden');
     loading.style.color = '#ff8080';
-    loading.textContent = 'Fehler beim Laden – Konsole prüfen.';
+    loading.innerHTML = 'Fehler beim Laden<br><small style="opacity:.8">' +
+      String(err && err.message ? err.message : err) + '</small>';
   }
 }
-
-// === TEIL 3/3 ENDE ===
+</script>
+</body>
+</html>
